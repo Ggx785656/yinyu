@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初一英语自然拼读智能交互学习看板</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        /* 顶部导航 */
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        h1 {
+            color: #1a73e8;
+            text-align: center;
+            border-bottom: 2px solid #e8f0fe;
+            padding-bottom: 15px;
+        }
+        h2 { color: #202124; }
+
+        /* 互动工具区样式 */
+        .tool-section {
+            background-color: #e8f0fe;
+            border: 2px dashed #1a73e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: #1557b0; }
+        button:active { transform: scale(0.98); }
+
+        /* 分析结果区样式 */
+        .result-box {
+            display: none;
+            background-color: #fff;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .syllable-display {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .sound-part {
+            background-color: #f1f3f4;
+            border: 2px solid #bdc1c6;
+            border-radius: 6px;
+            padding: 10px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+        .sound-part:hover {
+            background-color: #d2e3fc;
+            border-color: #1a73e8;
+            transform: scale(1.05);
+        }
+        .sound-part.vowel { border-color: #ea4335; background-color: #fce8e6; }
+        .sound-part.vowel:hover { background-color: #f8d7da; }
+        .sound-part.consonant { border-color: #1a73e8; background-color: #e8f0fe; }
+        .sound-part.consonant:hover { background-color: #d2e3fc; }
+        .sound-part.silent { border-color: #9aa0a6; background-color: #f1f3f4; opacity: 0.7; }
+        .part-type {
+            font-size: 12px;
+            color: #70757a;
+            display: block;
+            margin-top: 5px;
+        }
+        .part-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        .ipa-text {
+            font-size: 14px;
+            color: #5f6368;
+            margin-top: 3px;
+        }
+        .analysis-text {
+            background-color: #f8f9fa;
+            border-left: 4px solid #34a853;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .play-whole-btn {
+            background-color: #34a853;
+            margin: 10px auto;
+            display: block;
+        }
+        .play-whole-btn:hover { background-color: #2b8845; }
+
+        /* 标签页 */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-top: 25px;
+            border-bottom: 2px solid #e8f0fe;
+            padding-bottom: 0;
+        }
+        .tab-btn {
+            background-color: #f1f3f4;
+            color: #5f6368;
+            padding: 10px 18px;
+            border-radius: 8px 8px 0 0;
+            font-size: 14px;
+            border: 1px solid #dadce0;
+            border-bottom: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { background-color: #e8f0fe; color: #1a73e8; }
+        .tab-btn.active {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px 0;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active { display: block; }
+
+        /* 单词卡片 */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .word-card {
+            background: linear-gradient(135deg, #e8f0fe, #f1f3f4);
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .word-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #1a73e8;
+        }
+        .word-card .word { font-size: 18px; font-weight: bold; color: #1a73e8; }
+        .word-card .phonetic { font-size: 12px; color: #70757a; margin-top: 4px; }
+
+        /* 听写练习 */
+        .dictation-section {
+            background-color: #fef7e0;
+            border: 2px dashed #f9ab00;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .dictation-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 15px 0;
+        }
+        .dictation-btn {
+            background-color: #f9ab00;
+            color: #333;
+        }
+        .dictation-btn:hover { background-color: #e09900; }
+        .dictation-input {
+            flex: 1;
+            min-width: 200px;
+        }
+        .check-btn { background-color: #34a853; }
+        .check-btn:hover { background-color: #2b8845; }
+        .next-btn { background-color: #ea4335; }
+        .next-btn:hover { background-color: #c5221f; }
+        .dictation-feedback {
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+            font-weight: 500;
+        }
+        .feedback-correct {
+            background-color: #e6f4ea;
+            color: #137333;
+            border: 1px solid #34a853;
+        }
+        .feedback-wrong {
+            background-color: #fce8e6;
+            color: #c5221f;
+            border: 1px solid #ea4335;
+        }
+        .score-display {
+            font-size: 14px;
+            color: #5f6368;
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        /* 进度条 */
+        .week-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #e8f0fe, #f1f3f4);
+            border-radius: 8px;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        .week-header:hover { background: linear-gradient(135deg, #d2e3fc, #e8f0fe); }
+        .week-header h3 { margin: 0; color: #1a73e8; font-size: 16px; }
+        .week-body {
+            display: none;
+            padding: 15px;
+            border: 1px solid #e8f0fe;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 10px;
+        }
+        .week-body.open { display: block; }
+        .rule-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .rule-card h4 { margin: 0 0 5px 0; color: #202124; }
+        .rule-card p { margin: 5px 0; font-size: 14px; }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .speed-control label { font-size: 14px; color: #5f6368; }
+        .speed-control input[type="range"] { flex: 1; max-width: 200px; }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            .input-group { flex-direction: column; }
+            .tabs { overflow-x: auto; }
+            .tab-btn { font-size: 12px; padding: 8px 12px; white-space: nowrap; }
+            .dictation-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="英语.HTML" class="active">📖 拼读工具</a>
+    <a href="音标图谱.HTML">🗺️ 音标图谱</a>
+    <a href="音标练习.HTML">🎤 音标练习</a>
+    <a href="语法入门.HTML">📝 语法入门</a>
+    <a href="英语写作入门.HTML">✍️ 写作入门</a>
+    <a href="index.html#grade2">初二 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>📄 初一英语自然拼读（0基础）智能交互学习看板</h1>
+
+    <!-- 核心目标 -->
+    <h2>🎯 核心学习目标</h2>
+    <p>通过"音形对应、公式拆解、智能听写"，在 8 周内帮助初一0基础学生达到<strong>见字能读、听音能写</strong>的核心能力。</p>
+
+    <!-- 智能交互拼读拆分工具 -->
+    <div class="tool-section">
+        <h3>🔍 智能单词拆分与自然拼读示例工具</h3>
+        <p>请输入初一单词（例如：<span>bag</span>, <span>ship</span>, <span>tape</span>, <span>boat</span>, <span>smart</span>），系统将自动分析结构并提供真人发音。</p>
+        <div class="input-group">
+            <input type="text" id="wordInput" placeholder="请输入英文单词（如：tape）" autocomplete="off">
+            <button onclick="analyzeWord()">一键智能分析</button>
+        </div>
+        <div class="speed-control">
+            <label>语速：</label>
+            <input type="range" id="speedSlider" min="0.3" max="1.2" step="0.1" value="0.8">
+            <span id="speedLabel">0.8x</span>
+        </div>
+
+        <!-- 结果展示区 -->
+        <div id="resultBox" class="result-box">
+            <h4 style="margin-top:0; color:#202124;">✨ 单词拆分及部分发音（点击各个部分可单独发音）：</h4>
+            <div class="syllable-display" id="syllableContainer"></div>
+            <button class="play-whole-btn" onclick="speakWholeWord()">🔊 听整体单字读音</button>
+            <div class="analysis-text" id="analysisContainer"></div>
+        </div>
+    </div>
+
+    <!-- 智能听写练习 -->
+    <div class="dictation-section">
+        <h3>✍️ 智能听写练习</h3>
+        <p>系统随机播放单词发音，请根据听到的发音拼写单词。可选择不同阶段的词库。</p>
+        <div style="margin-bottom: 10px;">
+            <label>选择词库阶段：</label>
+            <select id="dictationLevel" onchange="resetDictation()" style="padding:8px;border-radius:4px;border:1px solid #ccc;font-size:14px;">
+                <option value="week12">第1-2周：CVC短元音</option>
+                <option value="week35">第3-5周：混合辅音/二合字母</option>
+                <option value="week68">第6-8周：长元音/高级组合</option>
+                <option value="all">全部词库</option>
+            </select>
+        </div>
+        <div class="dictation-controls">
+            <button class="dictation-btn" onclick="playDictationWord()">🔊 播放发音</button>
+            <button class="dictation-btn" onclick="playDictationWord(true)">🐢 慢速播放</button>
+            <input type="text" id="dictationInput" class="dictation-input" placeholder="听到什么就写什么..." autocomplete="off">
+            <button class="check-btn" onclick="checkDictation()">✅ 检查答案</button>
+            <button class="next-btn" onclick="nextDictationWord()">➡️ 下一个</button>
+        </div>
+        <div id="dictationFeedback" class="dictation-feedback"></div>
+        <div id="dictationScore" class="score-display"></div>
+    </div>
+
+    <!-- 8周学习内容标签页 -->
+    <h2>📅 8周系统化推进核心</h2>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('overview')">总览</button>
+        <button class="tab-btn" onclick="switchTab('week12')">第1-2周</button>
+        <button class="tab-btn" onclick="switchTab('week35')">第3-5周</button>
+        <button class="tab-btn" onclick="switchTab('week68')">第6-8周</button>
+    </div>
+
+    <!-- 总览 -->
+    <div id="tab-overview" class="tab-content active">
+        <ul>
+            <li><strong>第 1–2 周（字母本音/短元音）</strong>：掌握 CVC 结构（如 bag, fox），建立最基础的音形反射。</li>
+            <li><strong>第 3–5 周（复合辅音/常见字）</strong>：掌握混合辅音（bl, st）与二合字母（ch, sh），攻克发音变化。</li>
+            <li><strong>第 6–8 周（长元音/高级组合）</strong>：掌握魔术 e（CVCe结构）与元音组合（ai, ee），实现长难词盲读。</li>
+        </ul>
+    </div>
+
+    <!-- 第1-2周 -->
+    <div id="tab-week12" class="tab-content">
+        <div class="rule-card">
+            <h4>📖 核心规则：CVC（辅音-元音-辅音）短元音结构</h4>
+            <p>当元音字母被辅音"夹"在中间时，元音发它的<strong>"短音"</strong>。</p>
+            <p>例如：a → /æ/（cat）, e → /ɛ/（bed）, i → /ɪ/（pig）, o → /ɒ/（fox）, u → /ʌ/（cup）</p>
+        </div>
+        <h4>🃏 核心单词卡片（点击即可分析并发音）：</h4>
+        <div class="word-grid" id="week12Words"></div>
+    </div>
+
+    <!-- 第3-5周 -->
+    <div id="tab-week35" class="tab-content">
+        <div class="rule-card">
+            <h4>📖 核心规则①：混合辅音 (Consonant Blends)</h4>
+            <p>两个或三个辅音字母连在一起，每个字母<strong>都保持自己的发音</strong>，快速滑动连读。</p>
+            <p>常见开头混合：bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr, sl, sm, sn, sp, st, sw, tr</p>
+            <p>常见结尾混合：-nd, -nk, -nt, -mp, -sk, -st, -lk, -lp</p>
+        </div>
+        <div class="rule-card">
+            <h4>📖 核心规则②：辅音二合字母 (Consonant Digraphs)</h4>
+            <p>两个辅音字母组合在一起发一个<strong>全新的音</strong>（不是各自的音加起来）。</p>
+            <p>sh → /ʃ/（ship）, ch → /tʃ/（chin）, th → /θ/ 或 /ð/（thin/this）, wh → /w/（when）, ph → /f/（phone）</p>
+        </div>
+        <h4>🃏 核心单词卡片（点击即可分析并发音）：</h4>
+        <div class="word-grid" id="week35Words"></div>
+    </div>
+
+    <!-- 第6-8周 -->
+    <div id="tab-week68" class="tab-content">
+        <div class="rule-card">
+            <h4>📖 核心规则①：魔术 e / Magic E (CVCe结构)</h4>
+            <p>单词末尾的 e <strong>不发音</strong>，但让前面的元音发它的<strong>"长音"（字母本音）</strong>。</p>
+            <p>a_e → /eɪ/（tape）, i_e → /aɪ/（bike）, o_e → /oʊ/（home）, u_e → /juː/（cute）</p>
+        </div>
+        <div class="rule-card">
+            <h4>📖 核心规则②：元音组合 (Vowel Teams)</h4>
+            <p>"两个元音走在一起，第一个大声说自己的名字，第二个安静不说话。"</p>
+            <p>ai → /eɪ/（rain）, ay → /eɪ/（play）, ea → /iː/（meat）, ee → /iː/（meet）, oa → /oʊ/（boat）, oo → /uː/（moon）</p>
+        </div>
+        <h4>🃏 核心单词卡片（点击即可分析并发音）：</h4>
+        <div class="word-grid" id="week68Words"></div>
+    </div>
+</div>
+
+<script>
+    // ========== 词库 ==========
+    var wordBank = {
+        week12: [
+            {word:"bag",ipa:"/bæɡ/"},{word:"cat",ipa:"/kæt/"},{word:"hat",ipa:"/hæt/"},{word:"map",ipa:"/mæp/"},
+            {word:"van",ipa:"/væn/"},{word:"jam",ipa:"/dʒæm/"},{word:"rat",ipa:"/ræt/"},{word:"tap",ipa:"/tæp/"},
+            {word:"bed",ipa:"/bed/"},{word:"hen",ipa:"/hen/"},{word:"pen",ipa:"/pen/"},{word:"red",ipa:"/red/"},
+            {word:"ten",ipa:"/ten/"},{word:"wet",ipa:"/wet/"},{word:"leg",ipa:"/leɡ/"},{word:"net",ipa:"/net/"},
+            {word:"pig",ipa:"/pɪɡ/"},{word:"big",ipa:"/bɪɡ/"},{word:"dig",ipa:"/dɪɡ/"},{word:"fit",ipa:"/fɪt/"},
+            {word:"hit",ipa:"/hɪt/"},{word:"kit",ipa:"/kɪt/"},{word:"lip",ipa:"/lɪp/"},{word:"sit",ipa:"/sɪt/"},
+            {word:"fox",ipa:"/fɒks/"},{word:"box",ipa:"/bɒks/"},{word:"dog",ipa:"/dɒɡ/"},{word:"hop",ipa:"/hɒp/"},
+            {word:"hot",ipa:"/hɒt/"},{word:"top",ipa:"/tɒp/"},{word:"pot",ipa:"/pɒt/"},{word:"not",ipa:"/nɒt/"},
+            {word:"bug",ipa:"/bʌɡ/"},{word:"cup",ipa:"/kʌp/"},{word:"cut",ipa:"/kʌt/"},{word:"fun",ipa:"/fʌn/"},
+            {word:"gum",ipa:"/ɡʌm/"},{word:"hug",ipa:"/hʌɡ/"},{word:"run",ipa:"/rʌn/"},{word:"sun",ipa:"/sʌn/"}
+        ],
+        week35: [
+            {word:"ship",ipa:"/ʃɪp/"},{word:"shop",ipa:"/ʃɒp/"},{word:"shut",ipa:"/ʃʌt/"},{word:"shin",ipa:"/ʃɪn/"},
+            {word:"chin",ipa:"/tʃɪn/"},{word:"chip",ipa:"/tʃɪp/"},{word:"chop",ipa:"/tʃɒp/"},{word:"chat",ipa:"/tʃæt/"},
+            {word:"thin",ipa:"/θɪn/"},{word:"this",ipa:"/ðɪs/"},{word:"that",ipa:"/ðæt/"},{word:"then",ipa:"/ðen/"},
+            {word:"when",ipa:"/wen/"},{word:"what",ipa:"/wɒt/"},{word:"whip",ipa:"/wɪp/"},
+            {word:"black",ipa:"/blæk/"},{word:"block",ipa:"/blɒk/"},{word:"clap",ipa:"/klæp/"},{word:"club",ipa:"/klʌb/"},
+            {word:"drum",ipa:"/drʌm/"},{word:"drop",ipa:"/drɒp/"},{word:"flag",ipa:"/flæɡ/"},{word:"flat",ipa:"/flæt/"},
+            {word:"frog",ipa:"/frɒɡ/"},{word:"from",ipa:"/frɒm/"},{word:"glad",ipa:"/ɡlæd/"},{word:"grab",ipa:"/ɡræb/"},
+            {word:"plan",ipa:"/plæn/"},{word:"plug",ipa:"/plʌɡ/"},{word:"slip",ipa:"/slɪp/"},{word:"slim",ipa:"/slɪm/"},
+            {word:"smart",ipa:"/smɑːt/"},{word:"snap",ipa:"/snæp/"},{word:"spin",ipa:"/spɪn/"},{word:"spot",ipa:"/spɒt/"},
+            {word:"stop",ipa:"/stɒp/"},{word:"step",ipa:"/step/"},{word:"swim",ipa:"/swɪm/"},{word:"trip",ipa:"/trɪp/"},
+            {word:"trap",ipa:"/træp/"},{word:"truck",ipa:"/trʌk/"},{word:"stamp",ipa:"/stæmp/"},{word:"stand",ipa:"/stænd/"},
+            {word:"drink",ipa:"/drɪŋk/"},{word:"think",ipa:"/θɪŋk/"}
+        ],
+        week68: [
+            {word:"tape",ipa:"/teɪp/"},{word:"name",ipa:"/neɪm/"},{word:"cake",ipa:"/keɪk/"},{word:"make",ipa:"/meɪk/"},
+            {word:"game",ipa:"/ɡeɪm/"},{word:"lake",ipa:"/leɪk/"},{word:"late",ipa:"/leɪt/"},{word:"safe",ipa:"/seɪf/"},
+            {word:"bike",ipa:"/baɪk/"},{word:"like",ipa:"/laɪk/"},{word:"time",ipa:"/taɪm/"},{word:"five",ipa:"/faɪv/"},
+            {word:"nine",ipa:"/naɪn/"},{word:"fine",ipa:"/faɪn/"},{word:"hide",ipa:"/haɪd/"},{word:"ride",ipa:"/raɪd/"},
+            {word:"home",ipa:"/hoʊm/"},{word:"hope",ipa:"/hoʊp/"},{word:"nose",ipa:"/noʊz/"},{word:"note",ipa:"/noʊt/"},
+            {word:"bone",ipa:"/boʊn/"},{word:"rope",ipa:"/roʊp/"},{word:"cute",ipa:"/kjuːt/"},{word:"huge",ipa:"/hjuːdʒ/"},
+            {word:"rain",ipa:"/reɪn/"},{word:"wait",ipa:"/weɪt/"},{word:"mail",ipa:"/meɪl/"},{word:"tail",ipa:"/teɪl/"},
+            {word:"play",ipa:"/pleɪ/"},{word:"day",ipa:"/deɪ/"},{word:"say",ipa:"/seɪ/"},{word:"way",ipa:"/weɪ/"},
+            {word:"meat",ipa:"/miːt/"},{word:"read",ipa:"/riːd/"},{word:"team",ipa:"/tiːm/"},{word:"seat",ipa:"/siːt/"},
+            {word:"meet",ipa:"/miːt/"},{word:"tree",ipa:"/triː/"},{word:"free",ipa:"/friː/"},{word:"keep",ipa:"/kiːp/"},
+            {word:"boat",ipa:"/boʊt/"},{word:"coat",ipa:"/koʊt/"},{word:"road",ipa:"/roʊd/"},{word:"moon",ipa:"/muːn/"},
+            {word:"food",ipa:"/fuːd/"},{word:"cool",ipa:"/kuːl/"}
+        ]
+    };
+
+    // ========== 语速控制 ==========
+    document.getElementById('speedSlider').addEventListener('input', function() {
+        document.getElementById('speedLabel').textContent = this.value + 'x';
+    });
+
+    // ========== 拼读分析引擎 ==========
+    function getPhonicsAnalysis(word) {
+        word = word.toLowerCase().trim();
+        var parts = [];
+        var info = "";
+        var vowels = ['a','e','i','o','u'];
+
+        // 规则 1: Magic E 结构 (tape, name, bike, home, cute)
+        if (word.length >= 4 && word.endsWith('e') && !['ee','oe','ae','ie','ue'].includes(word.slice(-2))) {
+            var vIndex = -1;
+            for (var i = 0; i < word.length - 1; i++) {
+                if (vowels.includes(word[i])) { vIndex = i; break; }
+            }
+            if (vIndex !== -1 && vIndex === word.length - 3) {
+                var onset = word.slice(0, vIndex);
+                var vowel = word[vIndex];
+                var coda = word[vIndex+1];
+
+                if (onset) parts.push({text: onset, type: "辅音/混合辅音", cls: "consonant"});
+                parts.push({text: vowel, type: "长元音(发字母本音)", cls: "vowel"});
+                parts.push({text: coda, type: "结尾辅音", cls: "consonant"});
+                parts.push({text: "e", type: "不发音魔术e", cls: "silent"});
+
+                info = '<strong>结构分析：</strong>此单词为标准的 <span style="color:#d93025;">CVCe (魔术e) 结构</span>。<br>' +
+                       '<strong>拼读规律：</strong>末尾的字母 <strong>e 不发音</strong>，但它像施了魔法一样，让倒数第三位的元音字母 <strong>' + vowel + ' 发它在字母表中的原本名字（长音）</strong>，而中间的辅音 <strong>' + coda + '</strong> 正常发音。<br>' +
+                       '<strong>拼读公式：</strong>' + (onset||'') + ' + ' + vowel + '(长音) + ' + coda + ' + e(不发音) = ' + word;
+                return {parts: parts, info: info};
+            }
+        }
+
+        // 规则 2: 辅音二合字母开头 (ship, chin, thin, when, phone)
+        var digraphs = ['sh','ch','th','wh','ph'];
+        var startDigraph = null;
+        for (var d = 0; d < digraphs.length; d++) {
+            if (word.indexOf(digraphs[d]) === 0) { startDigraph = digraphs[d]; break; }
+        }
+        if (startDigraph) {
+            var remain = word.slice(startDigraph.length);
+            var vIdx = -1;
+            for (var j = 0; j < remain.length; j++) {
+                if (vowels.includes(remain[j])) { vIdx = j; break; }
+            }
+            if (vIdx !== -1) {
+                parts.push({text: startDigraph, type: "辅音二合字母", cls: "consonant"});
+                var vowelPart = remain.slice(vIdx, vIdx+1);
+                if (vIdx > 0) {
+                    parts.push({text: remain.slice(0, vIdx), type: "辅音", cls: "consonant"});
+                }
+                parts.push({text: vowelPart, type: "元音", cls: "vowel"});
+                var endPart = remain.slice(vIdx+1);
+                if (endPart) parts.push({text: endPart, type: "结尾辅音", cls: "consonant"});
+
+                info = '<strong>结构分析：</strong>此单词包含 <span style="color:#d93025;">辅音二合字母 (Digraph) 结构</span>。<br>' +
+                       '<strong>拼读规律：</strong>开头的 <strong>' + startDigraph + '</strong> 两个字母组合在一起，合并发成一个全新的、单独的辅音，不要把它们拆开读。<br>' +
+                       '<strong>拼读公式：</strong>' + startDigraph + '(一个音) + ' + vowelPart + ' + ' + (endPart||'') + ' = ' + word;
+                return {parts: parts, info: info};
+            }
+        }
+
+        // 规则 3: 混合辅音开头 (blends: bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr, sl, sm, sn, sp, st, sw, tr, tw, scr, str, spr, spl)
+        var blends3 = ['scr','str','spr','spl'];
+        var blends2 = ['bl','br','cl','cr','dr','fl','fr','gl','gr','pl','pr','sl','sm','sn','sp','st','sw','tr','tw','sk'];
+        var foundBlend = null;
+        for (var b3 = 0; b3 < blends3.length; b3++) {
+            if (word.indexOf(blends3[b3]) === 0) { foundBlend = blends3[b3]; break; }
+        }
+        if (!foundBlend) {
+            for (var b2 = 0; b2 < blends2.length; b2++) {
+                if (word.indexOf(blends2[b2]) === 0) { foundBlend = blends2[b2]; break; }
+            }
+        }
+        if (foundBlend) {
+            var blendRemain = word.slice(foundBlend.length);
+            var bvIdx = -1;
+            for (var k = 0; k < blendRemain.length; k++) {
+                if (vowels.includes(blendRemain[k])) { bvIdx = k; break; }
+            }
+            if (bvIdx !== -1) {
+                parts.push({text: foundBlend, type: "混合辅音(每字母发音)", cls: "consonant"});
+                if (bvIdx > 0) parts.push({text: blendRemain.slice(0, bvIdx), type: "辅音", cls: "consonant"});
+                parts.push({text: blendRemain[bvIdx], type: "元音", cls: "vowel"});
+                var bEnd = blendRemain.slice(bvIdx+1);
+                if (bEnd) parts.push({text: bEnd, type: "结尾辅音", cls: "consonant"});
+
+                info = '<strong>结构分析：</strong>此单词包含 <span style="color:#d93025;">混合辅音 (Consonant Blend) 结构</span>。<br>' +
+                       '<strong>拼读规律：</strong>开头的 <strong>' + foundBlend + '</strong> 中的每个字母都保持自己的发音，快速滑动连读（注意不要在中间加入元音）。<br>' +
+                       '<strong>拼读公式：</strong>' + foundBlend + '(快速连读) + ' + blendRemain[bvIdx] + ' + ' + (bEnd||'') + ' = ' + word;
+                return {parts: parts, info: info};
+            }
+        }
+
+        // 规则 4: 元音组合 (boat, rain, meet, moon)
+        var vowelTeams = ['oa','ai','ee','ea','ay','ou','oo','oi','oy','aw','ew','ow','ie'];
+        var foundTeam = null;
+        for (var vt = 0; vt < vowelTeams.length; vt++) {
+            if (word.indexOf(vowelTeams[vt]) !== -1) { foundTeam = vowelTeams[vt]; break; }
+        }
+        if (foundTeam) {
+            var tIndex = word.indexOf(foundTeam);
+            var vtOnset = word.slice(0, tIndex);
+            var vtCoda = word.slice(tIndex + foundTeam.length);
+
+            if (vtOnset) parts.push({text: vtOnset, type: "起首辅音", cls: "consonant"});
+            parts.push({text: foundTeam, type: "元音组合", cls: "vowel"});
+            if (vtCoda) parts.push({text: vtCoda, type: "结尾辅音", cls: "consonant"});
+
+            info = '<strong>结构分析：</strong>此单词包含 <span style="color:#d93025;">元音组合 (Vowel Team) 结构</span>。<br>' +
+                   '<strong>拼读规律：</strong>中间的 <strong>' + foundTeam + '</strong> 两个元音字母走在一起，通常是"第一个字母大声发长音，第二个字母不发音"（例如 oa 发 /oʊ/，ai 发 /eɪ/）。<br>' +
+                   '<strong>拼读公式：</strong>' + (vtOnset||'') + ' + ' + foundTeam + '(一个音) + ' + (vtCoda||'') + ' = ' + word;
+            return {parts: parts, info: info};
+        }
+
+        // 规则 5: CVC 短元音结构 (bag, fox, cat)
+        if (word.length === 3 && !vowels.includes(word[0]) && vowels.includes(word[1]) && !vowels.includes(word[2])) {
+            parts.push({text: word[0], type: "起首辅音", cls: "consonant"});
+            parts.push({text: word[1], type: "短元音", cls: "vowel"});
+            parts.push({text: word[2], type: "结尾辅音", cls: "consonant"});
+
+            info = '<strong>结构分析：</strong>此单词为最基础的 <span style="color:#d93025;">CVC (辅音-短元音-辅音) 结构</span>。<br>' +
+                   '<strong>拼读规律：</strong>中间的元音字母 <strong>' + word[1] + '</strong> 处于封闭音节中，必须发它的<span style="color:#d93025;">"短元音"</span>（例如 a→/æ/, e→/ɛ/, i→/ɪ/, o→/ɒ/, u→/ʌ/）。这是自然拼读入门的第一步。<br>' +
+                   '<strong>拼读公式：</strong>' + word[0] + ' + ' + word[1] + '(短音) + ' + word[2] + ' = ' + word;
+            return {parts: parts, info: info};
+        }
+
+        // 规则 6: 扩展 CVC（4字母，如 duck, back, kiss, bell）
+        if (word.length === 4 && !vowels.includes(word[0]) && vowels.includes(word[1]) && !vowels.includes(word[2]) && !vowels.includes(word[3])) {
+            parts.push({text: word[0], type: "起首辅音", cls: "consonant"});
+            parts.push({text: word[1], type: "短元音", cls: "vowel"});
+            parts.push({text: word.slice(2), type: "结尾辅音", cls: "consonant"});
+
+            info = '<strong>结构分析：</strong>此单词为 <span style="color:#d93025;">CVCC 结构</span>（辅音+短元音+双辅音结尾）。<br>' +
+                   '<strong>拼读规律：</strong>元音字母 <strong>' + word[1] + '</strong> 仍在封闭音节中发短音，尾部 <strong>' + word.slice(2) + '</strong> 快速连读收尾。';
+            return {parts: parts, info: info};
+        }
+
+        // 通用兜底
+        var fallbackParts = word.match(/[^aeiou]+|[aeiou]+/g) || [word];
+        for (var fp = 0; fp < fallbackParts.length; fp++) {
+            var isV = vowels.includes(fallbackParts[fp][0]);
+            parts.push({text: fallbackParts[fp], type: isV ? "元音核心/组合" : "辅音/混合辅音", cls: isV ? "vowel" : "consonant"});
+        }
+        info = '<strong>结构分析：</strong>此单词属于 <span style="color:#d93025;">常规多音节/复合结构</span>。<br>' +
+               '<strong>拼读规律：</strong>系统已自动按照"辅音群"与"元音核心"为您切分单字。请点击上方各个色块收听拆分发音，多加模仿即可掌握拼读手感。';
+        return {parts: parts, info: info};
+    }
+
+    // ========== 发音功能 ==========
+    var currentWord = '';
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+            alert('您的浏览器不支持语音合成功能，请使用 Chrome 或 Edge 浏览器。');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        var utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = parseFloat(document.getElementById('speedSlider').value);
+        utterance.pitch = 1;
+
+        var voices = window.speechSynthesis.getVoices();
+        var enVoice = null;
+        for (var v = 0; v < voices.length; v++) {
+            if (voices[v].lang === 'en-GB') { enVoice = voices[v]; break; }
+        }
+        if (enVoice) utterance.voice = enVoice;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakWholeWord() {
+        if (currentWord) speakText(currentWord);
+    }
+
+    // ========== 单词分析主函数 ==========
+    function analyzeWord(wordOverride) {
+        var word = wordOverride || document.getElementById('wordInput').value.trim();
+        if (!word) {
+            alert('请输入一个英文单词！');
+            return;
+        }
+        word = word.toLowerCase().trim();
+        currentWord = word;
+        if (!wordOverride) document.getElementById('wordInput').value = word;
+
+        var result = getPhonicsAnalysis(word);
+
+        var container = document.getElementById('syllableContainer');
+        container.innerHTML = '';
+        for (var i = 0; i < result.parts.length; i++) {
+            var p = result.parts[i];
+            var div = document.createElement('div');
+            div.className = 'sound-part ' + (p.cls || '');
+            (function(text) {
+                div.onclick = function() { speakText(text); };
+            })(p.text);
+
+            var textSpan = document.createElement('span');
+            textSpan.className = 'part-text';
+            textSpan.innerText = p.text;
+
+            var typeSpan = document.createElement('span');
+            typeSpan.className = 'part-type';
+            typeSpan.innerText = p.type;
+
+            div.appendChild(textSpan);
+            div.appendChild(typeSpan);
+            container.appendChild(div);
+        }
+
+        // 查找音标
+        var ipaDisplay = '';
+        var allWords = wordBank.week12.concat(wordBank.week35).concat(wordBank.week68);
+        for (var w = 0; w < allWords.length; w++) {
+            if (allWords[w].word === word) { ipaDisplay = allWords[w].ipa; break; }
+        }
+        if (ipaDisplay) {
+            result.info += '<br><strong>国际音标：</strong><span style="font-size:18px;color:#1a73e8;">' + ipaDisplay + '</span>';
+        }
+
+        document.getElementById('analysisContainer').innerHTML = result.info;
+        document.getElementById('resultBox').style.display = 'block';
+
+        speakText(word);
+    }
+
+    // ========== 标签页切换 ==========
+    function switchTab(tabId) {
+        var contents = document.querySelectorAll('.tab-content');
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+        for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+        // 激活对应按钮
+        var tabNames = ['overview','week12','week35','week68'];
+        for (var k = 0; k < tabNames.length; k++) {
+            if (tabNames[k] === tabId) btns[k].classList.add('active');
+        }
+    }
+
+    // ========== 渲染单词卡片 ==========
+    function renderWordCards() {
+        var sections = {week12:'week12Words', week35:'week35Words', week68:'week68Words'};
+        for (var key in sections) {
+            var container = document.getElementById(sections[key]);
+            if (!container) continue;
+            container.innerHTML = '';
+            var words = wordBank[key];
+            for (var i = 0; i < words.length; i++) {
+                var card = document.createElement('div');
+                card.className = 'word-card';
+                (function(w) {
+                    card.onclick = function() {
+                        document.getElementById('wordInput').value = w.word;
+                        analyzeWord(w.word);
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    };
+                })(words[i]);
+                card.innerHTML = '<div class="word">' + words[i].word + '</div><div class="phonetic">' + words[i].ipa + '</div>';
+                container.appendChild(card);
+            }
+        }
+    }
+
+    // ========== 听写练习 ==========
+    var dictationState = {
+        currentWord: '',
+        correct: 0,
+        total: 0,
+        usedWords: []
+    };
+
+    function getDictationWordList() {
+        var level = document.getElementById('dictationLevel').value;
+        if (level === 'all') {
+            return wordBank.week12.concat(wordBank.week35).concat(wordBank.week68);
+        }
+        return wordBank[level] || wordBank.week12;
+    }
+
+    function nextDictationWord() {
+        var list = getDictationWordList();
+        if (dictationState.usedWords.length >= list.length) {
+            dictationState.usedWords = [];
+        }
+        var available = [];
+        for (var i = 0; i < list.length; i++) {
+            if (dictationState.usedWords.indexOf(list[i].word) === -1) {
+                available.push(list[i]);
+            }
+        }
+        var pick = available[Math.floor(Math.random() * available.length)];
+        dictationState.currentWord = pick.word;
+        dictationState.usedWords.push(pick.word);
+
+        document.getElementById('dictationInput').value = '';
+        document.getElementById('dictationFeedback').style.display = 'none';
+        document.getElementById('dictationInput').focus();
+
+        playDictationWord();
+    }
+
+    function playDictationWord(slow) {
+        if (!dictationState.currentWord) {
+            nextDictationWord();
+            return;
+        }
+        window.speechSynthesis.cancel();
+        var utterance = new SpeechSynthesisUtterance(dictationState.currentWord);
+        utterance.lang = 'en-GB';
+        utterance.rate = slow ? 0.4 : 0.7;
+        utterance.pitch = 1;
+        var voices = window.speechSynthesis.getVoices();
+        for (var v = 0; v < voices.length; v++) {
+            if (voices[v].lang === 'en-GB') { utterance.voice = voices[v]; break; }
+        }
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function checkDictation() {
+        var input = document.getElementById('dictationInput').value.trim().toLowerCase();
+        var feedback = document.getElementById('dictationFeedback');
+
+        if (!input) {
+            alert('请先输入你听到的单词！');
+            return;
+        }
+        if (!dictationState.currentWord) {
+            alert('请先点击"播放发音"开始听写！');
+            return;
+        }
+
+        dictationState.total++;
+
+        if (input === dictationState.currentWord) {
+            dictationState.correct++;
+            feedback.className = 'dictation-feedback feedback-correct';
+            feedback.innerHTML = '✅ 正确！<strong>' + dictationState.currentWord + '</strong> 拼写完全正确！';
+        } else {
+            feedback.className = 'dictation-feedback feedback-wrong';
+            feedback.innerHTML = '❌ 还需努力！正确答案是 <strong>' + dictationState.currentWord + '</strong>，你写的是 <strong>' + input + '</strong>。<br>点击下方按钮分析这个单词的拼读规律 👇<br>' +
+                '<button onclick="document.getElementById(\'wordInput\').value=\'' + dictationState.currentWord + '\';analyzeWord(\'' + dictationState.currentWord + '\');window.scrollTo({top:0,behavior:\'smooth\'});" style="margin-top:8px;font-size:14px;padding:6px 16px;">📖 分析此单词</button>';
+        }
+        feedback.style.display = 'block';
+        document.getElementById('dictationScore').textContent = '得分：' + dictationState.correct + ' / ' + dictationState.total + '（正确率 ' + Math.round(dictationState.correct / dictationState.total * 100) + '%）';
+    }
+
+    function resetDictation() {
+        dictationState = {currentWord: '', correct: 0, total: 0, usedWords: []};
+        document.getElementById('dictationInput').value = '';
+        document.getElementById('dictationFeedback').style.display = 'none';
+        document.getElementById('dictationScore').textContent = '';
+    }
+
+    // ========== 回车键支持 ==========
+    document.getElementById('wordInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') analyzeWord();
+    });
+    document.getElementById('dictationInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') checkDictation();
+    });
+
+    // ========== 初始化 ==========
+    window.addEventListener('load', function() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = function() {
+                window.speechSynthesis.getVoices();
+            };
+        }
+        renderWordCards();
+    });
+</script>
+
+</body>
+</html>

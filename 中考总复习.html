@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中考总复习 - 初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #c5221f; text-align: center; border-bottom: 3px solid #ea4335; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 22px 0 10px; border-left: 4px solid #ea4335; padding-left: 12px; }
+        h3 { color: #c5221f; margin: 14px 0 6px; font-size: 1.05em; }
+        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 15px; }
+
+        .score-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        .score-table th { background: #fce8e6; color: #c5221f; padding: 10px; text-align: left; font-weight: 600; }
+        .score-table td { padding: 10px; border-bottom: 1px solid #f5c6c2; }
+        .score-table tr:hover { background: #fdf5f5; }
+
+        .skill-card {
+            background: linear-gradient(135deg, #fce8e6, #fdf0ef);
+            border: 1px solid #f5c6c2; border-radius: 10px;
+            padding: 16px; margin: 12px 0; cursor: pointer; transition: all 0.2s;
+        }
+        .skill-card:hover { box-shadow: 0 6px 18px rgba(234,67,53,0.18); transform: translateY(-2px); }
+        .sc-header { display: flex; justify-content: space-between; align-items: center; }
+        .sc-title { font-size: 1.1em; font-weight: 600; color: #c5221f; }
+        .sc-toggle { font-size: 20px; color: #ea4335; }
+        .sc-content { display: none; padding-top: 12px; border-top: 1px solid #f5c6c2; margin-top: 12px; font-size: 14px; }
+        .sc-content.show { display: block; }
+        .sc-content ul { margin: 6px 0 6px 4px; }
+        .sc-content li { margin: 6px 0; list-style: none; padding-left: 20px; position: relative; }
+        .sc-content li::before { content: '▸'; position: absolute; left: 0; color: #ea4335; font-weight: bold; }
+
+        .plan-box {
+            background: #e6f4ea; border-left: 4px solid #34a853;
+            padding: 15px; border-radius: 0 8px 8px 0; margin: 12px 0;
+        }
+        .plan-box h4 { color: #137333; margin-bottom: 6px; }
+        .plan-box p { font-size: 13px; color: #5f6368; margin: 4px 0; }
+
+        .tip-box { background: #fef7e0; border-left: 4px solid #f9ab00; padding: 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+
+        .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+        .quick-link {
+            background: #e8f0fe; border: 1px solid #d2e3fc; border-radius: 8px;
+            padding: 12px; text-align: center; text-decoration: none; color: #1a73e8;
+            font-weight: 600; font-size: 14px; transition: all 0.2s;
+        }
+        .quick-link:hover { background: #1a73e8; color: white; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .score-table { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="index.html#grade2">◂ 初二</a>
+    <a href="初三语法.html">📙 初三语法</a>
+    <a href="初三词汇.html">📚 中考词汇</a>
+    <a href="初三写作.html">✒️ 中考写作</a>
+    <a href="中考总复习.html" class="active">🎯 中考总复习</a>
+</nav>
+
+<div class="container">
+    <h1>🎯 中考英语总复习</h1>
+    <p class="subtitle">题型解析 · 各题型应试技巧 · 备考时间规划 · 冲刺一站式</p>
+</div>
+
+<!-- 题型总览 -->
+<div class="container">
+    <h2>📊 中考题型总览</h2>
+    <p style="color:#5f6368;font-size:14px;">各地中考题型略有差异，以下为常见结构（满分按 120 分示例）。</p>
+    <table class="score-table">
+        <tr><th>题型</th><th>考查能力</th><th>参考分值</th></tr>
+        <tr><td>听力理解</td><td>日常对话、短文理解</td><td>20~25</td></tr>
+        <tr><td>单项选择</td><td>语法、词汇、情景交际</td><td>10~15</td></tr>
+        <tr><td>完形填空</td><td>综合语境理解</td><td>10~15</td></tr>
+        <tr><td>阅读理解</td><td>细节、推理、主旨</td><td>25~30</td></tr>
+        <tr><td>词汇/语法填空</td><td>词形变化、语法运用</td><td>10~15</td></tr>
+        <tr><td>书面表达</td><td>写作</td><td>15~20</td></tr>
+    </table>
+    <div class="tip-box">⏰ <strong>时间分配建议：</strong>听力跟着录音走 → 阅读是大头留足时间 → 作文留 20 分钟 → 最后 5 分钟检查涂卡。</div>
+</div>
+
+<!-- 各题型技巧 -->
+<div class="container">
+    <h2>🎯 各题型应试技巧（点击展开）</h2>
+
+    <div class="skill-card" onclick="toggleSkill(this)">
+        <div class="sc-header">
+            <div class="sc-title">🎧 听力理解</div>
+            <div class="sc-toggle">▼</div>
+        </div>
+        <div class="sc-content">
+            <ul>
+                <li><b>预读题目：</b>录音开始前，快速看选项，预测话题和要听的关键信息</li>
+                <li><b>抓关键词：</b>听人名、数字、时间、地点，不必逐字听懂</li>
+                <li><b>注意转折：</b>but, however, actually 后面往往是答案</li>
+                <li><b>别纠缠：</b>一题没听清立刻放下，准备下一题，否则会连丢几题</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-card" onclick="toggleSkill(this)">
+        <div class="sc-header">
+            <div class="sc-title">📝 完形填空</div>
+            <div class="sc-toggle">▼</div>
+        </div>
+        <div class="sc-content">
+            <ul>
+                <li><b>先通读：</b>跳过空格先读一遍，抓住文章大意再动笔</li>
+                <li><b>看上下文：</b>答案的线索常在<b>后一句</b>或全文语境里，而不只是本句</li>
+                <li><b>固定搭配：</b>很多空考的是词组搭配，平时积累到位就能秒选</li>
+                <li><b>代入检验：</b>选完把答案代回去，读通顺才对</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-card" onclick="toggleSkill(this)">
+        <div class="sc-header">
+            <div class="sc-title">📖 阅读理解</div>
+            <div class="sc-toggle">▼</div>
+        </div>
+        <div class="sc-content">
+            <ul>
+                <li><b>先看题、再读文：</b>带着问题读，定位更快</li>
+                <li><b>细节题：</b>用题干关键词回原文找对应句，通常有原词或同义替换</li>
+                <li><b>推理题：</b>答案"文中没直说但能推出"，别过度联想</li>
+                <li><b>主旨题：</b>看首段、末段和各段首句，抓反复出现的词</li>
+                <li><b>猜词题：</b>看上下文（转折、解释、举例）推断词义</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-card" onclick="toggleSkill(this)">
+        <div class="sc-header">
+            <div class="sc-title">🔤 词汇/语法填空</div>
+            <div class="sc-toggle">▼</div>
+        </div>
+        <div class="sc-content">
+            <ul>
+                <li><b>判断词性：</b>空格该填名词/动词/形容词/副词？看句子成分</li>
+                <li><b>词形变化：</b>名词单复数、动词时态/语态、形容词比较级、副词 -ly</li>
+                <li><b>联系语法：</b>被动语态、时态呼应、非谓语等初三语法点是高频考点</li>
+                <li>复习 <a href="初三语法.html" style="color:#1a73e8;">初三语法</a> 和 <a href="初三词汇.html" style="color:#1a73e8;">中考词汇</a> 页面打基础</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-card" onclick="toggleSkill(this)">
+        <div class="sc-header">
+            <div class="sc-title">✒️ 书面表达</div>
+            <div class="sc-toggle">▼</div>
+        </div>
+        <div class="sc-content">
+            <ul>
+                <li><b>审题列纲：</b>先确定文体、要点、人称时态，草稿列要点</li>
+                <li><b>三段式：</b>开头点题 → 主体分点 → 结尾升华</li>
+                <li><b>用连接词和高级句型</b>提档，卷面工整加印象分</li>
+                <li>详细模板见 <a href="初三写作.html" style="color:#1a73e8;">中考写作</a> 页面</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- 备考规划 -->
+<div class="container">
+    <h2>🗓️ 中考备考时间规划</h2>
+    <div class="plan-box">
+        <h4>第一轮：基础复习（打地基）</h4>
+        <p>按年级/话题系统过一遍语法和词汇，查漏补缺。配合本站初一～初三各模块。</p>
+    </div>
+    <div class="plan-box">
+        <h4>第二轮：专项突破（补短板）</h4>
+        <p>针对薄弱题型集中练习——听力天天练、阅读限时练、作文一周两篇。</p>
+    </div>
+    <div class="plan-box">
+        <h4>第三轮：真题模拟（找手感）</h4>
+        <p>整套真题限时模拟，训练时间分配和考试节奏，整理错题本反复看。</p>
+    </div>
+
+    <div class="tip-box">📌 <strong>错题本是提分神器：</strong>把做错的题按题型/知识点归类，考前只看错题，比重刷新题高效得多。</div>
+
+    <h3>🔗 快速跳转到复习模块</h3>
+    <div class="quick-links">
+        <a href="初三语法.html" class="quick-link">📙 初三语法</a>
+        <a href="初三词汇.html" class="quick-link">📚 中考词汇</a>
+        <a href="初三写作.html" class="quick-link">✒️ 中考写作</a>
+        <a href="index.html" class="quick-link">🏠 初中首页</a>
+    </div>
+</div>
+
+<script>
+    function toggleSkill(el) {
+        var content = el.querySelector('.sc-content');
+        var toggle = el.querySelector('.sc-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+</script>
+
+</body>
+</html>

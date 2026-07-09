@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初二写作提升 - 初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #34a853; text-align: center; border-bottom: 3px solid #57c97a; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 22px 0 10px; border-left: 4px solid #34a853; padding-left: 12px; }
+        h3 { color: #137333; margin: 14px 0 6px; font-size: 1.05em; }
+        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 15px; }
+
+        .grammar-module {
+            background: linear-gradient(135deg, #e6f4ea, #f1faf3);
+            border: 2px solid #57c97a; border-radius: 10px;
+            padding: 18px; margin: 15px 0; cursor: pointer; transition: all 0.2s;
+        }
+        .grammar-module:hover { box-shadow: 0 6px 18px rgba(52,168,83,0.22); transform: translateY(-2px); }
+        .gm-header { display: flex; justify-content: space-between; align-items: center; }
+        .gm-title { font-size: 1.15em; font-weight: 600; color: #202124; }
+        .gm-toggle { font-size: 20px; color: #34a853; }
+        .gm-content { display: none; padding-top: 12px; border-top: 1px solid #c6e6d0; margin-top: 12px; }
+        .gm-content.show { display: block; }
+
+        .template-box {
+            background: #e6f4ea; border: 2px dashed #34a853; border-radius: 8px;
+            padding: 14px; margin: 10px 0; font-size: 13px; line-height: 1.8;
+        }
+        .template-box strong { color: #137333; }
+
+        .example-box {
+            background: #f8f9fa; border-left: 4px solid #1a73e8;
+            padding: 12px 15px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px;
+        }
+        .example-label { font-size: 11px; color: #5f6368; margin-bottom: 4px; font-weight: 600; }
+        .example-en { color: #1a73e8; margin: 4px 0; }
+        .example-cn { color: #5f6368; margin: 4px 0; }
+        .example-good { border-left-color: #34a853; background: #f0f7f4; }
+        .example-bad { border-left-color: #ea4335; background: #fdf5f5; }
+
+        .tip-box { background: #fef7e0; border-left: 4px solid #f9ab00; padding: 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+
+        .checklist { background: #e8f0fe; border-radius: 8px; padding: 16px; margin: 15px 0; }
+        .checklist h4 { color: #1a73e8; margin-top: 0; }
+        .checklist li { margin: 6px 0; font-size: 13px; list-style: none; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="index.html#grade1">◂ 初一</a>
+    <a href="初二语法.html">📗 语法进阶</a>
+    <a href="初二词汇.html">💬 词汇扩展</a>
+    <a href="初二写作.html" class="active">🖊️ 写作提升</a>
+    <a href="index.html#grade3">初三 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>🖊️ 初二写作提升</h1>
+    <p class="subtitle">从"写对"到"写好" · 多样应用文 · 看图作文 · 范例对比</p>
+    <div class="tip-box">💡 初二写作要求比初一更高：不仅句子要对，还要<strong>结构清晰、内容丰富、用上连接词</strong>。本页每种文体都有模板和范例，点击标题展开学习。</div>
+</div>
+
+<div class="container">
+    <h2>📄 常见文体写作</h2>
+
+    <!-- 日记 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📓 英语日记 (Diary)</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>格式：日期 + 星期 + 天气 在第一行</h3>
+            <div class="template-box">
+                <strong>Monday, May 5th&nbsp;&nbsp;&nbsp;Sunny</strong><br><br>
+                Today I [做了什么]. In the morning, I [具体事]. Then [接着做的事].<br>
+                [感受] I felt very happy / tired / excited.<br>
+                What a [wonderful / busy] day!
+            </div>
+
+            <h3>范例</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 范例日记：</div>
+                <div class="example-en">Saturday, June 1st&nbsp;&nbsp;Fine</div>
+                <div class="example-en">Today was Children's Day. In the morning, I went to the park with my parents. We took many photos and had a picnic under a big tree.</div>
+                <div class="example-en">In the afternoon, we watched a film together. I felt so happy to spend the day with my family. What a wonderful day!</div>
+                <div class="example-cn">【亮点】时间顺序清晰（In the morning / In the afternoon），有细节，有感受结尾</div>
+            </div>
+            <div class="tip-box">📌 日记用<strong>一般过去时</strong>（因为写的是今天已经发生的事）。</div>
+        </div>
+    </div>
+
+    <!-- 书信 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">✉️ 给朋友/笔友的信 (Letter)</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>格式：称呼 → 正文 → 结尾 → 署名</h3>
+            <div class="template-box">
+                <strong>Dear [名字],</strong><br><br>
+                How are you? I'm writing to tell you about [主题].<br><br>
+                [正文：分点说清楚，用 First / Also / Besides 连接]<br><br>
+                Please write back soon. I'm looking forward to your reply.<br><br>
+                <strong>Yours,</strong><br>
+                <strong>[你的名字]</strong>
+            </div>
+
+            <h3>范例：介绍我的学校生活</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 范例：</div>
+                <div class="example-en">Dear Peter,</div>
+                <div class="example-en">How are you? I'm writing to tell you about my school life. First, I have six classes every day. My favourite subject is English because it's very useful.</div>
+                <div class="example-en">Besides, I often play basketball with my friends after school. We have a lot of fun together.</div>
+                <div class="example-en">Please write back soon and tell me about your school. I'm looking forward to your reply.</div>
+                <div class="example-en">Yours, Li Hua</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📢 通知 (Notice)</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>格式：标题 NOTICE 居中 + 正文（时间/地点/事件）</h3>
+            <div class="template-box">
+                <strong style="display:block;text-align:center;">NOTICE</strong><br>
+                There will be [活动] on [日期] at [时间] in [地点].<br>
+                All the students are welcome to [做什么].<br>
+                Please [注意事项 / 报名方式].<br>
+                Don't be late!<br><br>
+                <strong>[发布方，如 The Students' Union]</strong>
+            </div>
+
+            <h3>范例：英语晚会通知</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 范例：</div>
+                <div class="example-en" style="text-align:center;">NOTICE</div>
+                <div class="example-en">There will be an English party this Friday at 7 p.m. in the school hall. All the students are welcome to join us.</div>
+                <div class="example-en">There will be songs, games and short plays. Please sign up with your class monitor before Thursday. Don't be late!</div>
+                <div class="example-en">The Students' Union</div>
+                <div class="example-cn">【亮点】把时间、地点、内容、报名方式都写清楚了</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 看图作文 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">🖼️ 看图作文 (Picture Composition)</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="tip-box">
+                <strong>三步法：</strong>① 观察图片（谁？在哪？在做什么？）→ ② 列出要点（英文关键词）→ ③ 用连接词把要点串成通顺的段落。
+            </div>
+
+            <h3>常用"串联"连接词</h3>
+            <ul style="font-size:13px;">
+                <li><strong>时间顺序：</strong>First / Then / Next / After that / Finally</li>
+                <li><strong>补充：</strong>Also / Besides / What's more</li>
+                <li><strong>转折：</strong>But / However</li>
+                <li><strong>结果：</strong>So / As a result</li>
+            </ul>
+
+            <h3>范例：图片描述"公园的一天"</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 范例：</div>
+                <div class="example-en">It was a sunny Sunday. Many people were in the park. First, some children were flying kites on the grass. Then an old man was walking his dog near the lake.</div>
+                <div class="example-en">Also, a young couple were taking photos of the beautiful flowers. Everyone was enjoying the wonderful day. What a lovely scene!</div>
+                <div class="example-cn">【亮点】用过去进行时描述"正在发生"的画面，连接词让画面有层次</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📋 初二写作自查清单</h2>
+    <div class="checklist">
+        <h4>✅ 内容与结构</h4>
+        <ul>
+            <li>☐ 是否符合题目要求的文体？（日记/书信/通知/看图）</li>
+            <li>☐ 格式对吗？（称呼、署名、日期等）</li>
+            <li>☐ 用了连接词让文章有层次吗？（First, Then, Also...）</li>
+            <li>☐ 内容够丰富吗？（不只一句话带过，有细节）</li>
+        </ul>
+        <h4>✅ 语言（初二重点）</h4>
+        <ul>
+            <li>☐ 时态选对了吗？（日记用过去时，看图描述常用过去进行时）</li>
+            <li>☐ 主谓一致、单复数正确吗？</li>
+            <li>☐ 有没有用上比较级、情态动词等初二学的语法？</li>
+            <li>☐ 通读一遍，句子都通顺吗？</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleModule(el) {
+        var content = el.querySelector('.gm-content');
+        var toggle = el.querySelector('.gm-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+</script>
+
+</body>
+</html>

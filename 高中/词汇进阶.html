@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词汇进阶与同义词辨析 - 高中英语</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 1000px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #ea4335, #ff6d5a);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        h1 { color: #ea4335; text-align: center; padding-bottom: 15px; margin-bottom: 15px; }
+        h2 { color: #202124; margin: 25px 0 12px; border-left: 4px solid #ea4335; padding-left: 12px; }
+        h3 { color: #1a73e8; margin: 15px 0 8px; }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            border-bottom: 2px solid #e8eaed;
+            padding-bottom: 0;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: #f1f3f4;
+            color: #5f6368;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { background: #e8f0fe; color: #1a73e8; }
+        .tab-btn.active { background: #1a73e8; color: white; }
+        .tab-content { display: none; padding: 20px 0; }
+        .tab-content.active { display: block; }
+
+        .synonym-group {
+            background: #e8f0fe;
+            border: 1px solid #d2e3fc;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+        .word-set {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .word-chip {
+            background: white;
+            border: 2px solid #1a73e8;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #1a73e8;
+            font-size: 15px;
+        }
+        .difference-box {
+            background: #f8f9fa;
+            border-left: 4px solid #f9ab00;
+            padding: 12px;
+            border-radius: 0 6px 6px 0;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .word-card {
+            background: linear-gradient(135deg, #fef7e0, #fff9e6);
+            border: 1px solid #f5e6b3;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 10px 0;
+        }
+        .word-card .main { font-size: 16px; font-weight: bold; color: #202124; }
+        .word-card .pronunciation { font-size: 12px; color: #5f6368; margin: 4px 0; }
+        .word-card .meaning { font-size: 13px; color: #202124; margin: 6px 0; }
+        .word-card .example { font-size: 12px; color: #5f6368; margin-top: 6px; font-style: italic; }
+
+        .root-system {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .root-card {
+            background: linear-gradient(135deg, #e6f4ea, #f1f3f4);
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .root-card .root { font-weight: bold; color: #137333; font-size: 16px; }
+        .root-card .meaning { font-size: 13px; color: #5f6368; margin: 6px 0; }
+        .root-card .examples { font-size: 12px; color: #202124; }
+
+        .practice-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .practice-btn:hover { background: #1557b0; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .word-set { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🎯 高中首页</a>
+    <a href="高级语法.html">📖 高级语法</a>
+    <a href="词汇进阶.html" class="active">💬 词汇进阶</a>
+    <a href="阅读理解.html">📖 阅读训练</a>
+    <a href="听力训练.html">🎧 听力训练</a>
+    <a href="写作表达.html">✍️ 写作表达</a>
+    <a href="../index.html">📚 初中英语</a>
+</nav>
+
+<div class="container">
+    <h1>💬 词汇进阶与同义词辨析</h1>
+    <p style="text-align:center;color:#5f6368;">4000+ 高频核心词汇 · 同义词精细对比 · 词根词缀系统记忆</p>
+</div>
+
+<!-- 标签页切换 -->
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('synonyms')">🔀 同义词辨析</button>
+        <button class="tab-btn" onclick="switchTab('roots')">🌳 词根词缀记忆</button>
+        <button class="tab-btn" onclick="switchTab('phrasal')">🔗 短语动词</button>
+        <button class="tab-btn" onclick="switchTab('collocation')">🤝 搭配用法</button>
+    </div>
+
+    <!-- TAB 1: 同义词辨析 -->
+    <div id="tab-synonyms" class="tab-content active">
+        <h2>🔀 高频同义词精细对比</h2>
+
+        <div class="synonym-group">
+            <h3>表示"说"的动词组</h3>
+            <div class="word-set">
+                <div class="word-chip">say</div>
+                <div class="word-chip">tell</div>
+                <div class="word-chip">speak</div>
+                <div class="word-chip">talk</div>
+                <div class="word-chip">mention</div>
+            </div>
+            <div class="difference-box">
+                <strong>say:</strong> 仅表达内容，通常不指说话对象<br>
+                <strong>tell:</strong> 后跟说话对象，强调"通知、告诉"<br>
+                <strong>speak:</strong> 指"讲话、演讲"，强调口头表达能力<br>
+                <strong>talk:</strong> 强调"交谈、对话"，通常不是单方向<br>
+                <strong>mention:</strong> 提及、顺便说起
+            </div>
+        </div>
+
+        <div class="synonym-group">
+            <h3>表示"看"的动词组</h3>
+            <div class="word-set">
+                <div class="word-chip">see</div>
+                <div class="word-chip">look</div>
+                <div class="word-chip">watch</div>
+                <div class="word-chip">observe</div>
+            </div>
+            <div class="difference-box">
+                <strong>see:</strong> 被动地看到，结果是"看见了"<br>
+                <strong>look:</strong> 主动看，focus on 某处<br>
+                <strong>watch:</strong> 连续观看，可能有变化（看电视、比赛）<br>
+                <strong>observe:</strong> 仔细观察、科学性观察
+            </div>
+        </div>
+
+        <div class="synonym-group">
+            <h3>表示"想要"的动词组</h3>
+            <div class="word-set">
+                <div class="word-chip">want</div>
+                <div class="word-chip">wish</div>
+                <div class="word-chip">desire</div>
+                <div class="word-chip">would like</div>
+            </div>
+            <div class="difference-box">
+                <strong>want:</strong> 日常用语，明确的渴望<br>
+                <strong>wish:</strong> 更委婉、虚拟，可能无法实现<br>
+                <strong>desire:</strong> 正式用语，强烈渴望<br>
+                <strong>would like:</strong> 最礼貌，用于请求
+            </div>
+        </div>
+
+        <button class="practice-btn">📝 同义词辨析测试</button>
+    </div>
+
+    <!-- TAB 2: 词根词缀 -->
+    <div id="tab-roots" class="tab-content">
+        <h2>🌳 词根词缀系统记忆</h2>
+        <p style="color:#5f6368;">掌握常见词根词缀，可推导 1000+ 个单词的意思。</p>
+
+        <h3>常见前缀</h3>
+        <div class="root-system">
+            <div class="root-card">
+                <div class="root">un- / in- / im- / dis-</div>
+                <div class="meaning">否定、相反意思</div>
+                <div class="examples">unhappy, impossible, dislike</div>
+            </div>
+            <div class="root-card">
+                <div class="root">re-</div>
+                <div class="meaning">再次、重新</div>
+                <div class="examples">rebuild, review, recycle</div>
+            </div>
+            <div class="root-card">
+                <div class="root">pre-</div>
+                <div class="meaning">之前、预先</div>
+                <div class="examples">preview, prepare, predict</div>
+            </div>
+            <div class="root-card">
+                <div class="root">over- / under-</div>
+                <div class="meaning">过度 / 不足</div>
+                <div class="examples">overwork, understand</div>
+            </div>
+        </div>
+
+        <h3>常见后缀</h3>
+        <div class="root-system">
+            <div class="root-card">
+                <div class="root">-tion / -sion</div>
+                <div class="meaning">名词化，"...的行为"</div>
+                <div class="examples">education, discussion</div>
+            </div>
+            <div class="root-card">
+                <div class="root">-ment</div>
+                <div class="meaning">名词化，"结果、状态"</div>
+                <div class="examples">government, improvement</div>
+            </div>
+            <div class="root-card">
+                <div class="root">-ous / -ful</div>
+                <div class="meaning">形容词，"充满...的"</div>
+                <div class="examples">dangerous, beautiful</div>
+            </div>
+            <div class="root-card">
+                <div class="root">-able / -ible</div>
+                <div class="meaning">形容词，"能够...的"</div>
+                <div class="examples">readable, impossible</div>
+            </div>
+        </div>
+
+        <button class="practice-btn">📝 词根词缀拼词游戏</button>
+    </div>
+
+    <!-- TAB 3: 短语动词 -->
+    <div id="tab-phrasal" class="tab-content">
+        <h2>🔗 短语动词（词汇爆点）</h2>
+        <p style="color:#5f6368;">同一动词 + 不同词 = 完全不同的意思。高考高频！</p>
+
+        <div class="word-card">
+            <div class="main">get</div>
+            <div class="meaning">• get on = 登上 / 相处</div>
+            <div class="meaning">• get over = 克服、恢复</div>
+            <div class="meaning">• get along = 相处、进展</div>
+            <div class="meaning">• get up = 起床</div>
+            <div class="meaning">• get into = 进入、陷入</div>
+            <div class="example">例：Can you get over your fear? = 你能克服恐惧吗？</div>
+        </div>
+
+        <div class="word-card">
+            <div class="main">put</div>
+            <div class="meaning">• put on = 穿上 / 增重 / 上演</div>
+            <div class="meaning">• put off = 延期 / 使厌烦</div>
+            <div class="meaning">• put up = 举起 / 搭建 / 张贴</div>
+            <div class="meaning">• put out = 扑灭 / 发布</div>
+            <div class="example">例：Don't put off your homework! = 别拖延功课！</div>
+        </div>
+
+        <button class="practice-btn">📝 短语动词填空题</button>
+    </div>
+
+    <!-- TAB 4: 搭配用法 -->
+    <div id="tab-collocation" class="tab-content">
+        <h2>🤝 高频词汇搭配</h2>
+        <p style="color:#5f6368;">英语搭配有"固定套路"，掌握即刻提升表达地道度。</p>
+
+        <div class="word-card">
+            <div class="main">make</div>
+            <div class="meaning">make a decision = 做决定</div>
+            <div class="meaning">make an effort = 努力</div>
+            <div class="meaning">make progress = 取得进展</div>
+            <div class="meaning">make sense = 有意义</div>
+            <div class="example">例：He made great efforts to improve his English. = 他努力改进英语。</div>
+        </div>
+
+        <div class="word-card">
+            <div class="main">take</div>
+            <div class="meaning">take action = 采取行动</div>
+            <div class="meaning">take responsibility = 承担责任</div>
+            <div class="meaning">take the risk = 承担风险</div>
+            <div class="meaning">take advantage = 利用</div>
+        </div>
+
+        <button class="practice-btn">📝 搭配用法造句题</button>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        // 隐藏所有 content
+        var contents = document.querySelectorAll('.tab-content');
+        contents.forEach(function(c) { c.classList.remove('active'); });
+
+        // 取消激活所有按钮
+        var btns = document.querySelectorAll('.tab-btn');
+        btns.forEach(function(b) { b.classList.remove('active'); });
+
+        // 激活选中的
+        document.getElementById('tab-' + tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

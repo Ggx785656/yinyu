@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写作与表达 - 高中英语</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 1000px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #ea4335, #ff6d5a);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        h1 { color: #ea4335; text-align: center; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 25px 0 12px; border-left: 4px solid #ea4335; padding-left: 12px; }
+        h3 { color: #1a73e8; margin: 15px 0 8px; }
+
+        .toc {
+            background: #e8f0fe;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        .toc h4 { margin-bottom: 8px; color: #1a73e8; }
+        .toc a { display: inline-block; margin: 4px 6px; padding: 5px 14px;
+            background: white; border-radius: 20px; text-decoration: none;
+            color: #1a73e8; font-size: 13px; font-weight: 500;
+            border: 1px solid #d2e3fc; transition: all 0.2s; cursor: pointer; }
+        .toc a:hover { background: #1a73e8; color: white; }
+
+        .writing-module {
+            background: linear-gradient(135deg, #fef7e0, #fff9e6);
+            border: 2px solid #f9ab00;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .writing-module:hover {
+            box-shadow: 0 6px 18px rgba(249,171,0,0.25);
+            transform: translateY(-2px);
+        }
+        .wm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wm-title { font-size: 1.15em; font-weight: 600; color: #202124; }
+        .wm-toggle { font-size: 20px; }
+        .wm-content { display: none; padding-top: 12px; border-top: 1px solid #f5e6b3; margin-top: 12px; }
+        .wm-content.show { display: block; }
+
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 12px 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .example-label { font-size: 11px; color: #5f6368; font-family: inherit; margin-bottom: 4px; font-weight: 600; }
+        .example-en { color: #1a73e8; margin: 4px 0; }
+        .example-cn { color: #5f6368; margin: 4px 0; font-family: inherit; }
+        .example-good { border-left-color: #34a853; background: #f0f7f4; }
+        .example-bad { border-left-color: #ea4335; background: #fdf5f5; }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        .comparison-table th {
+            background: #f1f3f4;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #dadce0;
+        }
+        .comparison-table td {
+            padding: 10px;
+            border-bottom: 1px solid #dadce0;
+        }
+        .comparison-table tr:hover { background: #f8f9fa; }
+
+        .template-box {
+            background: #e6f4ea;
+            border: 2px dashed #34a853;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        .template-box strong { color: #137333; }
+
+        .tip-box {
+            background: #fef7e0;
+            border-left: 4px solid #f9ab00;
+            padding: 12px;
+            border-radius: 0 6px 6px 0;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .checklist {
+            background: #e8f0fe;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+        .checklist h4 { color: #1a73e8; margin-top: 0; }
+        .checklist li { margin: 6px 0; font-size: 13px; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            h2 { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🎯 高中首页</a>
+    <a href="高级语法.html">📖 高级语法</a>
+    <a href="词汇进阶.html">💬 词汇进阶</a>
+    <a href="阅读理解.html">📖 阅读训练</a>
+    <a href="听力训练.html">🎧 听力训练</a>
+    <a href="写作表达.html" class="active">✍️ 写作表达</a>
+    <a href="../index.html">📚 初中英语</a>
+</nav>
+
+<div class="container">
+    <h1>✍️ 高中英语写作进阶</h1>
+    <p style="text-align:center;color:#5f6368;">从应用文到议论文 · 高级句式与表达 · 高分范文分析 · 高一～高三全覆盖</p>
+
+    <div class="toc">
+        <h4>📚 核心模块导航</h4>
+        <a onclick="jumpToSection('sec1')">1️⃣ 应用文写作</a>
+        <a onclick="jumpToSection('sec2')">2️⃣ 议论文框架</a>
+        <a onclick="jumpToSection('sec3')">3️⃣ 高级句式</a>
+        <a onclick="jumpToSection('sec4')">4️⃣ 错误纠正</a>
+        <a onclick="jumpToSection('sec5')">5️⃣ 范文分析</a>
+        <a onclick="jumpToSection('sec6')">6️⃣ 词汇搭配</a>
+    </div>
+</div>
+
+<!-- 模块1：应用文写作 -->
+<div class="container" id="sec1">
+    <h2>1️⃣ 应用文写作</h2>
+    <p style="color:#5f6368;font-size:14px;">高考英语应用文包括邮件、信函、简历、通知等。掌握格式规范和高分表达是得分的关键。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">📧 邮件与信函</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>邮件基本格式</h3>
+            <div class="template-box">
+                <strong>Dear [Recipient],</strong><br><br>
+                [Opening] I am writing to [purpose].<br><br>
+                [Body] [Details and explanation]<br><br>
+                [Closing] Thank you for your consideration.<br><br>
+                <strong>Yours sincerely,</strong><br>
+                <strong>[Your Name]</strong>
+            </div>
+
+            <h3>高分邮件示例</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 高分表达：</div>
+                <div class="example-en">Dear Mr. Johnson,</div>
+                <div class="example-en">I am writing to express my strong interest in the summer internship position at your company.</div>
+                <div class="example-en">With my background in software development and passion for innovation, I am confident that I can make a meaningful contribution to your team.</div>
+                <div class="example-en">I would greatly appreciate the opportunity to discuss how my skills align with your needs.</div>
+                <div class="example-en">Yours sincerely, Li Wei</div>
+                <div class="example-cn">【亮点】：strong interest, meaningful contribution, align with 等高级表达</div>
+            </div>
+
+            <h3>常见应用文类型</h3>
+            <ul style="font-size:13px;">
+                <li><strong>询问信</strong>：询问信息、请求帮助 → I would like to inquire about...</li>
+                <li><strong>建议信</strong>：提出建议、改进意见 → I would suggest that...</li>
+                <li><strong>感谢信</strong>：表示感谢 → I would like to express my gratitude for...</li>
+                <li><strong>投诉信</strong>：反映问题 → I am writing to lodge a complaint about...</li>
+                <li><strong>申请信</strong>：申请职位、学校 → I am applying for the position of...</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">📄 简历与自我介绍</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>简历核心要素</h3>
+            <ul style="font-size:13px;">
+                <li><strong>个人信息</strong>：姓名、联系方式、出生年月</li>
+                <li><strong>教育背景</strong>：学校、专业、GPA、获奖经历</li>
+                <li><strong>工作经历</strong>：公司、职位、主要职责和成就</li>
+                <li><strong>技能</strong>：语言、技术、证书等</li>
+                <li><strong>活动经历</strong>：参与项目、组织活动等</li>
+            </ul>
+
+            <h3>高分表达方式</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 强化成就的表达：</div>
+                <div class="example-en">❌ I worked in the marketing department.</div>
+                <div class="example-en">✅ Led a team of 5 to develop a successful marketing campaign that increased sales by 30%.</div>
+                <div class="example-cn">【差异】：不是简单陈述职位，而是突出具体成就和数据</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块2：议论文框架 -->
+<div class="container" id="sec2">
+    <h2>2️⃣ 议论文框架</h2>
+    <p style="color:#5f6368;font-size:14px;">高考英语写作的重点。掌握5段式结构和论证展开法，是高分的基础。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">🏗️ 5段式论证结构</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>标准框架</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>段落</th>
+                    <th>内容</th>
+                    <th>关键表达</th>
+                </tr>
+                <tr>
+                    <td><strong>段1：开篇</strong></td>
+                    <td>引入话题，阐述论点</td>
+                    <td>It is important to... / There is no doubt that...</td>
+                </tr>
+                <tr>
+                    <td><strong>段2：论点1</strong></td>
+                    <td>第一个理由及其解释</td>
+                    <td>First and foremost... / To begin with...</td>
+                </tr>
+                <tr>
+                    <td><strong>段3：论点2</strong></td>
+                    <td>第二个理由及其解释</td>
+                    <td>Moreover... / Furthermore...</td>
+                </tr>
+                <tr>
+                    <td><strong>段4：论点3</strong></td>
+                    <td>第三个理由及其解释</td>
+                    <td>In addition... / What is more...</td>
+                </tr>
+                <tr>
+                    <td><strong>段5：结尾</strong></td>
+                    <td>总结观点，提出建议</td>
+                    <td>In conclusion... / Therefore...</td>
+                </tr>
+            </table>
+
+            <h3>如何展开一个论点</h3>
+            <div class="template-box">
+                <strong>三步展开法：论点 → 论据 → 论证</strong><br><br>
+                <strong>Step 1 论点（Topic Sentence）：</strong><br>
+                Regular exercise is beneficial to our health.<br><br>
+                <strong>Step 2 论据（Evidence）：</strong><br>
+                For example, it can strengthen our heart and improve blood circulation.<br><br>
+                <strong>Step 3 论证（Explanation）：</strong><br>
+                This not only reduces the risk of heart disease but also enhances our overall well-being.<br><br>
+                ✓ 最强的写法：论点 + 多个具体例子 + 逻辑论证
+            </div>
+
+            <h3>常见论证手法</h3>
+            <ul style="font-size:13px;">
+                <li><strong>举例论证</strong>（Examples）：For instance, a recent study shows...</li>
+                <li><strong>对比论证</strong>（Comparison）：In contrast, without exercise...</li>
+                <li><strong>因果论证</strong>（Cause-Effect）：As a result, this leads to...</li>
+                <li><strong>权威论证</strong>（Authority）：According to health experts...</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">🎯 开篇与结尾的高分写法</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>开篇高分表达</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 强开篇示例：</div>
+                <div class="example-en">There is no denying that technology plays an increasingly important role in our daily lives.</div>
+                <div class="example-en">With the rapid development of the Internet, online learning has become a major trend in education.</div>
+                <div class="example-cn">【特点】：承认主题的重要性，为后续论点打下基础</div>
+            </div>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 避免的开篇：</div>
+                <div class="example-en">Today I want to talk about technology.</div>
+                <div class="example-cn">【问题】：太简单，没有吸引力，缺乏学术性</div>
+            </div>
+
+            <h3>结尾高分表达</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 强结尾示例：</div>
+                <div class="example-en">In conclusion, while technology brings challenges, its benefits far outweigh the drawbacks, and we should embrace it wisely.</div>
+                <div class="example-en">Therefore, it is imperative that we take immediate action to address this issue before it becomes more serious.</div>
+                <div class="example-cn">【特点】：总结观点，强调意义，可加建议或展望</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块3：高级句式与表达 -->
+<div class="container" id="sec3">
+    <h2>3️⃣ 高级句式与表达</h2>
+    <p style="color:#5f6368;font-size:14px;">用高级句式代替简单句，直接提升作文档次。这是从及格到优秀的关键。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">⬆️ 倒装与强调句</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>倒装句（用于强调）</h3>
+            <div class="example-box">
+                <div class="example-label">常见倒装形式：</div>
+                <div class="example-en">❌ Only through education can we solve this problem.</div>
+                <div class="example-en">✅ Only through education can we solve this problem. ← 强调教育的重要性</div>
+                <div class="example-en">❌ Nowhere else can we find such beautiful scenery.</div>
+                <div class="example-en">✅ Nowhere else can we find such beautiful scenery. ← 强调地方的独特性</div>
+            </div>
+
+            <h3>强调句（It is... that）</h3>
+            <div class="example-box">
+                <div class="example-label">强调句结构：</div>
+                <div class="example-en">It is the teacher's guidance that helps us succeed.</div>
+                <div class="example-en">（强调了"老师的指导"这个因素）</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">🎯 非谓语动词与复杂从句</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>非谓语作修饰（显得高级）</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 用分词短语修饰：</div>
+                <div class="example-en">❌ Faced with various challenges, young people are struggling.</div>
+                <div class="example-en">✅ Facing numerous challenges, young people demonstrate remarkable resilience. ← 更自然</div>
+            </div>
+
+            <h3>常见高级替换词</h3>
+            <ul style="font-size:13px;">
+                <li>instead of → in lieu of / in place of</li>
+                <li>in order to → so as to / to</li>
+                <li>because → since / as / for the reason that</li>
+                <li>although → despite / in spite of</li>
+                <li>use → utilize / employ</li>
+                <li>good → excellent / exceptional / outstanding</li>
+                <li>interesting → compelling / fascinating / intriguing</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- 模块4：常见写作错误与改正 -->
+<div class="container" id="sec4">
+    <h2>4️⃣ 常见写作错误与改正</h2>
+    <p style="color:#5f6368;font-size:14px;">避免这些高频错误，直接提升分数5-10分。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">❌ 语法错误类</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>时态一致错误</h3>
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误：</div>
+                <div class="example-en">Last year, I went to Beijing and I visit the Great Wall.</div>
+                <div class="example-cn">【问题】：went（过去式）+ visit（现在式） 时态混乱</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 修正：</div>
+                <div class="example-en">Last year, I went to Beijing and visited the Great Wall.</div>
+            </div>
+
+            <h3>单复数错误</h3>
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误：</div>
+                <div class="example-en">The team are trying their best. ← 在美式英语中应该用单数</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 修正：</div>
+                <div class="example-en">The team is trying its best.</div>
+            </div>
+
+            <h3>主谓不一致</h3>
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误：</div>
+                <div class="example-en">Neither of the students have completed the assignment.</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 修正：</div>
+                <div class="example-en">Neither of the students has completed the assignment.</div>
+                <div class="example-cn">（neither...nor 作主语时，谓语与最近的主语一致）</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">❌ 表达错误类（中文式英文）</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 中文直译（错误）：</div>
+                <div class="example-en">I think that learning is important, so I study hard.</div>
+                <div class="example-cn">【问题】：句式生硬，不符合英文表达习惯</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 自然表达（正确）：</div>
+                <div class="example-en">Recognizing the importance of learning, I dedicate myself to my studies.</div>
+            </div>
+
+            <h3>搭配不当错误</h3>
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误搭配：</div>
+                <div class="example-en">Do homework ← 应该用 do assignments / complete homework</div>
+                <div class="example-en">Play computer ← 应该用 play computer games</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">❌ 逻辑错误类</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>论证不周的例子</h3>
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 论证不足：</div>
+                <div class="example-en">Online learning is good. Therefore, everyone should study online.</div>
+                <div class="example-cn">【问题】：没有解释为什么"好"，跳跃太快</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 充分论证：</div>
+                <div class="example-en">Online learning offers unprecedented flexibility and access to diverse resources. This enables students to tailor their learning pace and choose courses that match their interests, ultimately enhancing their motivation and academic performance.</div>
+            </div>
+
+            <h3>避免常见逻辑错误</h3>
+            <ul style="font-size:13px;">
+                <li>❌ 绝对化：all, every, never → 改为 most, many, often</li>
+                <li>❌ 未支持的断言：主张 X 好，但没给理由 → 加具体例子</li>
+                <li>❌ 混淆相关和因果：A 和 B 一起出现 ≠ A 导致 B</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- 模块5：高分范文分析 -->
+<div class="container" id="sec5">
+    <h2>5️⃣ 高分范文分析</h2>
+    <p style="color:#5f6368;font-size:14px;">学习优秀作文的结构、表达和论证方式。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">📖 范文一：议论文示例</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>题目：Should teenagers spend more time on hobbies?</h3>
+
+            <div class="template-box" style="border-color:#34a853;">
+                <strong>【开篇】</strong><br>
+                In today's fast-paced world, the question of how teenagers should allocate their time is increasingly debated. While academic pursuits are undeniably important, I firmly believe that teenagers should dedicate more time to hobbies, as these activities foster personal development and emotional well-being.<br><br>
+
+                <strong>【论点1】</strong><br>
+                First and foremost, hobbies provide an avenue for self-discovery and the development of personal interests. Engaging in activities such as music, art, or sports allows teenagers to explore their talents and passions. For instance, a student who takes up painting might discover a natural gift and pursue a creative career path that traditional schooling alone could never have revealed.<br><br>
+
+                <strong>【论点2】</strong><br>
+                Moreover, hobbies serve as a crucial outlet for stress relief and mental health. In an era where academic pressure is mounting, hobbies offer teenagers a healthy escape. Studies have shown that regular participation in enjoyable activities can reduce anxiety and depression among adolescents, ultimately improving their overall well-being and academic performance.<br><br>
+
+                <strong>【论点3】</strong><br>
+                In addition, hobbies cultivate valuable life skills such as patience, discipline, and teamwork. Whether joining a sports team or participating in a debate club, teenagers learn to collaborate with peers and develop social competence that extends beyond the classroom.<br><br>
+
+                <strong>【结尾】</strong><br>
+                In conclusion, while balancing academic responsibilities is essential, allocating more time to hobbies is equally vital for teenagers' holistic development. Schools should encourage students to pursue their interests, as this investment in personal growth will ultimately yield individuals who are not only academically proficient but also emotionally resilient and socially skilled.<br><br>
+
+                <strong style="color:#137333;">【亮点分析】</strong><br>
+                ✓ 开篇直接阐述论点，承认对立观点（balance）<br>
+                ✓ 三个论点结构清晰，每个都有例子支持<br>
+                ✓ 高级词汇：allocate, foster, undeniably, cultivation<br>
+                ✓ 复杂句式：非谓语、从句、倒装<br>
+                ✓ 结尾有力，呼应开篇，提出更广的意义
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块6：词汇与搭配精选 -->
+<div class="container" id="sec6">
+    <h2>6️⃣ 词汇与搭配精选</h2>
+    <p style="color:#5f6368;font-size:14px;">高分作文必备的学术性词汇和搭配。</p>
+
+    <div class="writing-module" onclick="toggleModule(this)">
+        <div class="wm-header">
+            <div class="wm-title">📚 学术性连接词与转折</div>
+            <div class="wm-toggle">▼</div>
+        </div>
+        <div class="wm-content">
+            <h3>论证常用连接词</h3>
+            <ul style="font-size:13px;">
+                <li><strong>开篇：</strong> It is undeniable that... / There is no denying that... / It goes without saying that...</li>
+                <li><strong>递进：</strong> Furthermore / Moreover / In addition / What is more</li>
+                <li><strong>对比：</strong> In contrast / On the other hand / However / Nevertheless</li>
+                <li><strong>原因：</strong> This is because / The reason is that / Due to / As a result of</li>
+                <li><strong>结论：</strong> In conclusion / To sum up / In short / Therefore</li>
+            </ul>
+
+            <h3>升级你的词汇库</h3>
+            <table class="comparison-table">
+                <tr><th>简单词</th><th>高级替换</th></tr>
+                <tr><td>good</td><td>excellent / outstanding / remarkable / exceptional</td></tr>
+                <tr><td>bad</td><td>adverse / detrimental / harmful / problematic</td></tr>
+                <tr><td>important</td><td>crucial / essential / vital / paramount</td></tr>
+                <tr><td>think</td><td>maintain / argue / contend / assert</td></tr>
+                <tr><td>show</td><td>demonstrate / illustrate / reveal / indicate</td></tr>
+                <tr><td>help</td><td>facilitate / contribute to / enable / foster</td></tr>
+                <tr><td>use</td><td>utilize / employ / exploit / leverage</td></tr>
+            </table>
+
+            <h3>高分搭配（常见短语）</h3>
+            <ul style="font-size:13px;">
+                <li>make progress = make headway</li>
+                <li>solve a problem = address an issue / tackle a challenge</li>
+                <li>have an effect = exert an influence / have an impact</li>
+                <li>improve oneself = enhance one's competence / develop one's potential</li>
+                <li>increase awareness = raise consciousness / promote understanding</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- 末尾：自查清单 -->
+<div class="container">
+    <h2>📋 完成作文后的自查清单</h2>
+    <div class="checklist">
+        <h4>语法与拼写</h4>
+        <ul>
+            <li>☐ 所有动词时态前后一致？</li>
+            <li>☐ 主谓搭配正确？（单复数）</li>
+            <li>☐ 没有拼写错误？</li>
+            <li>☐ 标点符号使用正确？</li>
+        </ul>
+
+        <h4>内容与逻辑</h4>
+        <ul>
+            <li>☐ 开篇清楚表明了论点？</li>
+            <li>☐ 每个论点都有具体例子支持？</li>
+            <li>☐ 段落之间的逻辑连接清晰？（用了合适的连接词）</li>
+            <li>☐ 结尾有力地总结了观点？</li>
+        </ul>
+
+        <h4>表达与高级性</h4>
+        <ul>
+            <li>☐ 避免了过多重复的简单句？</li>
+            <li>☐ 用了至少2-3个高级表达或复杂句式？</li>
+            <li>☐ 避免了中文直译的表达方式？</li>
+            <li>☐ 词汇选择是否学术性和多样化？</li>
+        </ul>
+
+        <h4>整体检查</h4>
+        <ul>
+            <li>☐ 字数在要求范围内？</li>
+            <li>☐ 有没有偏题或跑题？</li>
+            <li>☐ 是否符合题目要求的文体？（应用文/议论文/等）</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleModule(el) {
+        var content = el.querySelector('.wm-content');
+        var toggle = el.querySelector('.wm-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+
+    function jumpToSection(sectionId) {
+        var element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
+
+</body>
+</html>

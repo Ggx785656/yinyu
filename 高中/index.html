@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中英语进阶学习系统</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 70px;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #ea4335, #ff6d5a);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+        .back-btn {
+            position: absolute; left: 20px;
+            background: rgba(255,255,255,0.2) !important;
+            padding: 6px 12px !important;
+            font-size: 13px !important;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+        .hero h1 { font-size: 2.2em; margin-bottom: 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .hero p { font-size: 1em; opacity: 0.95; max-width: 600px; margin: 0 auto; }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        h2 { color: #ea4335; font-size: 1.4em; margin: 20px 0 15px; border-bottom: 3px solid #ff6d5a; padding-bottom: 10px; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .feature {
+            background: #fef7e0;
+            border: 2px solid #f9ab00;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .feature .icon { font-size: 40px; margin-bottom: 8px; }
+        .feature .label { font-weight: 600; color: #202124; font-size: 14px; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .card {
+            background: linear-gradient(135deg, #e8f0fe, #f1f3f4);
+            border: 2px solid #dadce0;
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #ea4335;
+        }
+        .card .icon { font-size: 36px; margin-bottom: 10px; }
+        .card h3 { color: #202124; font-size: 1.1em; margin-bottom: 8px; }
+        .card p { font-size: 13px; color: #5f6368; line-height: 1.5; }
+        .card .tag {
+            display: inline-block;
+            background: #ea4335;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .roadmap {
+            background: #e8f0fe;
+            border-left: 4px solid #ea4335;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .roadmap h4 { color: #ea4335; margin-bottom: 8px; }
+        .roadmap p { font-size: 14px; color: #5f6368; line-height: 1.6; }
+
+        .footer { text-align: center; color: #5f6368; padding: 20px; font-size: 13px; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6em; }
+            .container { padding: 15px; }
+            .cards { grid-template-columns: 1fr; }
+            .features { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="../start.html" class="back-btn">← 学习阶段</a>
+    <a href="index.html" class="active">🎯 高中首页</a>
+    <a href="高级语法.html">📖 高级语法</a>
+    <a href="词汇进阶.html">💬 词汇进阶</a>
+    <a href="阅读理解.html">📖 阅读训练</a>
+    <a href="听力训练.html">🎧 听力训练</a>
+    <a href="写作表达.html">✍️ 写作表达</a>
+    <a href="../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+    <h1>🎯 高中英语进阶学习系统</h1>
+    <p>高一到高三系统进阶 · 衔接初中、冲刺高考 · 4000+ 核心词汇 · 8 大语法专项</p>
+</div>
+
+<div class="container">
+    <h2>📊 学习概览</h2>
+
+    <div class="features">
+        <div class="feature">
+            <div class="icon">📚</div>
+            <div class="label">核心词汇</div>
+            <div style="font-size:20px;color:#ea4335;font-weight:bold;margin-top:4px;">4000+</div>
+        </div>
+        <div class="feature">
+            <div class="icon">📖</div>
+            <div class="label">语法模块</div>
+            <div style="font-size:20px;color:#ea4335;font-weight:bold;margin-top:4px;">8大类</div>
+        </div>
+        <div class="feature">
+            <div class="icon">✍️</div>
+            <div class="label">真题资源</div>
+            <div style="font-size:20px;color:#ea4335;font-weight:bold;margin-top:4px;">历年试卷</div>
+        </div>
+        <div class="feature">
+            <div class="icon">🎯</div>
+            <div class="label">目标层级</div>
+            <div style="font-size:20px;color:#ea4335;font-weight:bold;margin-top:4px;">高一~高三</div>
+        </div>
+    </div>
+
+    <div class="roadmap">
+        <h4>🗺️ 学习进度路线图</h4>
+        <p><strong>初高衔接：</strong>需要复习初中语法、词汇、写作基础，可前往 <a href="../index.html" style="color:#ea4335;">📚 初中英语</a> 板块<br>
+        <strong>高一阶段（必修）：</strong>完成时态、虚拟语气入门、长难句分析、写作启蒙<br>
+        <strong>高二阶段（进阶）：</strong>非谓语动词、从句进阶、词汇深化、学术阅读<br>
+        <strong>高三阶段（冲刺）：</strong>高考专项、真题训练、模拟考试、作文高分</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2>🎓 核心学习模块</h2>
+
+    <div class="cards">
+        <a href="高级语法.html" class="card">
+            <div class="icon">📖</div>
+            <h3>高级语法深化</h3>
+            <p>8 大高级语法专项：虚拟语气、非谓语、复杂从句、倒装强调等。高一到高三系统化语法进阶。</p>
+            <span class="tag">高一→高三 递进</span>
+        </a>
+
+        <a href="词汇进阶.html" class="card">
+            <div class="icon">💬</div>
+            <h3>词汇进阶与同义词辨析</h3>
+            <p>4000+ 核心高频词汇，包含词根词缀记忆法、同义词对比辨析、搭配短语集合。</p>
+            <span class="tag">4000+ 词汇库</span>
+        </a>
+
+        <a href="阅读理解.html" class="card">
+            <div class="icon">📚</div>
+            <h3>阅读理解专项训练</h3>
+            <p>从初中简单段落 → 高考学术长文。题型讲解、快速定位技巧、真题实战练习。</p>
+            <span class="tag">4 大题型</span>
+        </a>
+
+        <a href="听力训练.html" class="card">
+            <div class="icon">🎧</div>
+            <h3>听力突破提升</h3>
+            <p>从日常对话 → 学术讲座。不同口音、语速、背景的听力理解，应试技巧全覆盖。</p>
+            <span class="tag">多场景听力</span>
+        </a>
+
+        <a href="写作表达.html" class="card">
+            <div class="icon">✍️</div>
+            <h3>写作与表达</h3>
+            <p>应用文写作（信函、简历）→ 议论文论证。结构框架、高分表达、范文赏析。</p>
+            <span class="tag">应用文 · 议论文 · 高分表达</span>
+        </a>
+
+        <div class="card" style="opacity:0.6;cursor:not-allowed;">
+            <div class="icon">🎯</div>
+            <h3>高考真题库</h3>
+            <p>近 10 年全国卷、各省卷真题。分题型分年份练习，含详细解析和知识点总结。</p>
+            <span class="tag" style="background:#dadce0;">即将上线</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>✨ 系统特色</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+        <div style="background:#e6f4ea;border-left:4px solid #34a853;padding:12px;border-radius:6px;">
+            <strong style="color:#137333;">🔄 递进式学习</strong>
+            <p style="font-size:13px;color:#5f6368;margin-top:4px;">从初二衔接到高三冲刺，难度科学递增</p>
+        </div>
+        <div style="background:#fce8e6;border-left:4px solid #ea4335;padding:12px;border-radius:6px;">
+            <strong style="color:#c5221f;">🎯 考点导向</strong>
+            <p style="font-size:13px;color:#5f6368;margin-top:4px;">高考知识点全覆盖，不走弯路</p>
+        </div>
+        <div style="background:#e8f0fe;border-left:4px solid #1a73e8;padding:12px;border-radius:6px;">
+            <strong style="color:#1a73e8;">💡 大白话讲解</strong>
+            <p style="font-size:13px;color:#5f6368;margin-top:4px;">复杂语法用通俗易懂的方式拆解</p>
+        </div>
+        <div style="background:#f3e8fd;border-left:4px solid #7627bb;padding:12px;border-radius:6px;">
+            <strong style="color:#5e35b1;">📊 智能评测</strong>
+            <p style="font-size:13px;color:#5f6368;margin-top:4px;">练习即时反馈，错题自动记录</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>💡 建议：根据目前年级选择对应阶段开始，可以随时跳级或回顾基础<br>
+    🎧 全站采用 British English（英式发音） · 支持在线练习和离线下载</p>
+</div>
+
+</body>
+</html>

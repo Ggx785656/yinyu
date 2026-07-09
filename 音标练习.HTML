@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音标专项练习 - 初一英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #1a73e8; text-align: center; border-bottom: 2px solid #e8f0fe; padding-bottom: 15px; margin-bottom: 10px; font-size: 1.6em; }
+        h2 { color: #202124; margin: 15px 0 10px; font-size: 1.2em; }
+        .subtitle { text-align: center; color: #5f6368; margin-bottom: 15px; font-size: 14px; }
+
+        /* 模式切换 */
+        .mode-switch { display: flex; gap: 12px; margin: 15px 0; }
+        .mode-btn {
+            flex: 1; padding: 18px; border-radius: 12px; cursor: pointer;
+            border: 3px solid #dadce0; background: #f8f9fa; text-align: center;
+            transition: all 0.2s;
+        }
+        .mode-btn:hover { border-color: #1a73e8; }
+        .mode-btn.active { border-color: #1a73e8; background: #e8f0fe; }
+        .mode-btn .mode-icon { font-size: 32px; }
+        .mode-btn .mode-name { font-weight: bold; color: #202124; margin-top: 6px; }
+        .mode-btn .mode-desc { font-size: 12px; color: #5f6368; margin-top: 4px; }
+
+        /* 设置行 */
+        .setting-row {
+            display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0;
+        }
+        .setting-row label { font-size: 14px; color: #5f6368; font-weight: 500; }
+        select {
+            padding: 9px 14px; border-radius: 6px; border: 1px solid #ccc;
+            font-size: 14px; background: white; cursor: pointer;
+        }
+        .toggle-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+        .toggle {
+            width: 44px; height: 24px; border-radius: 12px; background: #dadce0;
+            position: relative; transition: background 0.2s;
+        }
+        .toggle::after {
+            content: ''; position: absolute; top: 2px; left: 2px;
+            width: 20px; height: 20px; border-radius: 50%; background: white;
+            transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .toggle.on { background: #34a853; }
+        .toggle.on::after { left: 22px; }
+
+        button {
+            background-color: #1a73e8; color: white; border: none;
+            padding: 11px 22px; font-size: 15px; border-radius: 6px;
+            cursor: pointer; font-weight: bold; transition: all 0.2s;
+        }
+        button:hover { background-color: #1557b0; }
+        button:active { transform: scale(0.97); }
+        button:disabled { background: #dadce0; cursor: not-allowed; }
+        .btn-green { background: #34a853; } .btn-green:hover { background: #2b8845; }
+        .btn-orange { background: #f9ab00; color: #333; } .btn-orange:hover { background: #e09900; }
+        .btn-red { background: #ea4335; } .btn-red:hover { background: #c5221f; }
+        .btn-gray { background: #f1f3f4; color: #5f6368; } .btn-gray:hover { background: #dadce0; }
+        .btn-lg { padding: 14px 32px; font-size: 17px; }
+
+        /* 记分条 */
+        .scoreboard {
+            display: none; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            margin: 15px 0; text-align: center;
+        }
+        .score-cell { background: #f8f9fa; border-radius: 8px; padding: 10px; border: 1px solid #e8eaed; }
+        .score-cell .val { font-size: 22px; font-weight: bold; color: #1a73e8; }
+        .score-cell .lbl { font-size: 12px; color: #5f6368; }
+
+        /* 练习区 */
+        .practice-area {
+            display: none;
+            background: #e8f0fe; border: 2px dashed #1a73e8;
+            border-radius: 12px; padding: 25px; margin: 15px 0;
+            text-align: center;
+        }
+        .practice-area.mic-mode { background: #f3e8fd; border-color: #7627bb; }
+
+        .big-ipa {
+            font-size: 64px; font-weight: bold; color: #7627bb;
+            font-family: "Times New Roman", serif;
+            margin: 10px 0; min-height: 90px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cat-badge {
+            display: inline-block; background: #fef7e0; color: #b06000;
+            padding: 3px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .word-hint {
+            font-size: 15px; color: #5f6368; min-height: 26px; margin: 6px 0;
+        }
+        .word-hint b { color: #1a73e8; font-size: 17px; }
+
+        /* 听写输入区 */
+        .ipa-input-display {
+            font-size: 36px; font-weight: bold; color: #1a73e8;
+            font-family: "Times New Roman", serif;
+            background: white; border: 2px solid #1a73e8; border-radius: 10px;
+            min-height: 64px; padding: 8px 20px; margin: 12px auto;
+            max-width: 300px; display: flex; align-items: center; justify-content: center;
+        }
+        .ipa-input-display.empty::before { content: '点下方键盘输入音标'; font-size: 14px; color: #9aa0a6; font-weight: normal; font-family: inherit; }
+
+        /* IPA 软键盘 */
+        .ipa-keyboard { margin: 12px 0; }
+        .kb-group { margin: 8px 0; }
+        .kb-label { font-size: 12px; color: #5f6368; text-align: left; margin-bottom: 4px; font-weight: 600; }
+        .kb-keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+        .kb-key {
+            background: white; border: 1.5px solid #bdc1c6; border-radius: 6px;
+            padding: 7px 12px; font-size: 19px; cursor: pointer;
+            font-family: "Times New Roman", serif; font-weight: bold; color: #202124;
+            transition: all 0.15s; min-width: 46px;
+        }
+        .kb-key:hover { background: #d2e3fc; border-color: #1a73e8; color: #1a73e8; }
+        .kb-key.func { font-family: inherit; font-size: 13px; background: #f1f3f4; }
+
+        /* 控制按钮组 */
+        .ctrl-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+
+        /* 反馈 */
+        .feedback {
+            display: none; padding: 14px; border-radius: 8px; margin: 12px auto;
+            font-size: 15px; font-weight: 500; max-width: 500px;
+        }
+        .feedback.ok { background: #e6f4ea; color: #137333; border: 1.5px solid #34a853; }
+        .feedback.no { background: #fce8e6; color: #c5221f; border: 1.5px solid #ea4335; }
+        .feedback.info { background: #fef7e0; color: #b06000; border: 1.5px solid #f9ab00; }
+        .feedback .big-answer { font-size: 30px; font-family: "Times New Roman", serif; }
+
+        /* 麦克风动画 */
+        .mic-status {
+            display: none; margin: 10px auto; font-size: 15px; color: #7627bb; font-weight: 600;
+        }
+        .mic-status.listening { display: block; animation: micPulse 1s infinite; }
+        @keyframes micPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+        .recog-result { font-size: 14px; color: #5f6368; min-height: 22px; margin: 4px 0; }
+
+        /* 结算卡 */
+        .result-card {
+            display: none;
+            background: linear-gradient(135deg, #e8f0fe, #f3e8fd);
+            border: 2px solid #1a73e8; border-radius: 14px;
+            padding: 28px; margin: 15px 0; text-align: center;
+        }
+        .result-card .stars { font-size: 40px; letter-spacing: 6px; }
+        .result-card .final-score { font-size: 56px; font-weight: bold; color: #1a73e8; }
+        .result-card .score-detail {
+            display: flex; justify-content: center; gap: 24px; margin: 14px 0; flex-wrap: wrap;
+        }
+        .result-card .sd-item { font-size: 14px; color: #5f6368; }
+        .result-card .sd-item b { font-size: 20px; color: #202124; display: block; }
+        .result-comment { font-size: 16px; color: #7627bb; font-weight: 600; margin: 8px 0; }
+        .wrong-in-session { font-size: 14px; color: #c5221f; margin-top: 8px; }
+        .wrong-in-session .ipa-chip { font-family: "Times New Roman", serif; font-weight: bold; font-size: 17px; }
+
+        /* 错题本 */
+        .wrong-book-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        .wrong-chip {
+            background: #fce8e6; border: 1.5px solid #ea4335; border-radius: 8px;
+            padding: 6px 14px; font-size: 16px; color: #c5221f;
+            font-family: "Times New Roman", serif; font-weight: bold; cursor: pointer;
+            transition: all 0.15s;
+        }
+        .wrong-chip:hover { background: #f8d7da; transform: scale(1.05); }
+        .wrong-chip small { font-family: inherit; font-size: 11px; font-weight: normal; }
+        .empty-tip { color: #9aa0a6; font-size: 14px; }
+
+        /* 历史成绩 */
+        .history-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+        .history-table th { background: #f1f3f4; padding: 8px; text-align: left; color: #5f6368; }
+        .history-table td { padding: 8px; border-bottom: 1px solid #e8eaed; }
+
+        .compat-warn {
+            display: none; background: #fef7e0; border: 1.5px solid #f9ab00;
+            border-radius: 8px; padding: 12px; font-size: 13px; color: #b06000; margin: 10px 0;
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .mode-switch { flex-direction: column; }
+            .big-ipa { font-size: 48px; }
+            .scoreboard { grid-template-columns: repeat(2, 1fr); }
+            .kb-key { padding: 6px 9px; font-size: 17px; min-width: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="英语.HTML">📖 拼读工具</a>
+    <a href="音标图谱.HTML">🗺️ 音标图谱</a>
+    <a href="音标练习.HTML" class="active">🎤 音标练习</a>
+    <a href="语法入门.HTML">📝 语法入门</a>
+    <a href="英语写作入门.HTML">✍️ 写作入门</a>
+    <a href="index.html#grade2">初二 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>🎤 音标专项练习与智能打分</h1>
+    <p class="subtitle">两种模式双向练习：听音写标 ↔ 见标发音 · 系统自动记录错题并综合打分</p>
+
+    <!-- 模式选择 -->
+    <div class="mode-switch">
+        <div id="modeDictation" class="mode-btn active" onclick="setMode('dictation')">
+            <div class="mode-icon">👂✍️</div>
+            <div class="mode-name">听写模式</div>
+            <div class="mode-desc">听两个例词发音 → 写出共同的音标</div>
+        </div>
+        <div id="modeSpeaking" class="mode-btn" onclick="setMode('speaking')">
+            <div class="mode-icon">👀🎙️</div>
+            <div class="mode-name">发音模式（麦克风）</div>
+            <div class="mode-desc">看音标 → 对麦克风读出含该音的单词</div>
+        </div>
+    </div>
+
+    <!-- 范围与设置 -->
+    <div class="setting-row">
+        <label>练习范围：</label>
+        <select id="rangeSelect">
+            <option value="all">全部 44 个音标</option>
+            <option value="vowel-all">全部元音（20个）</option>
+            <option value="short">短元音（7个）</option>
+            <option value="long">长元音（5个）</option>
+            <option value="diph">双元音（8个）</option>
+            <option value="cons-all">全部辅音（24个）</option>
+            <option value="plosive">爆破音（6个）</option>
+            <option value="fricative">摩擦音（9个）</option>
+            <option value="affricate-nasal">塞擦音+鼻音（5个）</option>
+            <option value="approx">近音/边音（4个）</option>
+            <option value="wrong">📕 只练错题本</option>
+        </select>
+        <div class="toggle-wrap" onclick="toggleHint()" id="hintToggleWrap" style="display:none;">
+            <div class="toggle" id="hintToggle"></div>
+            <span style="font-size:13px;color:#5f6368;">显示例词提示（用了提示不计入满分）</span>
+        </div>
+    </div>
+
+    <div class="ctrl-row" style="justify-content:flex-start;">
+        <button class="btn-lg btn-green" id="startBtn" onclick="startSession()">▶️ 开始练习</button>
+        <button class="btn-lg btn-red" id="endBtn" onclick="endSession()" style="display:none;">⏹ 结束并结算</button>
+    </div>
+
+    <div id="compatWarn" class="compat-warn"></div>
+
+    <!-- 记分条 -->
+    <div class="scoreboard" id="scoreboard">
+        <div class="score-cell"><div class="val" id="sbIndex">0</div><div class="lbl">当前题号</div></div>
+        <div class="score-cell"><div class="val" id="sbCorrect" style="color:#34a853;">0</div><div class="lbl">答对</div></div>
+        <div class="score-cell"><div class="val" id="sbWrong" style="color:#ea4335;">0</div><div class="lbl">答错/跳过</div></div>
+        <div class="score-cell"><div class="val" id="sbTimer">0s</div><div class="lbl">本题用时</div></div>
+    </div>
+
+    <!-- ============ 听写模式练习区 ============ -->
+    <div class="practice-area" id="dictationArea">
+        <div class="cat-badge" id="dCatBadge">准备中...</div>
+        <p style="font-size:15px;color:#202124;">🔊 仔细听下面两个单词，写出它们<strong>共同包含的音标</strong></p>
+        <div class="ctrl-row">
+            <button onclick="playCurrentWords()">🔊 重播</button>
+            <button onclick="playCurrentWords(true)" class="btn-orange">🐢 慢速</button>
+        </div>
+        <div class="word-hint" id="dWordHint"></div>
+
+        <div class="ipa-input-display empty" id="ipaDisplay"></div>
+
+        <!-- IPA 软键盘 -->
+        <div class="ipa-keyboard">
+            <div class="kb-group">
+                <div class="kb-label">元音（红：短 · 绿：长 · 黄：双）</div>
+                <div class="kb-keys" id="kbVowels"></div>
+            </div>
+            <div class="kb-group">
+                <div class="kb-label">辅音</div>
+                <div class="kb-keys" id="kbCons"></div>
+            </div>
+            <div class="kb-group">
+                <div class="kb-keys">
+                    <button class="kb-key func" onclick="kbBackspace()">⌫ 退格</button>
+                    <button class="kb-key func" onclick="kbClear()">🗑 清空</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctrl-row">
+            <button class="btn-green btn-lg" onclick="submitDictation()">✅ 提交答案</button>
+            <button class="btn-orange" onclick="peekAnswer()">👁 查看答案</button>
+            <button class="btn-gray" onclick="nextQuestion()">⏭️ 下一题</button>
+        </div>
+        <div class="feedback" id="dFeedback"></div>
+    </div>
+
+    <!-- ============ 发音模式练习区 ============ -->
+    <div class="practice-area mic-mode" id="speakingArea">
+        <div class="cat-badge" id="sCatBadge">准备中...</div>
+        <p style="font-size:15px;color:#202124;">🎙️ 看下面的音标，<strong>对着麦克风读出一个含这个音的单词</strong>（例如看到 /æ/ 可以读 cat）</p>
+        <div class="big-ipa" id="sIpaShow">/ /</div>
+        <div class="word-hint" id="sWordHint"></div>
+        <div class="mic-status" id="micStatus">🎙️ 正在听，请发音...</div>
+        <div class="recog-result" id="recogResult"></div>
+        <div class="ctrl-row">
+            <button class="btn-lg" onclick="startListening()" id="micBtn">🎙️ 开始识音 / 重试</button>
+            <button class="btn-orange" onclick="showSpeakHint()">💡 给点提示</button>
+        </div>
+        <div class="ctrl-row">
+            <button class="btn-green" onclick="manualCorrect()">✔️ 我读对了（自评）</button>
+            <button class="btn-gray" onclick="skipSpeaking()">⏭️ 跳过（记错题）</button>
+        </div>
+        <div class="feedback" id="sFeedback"></div>
+    </div>
+
+    <!-- ============ 结算卡 ============ -->
+    <div class="result-card" id="resultCard">
+        <div class="stars" id="rStars">⭐⭐⭐⭐⭐</div>
+        <div class="final-score" id="rScore">0</div>
+        <div class="result-comment" id="rComment"></div>
+        <div class="score-detail">
+            <div class="sd-item"><b id="rTotal">0</b>总题数</div>
+            <div class="sd-item"><b id="rAccuracy" style="color:#34a853;">0%</b>独立正确率<br><small>(不含看答案/提示)</small></div>
+            <div class="sd-item"><b id="rAvgTime">0s</b>平均每题用时</div>
+            <div class="sd-item"><b id="rPeeked" style="color:#f9ab00;">0</b>看答案次数</div>
+        </div>
+        <div class="wrong-in-session" id="rWrongList"></div>
+        <div class="ctrl-row" style="margin-top:14px;">
+            <button class="btn-green" onclick="startSession()">🔄 再来一轮</button>
+            <button class="btn-gray" onclick="document.getElementById('resultCard').style.display='none'">收起</button>
+        </div>
+    </div>
+</div>
+
+<!-- 错题本 -->
+<div class="container">
+    <h2>📕 我的错题本 <small style="font-size:12px;color:#9aa0a6;font-weight:normal;">（自动保存在本机，点击音标可听例词发音）</small></h2>
+    <div class="wrong-book-grid" id="wrongBookGrid"></div>
+    <div class="ctrl-row" style="justify-content:flex-start;">
+        <button class="btn-red" onclick="clearWrongBook()" style="font-size:13px;padding:8px 16px;">🗑 清空错题本</button>
+    </div>
+</div>
+
+<!-- 历史成绩 -->
+<div class="container">
+    <h2>📈 历史成绩（最近10次）</h2>
+    <div style="overflow-x:auto;">
+        <table class="history-table" id="historyTable">
+            <tr><th>时间</th><th>模式</th><th>范围</th><th>题数</th><th>正确率</th><th>综合得分</th></tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    // ================= 音标数据库（44个，英式RP） =================
+    var PHONEMES = [
+        // 短元音 short (7)
+        {ipa:"ɪ",  cat:"short", catName:"短元音", words:["bit","sit","big","fish"]},
+        {ipa:"e",  cat:"short", catName:"短元音", words:["bed","ten","red","pen"]},
+        {ipa:"æ",  cat:"short", catName:"短元音", words:["cat","bag","hat","map"]},
+        {ipa:"ɒ",  cat:"short", catName:"短元音", words:["hot","dog","box","fox"]},
+        {ipa:"ʊ",  cat:"short", catName:"短元音", words:["put","book","look","good"]},
+        {ipa:"ʌ",  cat:"short", catName:"短元音", words:["cup","sun","run","bus"]},
+        {ipa:"ə",  cat:"short", catName:"短元音", words:["about","ago","sofa","banana"]},
+        // 长元音 long (5)
+        {ipa:"iː", cat:"long", catName:"长元音", words:["see","tree","meet","sea"]},
+        {ipa:"ɑː", cat:"long", catName:"长元音", words:["car","far","park","arm"]},
+        {ipa:"ɔː", cat:"long", catName:"长元音", words:["door","four","ball","tall"]},
+        {ipa:"uː", cat:"long", catName:"长元音", words:["moon","food","blue","two"]},
+        {ipa:"ɜː", cat:"long", catName:"长元音", words:["bird","girl","her","turn"]},
+        // 双元音 diph (8)
+        {ipa:"eɪ", cat:"diph", catName:"双元音", words:["cake","name","day","rain"]},
+        {ipa:"aɪ", cat:"diph", catName:"双元音", words:["bike","time","my","five"]},
+        {ipa:"ɔɪ", cat:"diph", catName:"双元音", words:["boy","toy","coin","oil"]},
+        {ipa:"əʊ", cat:"diph", catName:"双元音", words:["home","go","boat","nose"]},
+        {ipa:"aʊ", cat:"diph", catName:"双元音", words:["now","cow","house","out"]},
+        {ipa:"ɪə", cat:"diph", catName:"双元音", words:["here","ear","near","dear"]},
+        {ipa:"eə", cat:"diph", catName:"双元音", words:["hair","bear","care","air"]},
+        {ipa:"ʊə", cat:"diph", catName:"双元音", words:["tour","sure","poor","pure"]},
+        // 爆破音 plosive (6)
+        {ipa:"p", cat:"plosive", catName:"爆破音", words:["pen","pig","pot","park"]},
+        {ipa:"b", cat:"plosive", catName:"爆破音", words:["bag","big","book","bed"]},
+        {ipa:"t", cat:"plosive", catName:"爆破音", words:["ten","top","time","tea"]},
+        {ipa:"d", cat:"plosive", catName:"爆破音", words:["dog","day","door","dad"]},
+        {ipa:"k", cat:"plosive", catName:"爆破音", words:["cat","key","cake","kite"]},
+        {ipa:"g", cat:"plosive", catName:"爆破音", words:["go","game","girl","get"]},
+        // 摩擦音 fricative (9)
+        {ipa:"f", cat:"fricative", catName:"摩擦音", words:["fish","five","four","fun"]},
+        {ipa:"v", cat:"fricative", catName:"摩擦音", words:["van","very","voice","love"]},
+        {ipa:"θ", cat:"fricative", catName:"摩擦音", words:["thin","think","three","mouth"]},
+        {ipa:"ð", cat:"fricative", catName:"摩擦音", words:["this","that","they","mother"]},
+        {ipa:"s", cat:"fricative", catName:"摩擦音", words:["sit","sun","see","six"]},
+        {ipa:"z", cat:"fricative", catName:"摩擦音", words:["zoo","zero","zip","nose"]},
+        {ipa:"ʃ", cat:"fricative", catName:"摩擦音", words:["ship","she","shop","shoe"]},
+        {ipa:"ʒ", cat:"fricative", catName:"摩擦音", words:["measure","television","usually","pleasure"]},
+        {ipa:"h", cat:"fricative", catName:"摩擦音", words:["hat","home","hand","hot"]},
+        // 塞擦音 affricate (2)
+        {ipa:"tʃ", cat:"affricate", catName:"塞擦音", words:["chip","chair","chin","teacher"]},
+        {ipa:"dʒ", cat:"affricate", catName:"塞擦音", words:["jam","jump","juice","orange"]},
+        // 鼻音 nasal (3)
+        {ipa:"m", cat:"nasal", catName:"鼻音", words:["man","map","mum","me"]},
+        {ipa:"n", cat:"nasal", catName:"鼻音", words:["net","no","nine","name"]},
+        {ipa:"ŋ", cat:"nasal", catName:"鼻音", words:["sing","king","ring","song"]},
+        // 近音 approx (4)
+        {ipa:"l", cat:"approx", catName:"边音", words:["leg","look","like","ball"]},
+        {ipa:"r", cat:"approx", catName:"近音", words:["red","run","rain","room"]},
+        {ipa:"w", cat:"approx", catName:"半元音", words:["wet","we","water","window"]},
+        {ipa:"j", cat:"approx", catName:"半元音", words:["yes","you","yellow","year"]}
+    ];
+
+    var RANGE_MAP = {
+        "all": function(p){ return true; },
+        "vowel-all": function(p){ return ["short","long","diph"].indexOf(p.cat) !== -1; },
+        "short": function(p){ return p.cat === "short"; },
+        "long": function(p){ return p.cat === "long"; },
+        "diph": function(p){ return p.cat === "diph"; },
+        "cons-all": function(p){ return ["plosive","fricative","affricate","nasal","approx"].indexOf(p.cat) !== -1; },
+        "plosive": function(p){ return p.cat === "plosive"; },
+        "fricative": function(p){ return p.cat === "fricative"; },
+        "affricate-nasal": function(p){ return p.cat === "affricate" || p.cat === "nasal"; },
+        "approx": function(p){ return p.cat === "approx"; }
+    };
+
+    // ================= 全局状态 =================
+    var mode = 'dictation';          // dictation | speaking
+    var sessionActive = false;
+    var currentPhoneme = null;
+    var currentPeeked = false;
+    var questionStart = 0;
+    var timerInterval = null;
+    var sessionItems = [];           // {ipa, correct, peeked, timeMs}
+    var recognition = null;
+    var showHintAlways = false;
+    var usedIpas = [];
+
+    // ================= 英式发音 =================
+    function speak(text, slow) {
+        if (!('speechSynthesis' in window)) return;
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = slow ? 0.4 : 0.75;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang === 'en-GB') { u.voice = voices[i]; break; }
+        }
+        window.speechSynthesis.speak(u);
+    }
+
+    // ================= 模式与设置 =================
+    function setMode(m) {
+        if (sessionActive) {
+            if (!confirm('切换模式将结束当前练习并结算，确定吗？')) return;
+            endSession();
+        }
+        mode = m;
+        document.getElementById('modeDictation').classList.toggle('active', m === 'dictation');
+        document.getElementById('modeSpeaking').classList.toggle('active', m === 'speaking');
+        document.getElementById('hintToggleWrap').style.display = (m === 'speaking') ? 'flex' : 'none';
+        checkCompat();
+    }
+
+    function toggleHint() {
+        showHintAlways = !showHintAlways;
+        document.getElementById('hintToggle').classList.toggle('on', showHintAlways);
+        if (sessionActive && mode === 'speaking' && showHintAlways) showSpeakHint();
+    }
+
+    function checkCompat() {
+        var warn = document.getElementById('compatWarn');
+        var msgs = [];
+        if (!('speechSynthesis' in window)) {
+            msgs.push('⚠️ 当前浏览器不支持语音合成（听写模式无法播音），请使用 Chrome 或 Edge。');
+        }
+        if (mode === 'speaking') {
+            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                msgs.push('⚠️ 当前浏览器不支持语音识别，发音模式请使用 <strong>Chrome / Edge 浏览器</strong>。您仍可用"我读对了（自评）"按钮手动练习。');
+            } else if (location.protocol === 'file:') {
+                msgs.push('⚠️ 直接双击打开的本地文件（file://）通常无法使用麦克风。建议通过本地服务器（localhost）访问，或使用自评按钮。');
+            }
+        }
+        warn.innerHTML = msgs.join('<br>');
+        warn.style.display = msgs.length ? 'block' : 'none';
+    }
+
+    // ================= 题库与出题 =================
+    function getPool() {
+        var range = document.getElementById('rangeSelect').value;
+        if (range === 'wrong') {
+            var wb = loadWrongBook();
+            var pool = PHONEMES.filter(function(p){ return wb[p.ipa]; });
+            return pool;
+        }
+        return PHONEMES.filter(RANGE_MAP[range] || RANGE_MAP.all);
+    }
+
+    function pickPhoneme() {
+        var pool = getPool();
+        if (!pool.length) return null;
+        // 避免短时间重复：一轮内不重复，直到用完重置
+        var avail = pool.filter(function(p){ return usedIpas.indexOf(p.ipa) === -1; });
+        if (!avail.length) { usedIpas = []; avail = pool; }
+        var p = avail[Math.floor(Math.random() * avail.length)];
+        usedIpas.push(p.ipa);
+        return p;
+    }
+
+    // ================= 会话控制 =================
+    function startSession() {
+        var pool = getPool();
+        if (!pool.length) {
+            alert('错题本是空的，先去练习攒点"错题"吧！（也可以选择其他范围）');
+            return;
+        }
+        sessionActive = true;
+        sessionItems = [];
+        usedIpas = [];
+        document.getElementById('startBtn').style.display = 'none';
+        document.getElementById('endBtn').style.display = 'inline-block';
+        document.getElementById('scoreboard').style.display = 'grid';
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('dictationArea').style.display = (mode === 'dictation') ? 'block' : 'none';
+        document.getElementById('speakingArea').style.display = (mode === 'speaking') ? 'block' : 'none';
+        updateScoreboard();
+        nextQuestion();
+    }
+
+    function endSession() {
+        if (!sessionActive) return;
+        sessionActive = false;
+        stopTimer();
+        stopListening();
+        document.getElementById('startBtn').style.display = 'inline-block';
+        document.getElementById('endBtn').style.display = 'none';
+        document.getElementById('dictationArea').style.display = 'none';
+        document.getElementById('speakingArea').style.display = 'none';
+        if (sessionItems.length) showResult();
+    }
+
+    function recordItem(correct, peeked) {
+        var timeMs = Date.now() - questionStart;
+        sessionItems.push({ipa: currentPhoneme.ipa, correct: correct, peeked: peeked, timeMs: timeMs});
+        if (!correct || peeked) addToWrongBook(currentPhoneme.ipa, !correct);
+        updateScoreboard();
+    }
+
+    function nextQuestion() {
+        if (!sessionActive) return;
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        stopListening();
+        currentPhoneme = pickPhoneme();
+        if (!currentPhoneme) { endSession(); return; }
+        currentPeeked = false;
+        questionStart = Date.now();
+        startTimer();
+
+        // 清理反馈
+        var df = document.getElementById('dFeedback'); df.style.display = 'none';
+        var sf = document.getElementById('sFeedback'); sf.style.display = 'none';
+        document.getElementById('recogResult').textContent = '';
+
+        if (mode === 'dictation') {
+            document.getElementById('dCatBadge').textContent = '类别提示：' + currentPhoneme.catName;
+            document.getElementById('dWordHint').innerHTML = '';
+            kbClear();
+            playCurrentWords();
+        } else {
+            document.getElementById('sCatBadge').textContent = '类别：' + currentPhoneme.catName;
+            document.getElementById('sIpaShow').textContent = '/' + currentPhoneme.ipa + '/';
+            document.getElementById('sWordHint').innerHTML = showHintAlways ?
+                buildHintHtml() : '<span style="color:#9aa0a6;">（想不出单词？点"给点提示"）</span>';
+            if (showHintAlways) currentPeeked = true;
+            startListening();
+        }
+        updateScoreboard();
+    }
+
+    function buildHintHtml() {
+        return '可以读：' + currentPhoneme.words.slice(0,3).map(function(w){ return '<b>' + w + '</b>'; }).join('、');
+    }
+
+    // ================= 计时与记分条 =================
+    function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(function() {
+            var s = Math.floor((Date.now() - questionStart) / 1000);
+            document.getElementById('sbTimer').textContent = s + 's';
+        }, 500);
+    }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+    function updateScoreboard() {
+        var correct = 0, wrong = 0;
+        for (var i = 0; i < sessionItems.length; i++) {
+            if (sessionItems[i].correct && !sessionItems[i].peeked) correct++;
+            else wrong++;
+        }
+        document.getElementById('sbIndex').textContent = sessionItems.length + (sessionActive && currentPhoneme ? 1 : 0);
+        document.getElementById('sbCorrect').textContent = correct;
+        document.getElementById('sbWrong').textContent = wrong;
+        document.getElementById('sbTimer').textContent = '0s';
+    }
+
+    // ================= 听写模式 =================
+    function playCurrentWords(slow) {
+        if (!currentPhoneme) return;
+        window.speechSynthesis.cancel();
+        speak(currentPhoneme.words[0], slow);
+        speak(currentPhoneme.words[1], slow);
+    }
+
+    var inputBuffer = '';
+    function kbInput(sym) {
+        if (inputBuffer.length >= 4) return;
+        inputBuffer += sym;
+        renderInput();
+    }
+    function kbBackspace() {
+        // 双字符音标按钮一次输入两个字符，退格按"字符"删即可
+        inputBuffer = inputBuffer.slice(0, -1);
+        renderInput();
+    }
+    function kbClear() { inputBuffer = ''; renderInput(); }
+    function renderInput() {
+        var el = document.getElementById('ipaDisplay');
+        if (inputBuffer) {
+            el.textContent = '/' + inputBuffer + '/';
+            el.classList.remove('empty');
+        } else {
+            el.textContent = '';
+            el.classList.add('empty');
+        }
+    }
+
+    function normalizeIpa(s) {
+        return s.replace(/[\/\s]/g, '').replace(/:/g, 'ː').toLowerCase();
+    }
+
+    function submitDictation() {
+        if (!sessionActive || !currentPhoneme) return;
+        if (!inputBuffer) { alert('请先用下方音标键盘输入答案！'); return; }
+        var ok = normalizeIpa(inputBuffer) === normalizeIpa(currentPhoneme.ipa);
+        var fb = document.getElementById('dFeedback');
+        stopTimer();
+        recordItem(ok, currentPeeked);
+
+        if (ok) {
+            fb.className = 'feedback ok';
+            fb.innerHTML = '✅ 正确！/' + currentPhoneme.ipa + '/ —— 例词：' + currentPhoneme.words.join('、') +
+                (currentPeeked ? '<br><small>（本题看过答案，不计入独立正确）</small>' : '');
+            fb.style.display = 'block';
+            setTimeout(function(){ if (sessionActive) nextQuestion(); }, 1800);
+        } else {
+            fb.className = 'feedback no';
+            fb.innerHTML = '❌ 不对哦。你写的是 /' + inputBuffer + '/，正确答案：<span class="big-answer">/' + currentPhoneme.ipa + '/</span><br>' +
+                '例词：' + currentPhoneme.words.join('、') + '（已记入错题本）<br><small>2.5秒后自动下一题</small>';
+            fb.style.display = 'block';
+            speak(currentPhoneme.words[0]);
+            setTimeout(function(){ if (sessionActive) nextQuestion(); }, 2500);
+        }
+    }
+
+    function peekAnswer() {
+        if (!sessionActive || !currentPhoneme) return;
+        currentPeeked = true;
+        var fb = document.getElementById('dFeedback');
+        fb.className = 'feedback info';
+        fb.innerHTML = '👁 答案是：<span class="big-answer">/' + currentPhoneme.ipa + '/</span>（' + currentPhoneme.catName + '）<br>例词：' +
+            currentPhoneme.words.join('、') + '<br><small>看过答案后本题不计入独立正确率，输入后提交可继续</small>';
+        fb.style.display = 'block';
+        document.getElementById('dWordHint').innerHTML = '刚才播的是：<b>' + currentPhoneme.words[0] + '</b>、<b>' + currentPhoneme.words[1] + '</b>';
+    }
+
+    // ================= 发音模式（语音识别） =================
+    function initRecognition() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return null;
+        var r = new SR();
+        r.lang = 'en-GB';
+        r.continuous = false;
+        r.interimResults = false;
+        r.maxAlternatives = 5;
+
+        r.onresult = function(e) {
+            var transcripts = [];
+            for (var i = 0; i < e.results[0].length; i++) {
+                transcripts.push(e.results[0][i].transcript.toLowerCase().trim());
+            }
+            document.getElementById('recogResult').textContent = '🎧 识别到：' + transcripts[0];
+            judgeSpeaking(transcripts);
+        };
+        r.onend = function() {
+            document.getElementById('micStatus').classList.remove('listening');
+        };
+        r.onerror = function(e) {
+            document.getElementById('micStatus').classList.remove('listening');
+            if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+                document.getElementById('recogResult').textContent = '⚠️ 麦克风权限被拒绝，请在浏览器地址栏允许麦克风，或用自评按钮';
+            } else if (e.error !== 'aborted' && e.error !== 'no-speech') {
+                document.getElementById('recogResult').textContent = '⚠️ 识别出错(' + e.error + ')，点"开始识音"重试或用自评按钮';
+            } else if (e.error === 'no-speech') {
+                document.getElementById('recogResult').textContent = '🤫 没听到声音，请再试一次';
+            }
+        };
+        return r;
+    }
+
+    function startListening() {
+        if (!sessionActive || mode !== 'speaking') return;
+        if (!recognition) recognition = initRecognition();
+        if (!recognition) return; // 不支持，靠自评
+        try { recognition.abort(); } catch(e) {}
+        try {
+            recognition.start();
+            document.getElementById('micStatus').classList.add('listening');
+        } catch(e) {}
+    }
+
+    function stopListening() {
+        if (recognition) { try { recognition.abort(); } catch(e) {} }
+        var ms = document.getElementById('micStatus');
+        if (ms) ms.classList.remove('listening');
+    }
+
+    function judgeSpeaking(transcripts) {
+        if (!sessionActive || !currentPhoneme) return;
+        // 识别文本中的任何词命中该音标的例词 → 正确
+        var targetWords = currentPhoneme.words.map(function(w){ return w.toLowerCase(); });
+        var hit = null;
+        for (var t = 0; t < transcripts.length && !hit; t++) {
+            var spoken = transcripts[t].split(/[^a-z']+/);
+            for (var i = 0; i < spoken.length; i++) {
+                if (targetWords.indexOf(spoken[i]) !== -1) { hit = spoken[i]; break; }
+            }
+        }
+        var fb = document.getElementById('sFeedback');
+        if (hit) {
+            stopTimer();
+            recordItem(true, currentPeeked);
+            fb.className = 'feedback ok';
+            fb.innerHTML = '✅ 很棒！你读出了 <b>' + hit + '</b>，正确包含 /' + currentPhoneme.ipa + '/ 音！' +
+                (currentPeeked ? '<br><small>（本题用过提示，不计入独立正确）</small>' : '');
+            fb.style.display = 'block';
+            setTimeout(function(){ if (sessionActive) nextQuestion(); }, 1500);
+        } else {
+            fb.className = 'feedback no';
+            fb.innerHTML = '🤔 没对上。目标音 /' + currentPhoneme.ipa + '/ 的常见词：' + buildHintHtml() + '<br>点 🎙️ 再试，或用自评/跳过';
+            fb.style.display = 'block';
+        }
+    }
+
+    function showSpeakHint() {
+        if (!sessionActive || !currentPhoneme) return;
+        currentPeeked = true;
+        document.getElementById('sWordHint').innerHTML = buildHintHtml();
+        speak(currentPhoneme.words[0]);
+    }
+
+    function manualCorrect() {
+        if (!sessionActive || !currentPhoneme) return;
+        stopTimer();
+        recordItem(true, currentPeeked);
+        var fb = document.getElementById('sFeedback');
+        fb.className = 'feedback ok';
+        fb.innerHTML = '✔️ 已记为正确（自评）';
+        fb.style.display = 'block';
+        setTimeout(function(){ if (sessionActive) nextQuestion(); }, 900);
+    }
+
+    function skipSpeaking() {
+        if (!sessionActive || !currentPhoneme) return;
+        stopTimer();
+        recordItem(false, currentPeeked);
+        var fb = document.getElementById('sFeedback');
+        fb.className = 'feedback no';
+        fb.innerHTML = '⏭️ 已跳过，/' + currentPhoneme.ipa + '/ 记入错题本。例词：' + currentPhoneme.words.join('、');
+        fb.style.display = 'block';
+        speak(currentPhoneme.words[0]);
+        setTimeout(function(){ if (sessionActive) nextQuestion(); }, 1800);
+    }
+
+    // ================= 结算与打分 =================
+    // 综合分 = 独立正确率(70%) + 速度分(30%)
+    // 速度分：平均每题 ≤8s 满分，≥25s 0分，线性
+    function showResult() {
+        var total = sessionItems.length;
+        var validCorrect = 0, peekCount = 0, sumTime = 0;
+        var wrongIpas = {};
+        for (var i = 0; i < total; i++) {
+            var it = sessionItems[i];
+            if (it.correct && !it.peeked) validCorrect++;
+            if (it.peeked) peekCount++;
+            if (!it.correct) wrongIpas[it.ipa] = (wrongIpas[it.ipa] || 0) + 1;
+            sumTime += it.timeMs;
+        }
+        var accuracy = total ? validCorrect / total : 0;
+        var avgSec = total ? (sumTime / total / 1000) : 0;
+        var speedScore = avgSec <= 8 ? 100 : (avgSec >= 25 ? 0 : (25 - avgSec) / 17 * 100);
+        var final = Math.round(accuracy * 70 + speedScore * 0.3);
+
+        var stars = final >= 90 ? 5 : final >= 75 ? 4 : final >= 60 ? 3 : final >= 40 ? 2 : 1;
+        var comments = {
+            5: '🏆 太厉害了！音标已经刻进DNA了！',
+            4: '👍 很棒！离满分只差一点点！',
+            3: '💪 及格啦，把错题本刷一遍更稳！',
+            2: '📖 别灰心，多听多读，进步会很快！',
+            1: '🌱 万事开头难，建议先去音标图谱page逛逛再来！'
+        };
+
+        document.getElementById('rStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+        document.getElementById('rScore').textContent = final + ' 分';
+        document.getElementById('rComment').textContent = comments[stars];
+        document.getElementById('rTotal').textContent = total;
+        document.getElementById('rAccuracy').textContent = Math.round(accuracy * 100) + '%';
+        document.getElementById('rAvgTime').textContent = avgSec.toFixed(1) + 's';
+        document.getElementById('rPeeked').textContent = peekCount;
+
+        var wrongKeys = Object.keys(wrongIpas);
+        document.getElementById('rWrongList').innerHTML = wrongKeys.length ?
+            '本轮错误：' + wrongKeys.map(function(k){ return '<span class="ipa-chip">/' + k + '/</span>×' + wrongIpas[k]; }).join('　') :
+            '<span style="color:#137333;">🎉 本轮零错误！</span>';
+
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('resultCard').scrollIntoView({behavior:'smooth', block:'center'});
+
+        saveHistory({
+            date: new Date().toLocaleString('zh-CN', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),
+            mode: mode === 'dictation' ? '听写' : '发音',
+            range: document.getElementById('rangeSelect').selectedOptions[0].text,
+            total: total,
+            accuracy: Math.round(accuracy * 100),
+            score: final
+        });
+        renderHistory();
+        renderWrongBook();
+    }
+
+    // ================= 错题本（localStorage） =================
+    function loadWrongBook() {
+        try { return JSON.parse(localStorage.getItem('phonemeWrongBook') || '{}'); }
+        catch(e) { return {}; }
+    }
+    function addToWrongBook(ipa, isWrong) {
+        if (!isWrong) return; // 只有真错才记，看答案不记错题本
+        var wb = loadWrongBook();
+        wb[ipa] = (wb[ipa] || 0) + 1;
+        localStorage.setItem('phonemeWrongBook', JSON.stringify(wb));
+        renderWrongBook();
+    }
+    function clearWrongBook() {
+        if (!confirm('确定清空错题本吗？')) return;
+        localStorage.removeItem('phonemeWrongBook');
+        renderWrongBook();
+    }
+    function renderWrongBook() {
+        var wb = loadWrongBook();
+        var grid = document.getElementById('wrongBookGrid');
+        var keys = Object.keys(wb).sort(function(a,b){ return wb[b] - wb[a]; });
+        if (!keys.length) {
+            grid.innerHTML = '<span class="empty-tip">目前没有错题，太棒了！去练习几轮试试～</span>';
+            return;
+        }
+        grid.innerHTML = '';
+        keys.forEach(function(k) {
+            var p = null;
+            for (var i = 0; i < PHONEMES.length; i++) if (PHONEMES[i].ipa === k) { p = PHONEMES[i]; break; }
+            var chip = document.createElement('div');
+            chip.className = 'wrong-chip';
+            chip.innerHTML = '/' + k + '/ <small>错' + wb[k] + '次</small>';
+            chip.title = p ? ('例词：' + p.words.join('、') + '（点击听发音）') : '';
+            chip.onclick = function() {
+                if (p) { speak(p.words[0]); speak(p.words[1]); }
+            };
+            grid.appendChild(chip);
+        });
+    }
+
+    // ================= 历史成绩（localStorage） =================
+    function saveHistory(rec) {
+        var h;
+        try { h = JSON.parse(localStorage.getItem('phonemeHistory') || '[]'); } catch(e) { h = []; }
+        h.unshift(rec);
+        if (h.length > 10) h = h.slice(0, 10);
+        localStorage.setItem('phonemeHistory', JSON.stringify(h));
+    }
+    function renderHistory() {
+        var h;
+        try { h = JSON.parse(localStorage.getItem('phonemeHistory') || '[]'); } catch(e) { h = []; }
+        var table = document.getElementById('historyTable');
+        table.innerHTML = '<tr><th>时间</th><th>模式</th><th>范围</th><th>题数</th><th>正确率</th><th>综合得分</th></tr>';
+        if (!h.length) {
+            var tr = table.insertRow();
+            var td = tr.insertCell();
+            td.colSpan = 6;
+            td.innerHTML = '<span class="empty-tip">还没有练习记录</span>';
+            return;
+        }
+        h.forEach(function(r) {
+            var tr = table.insertRow();
+            tr.innerHTML = '<td>' + r.date + '</td><td>' + r.mode + '</td><td>' + r.range + '</td><td>' +
+                r.total + '</td><td>' + r.accuracy + '%</td><td><b style="color:#1a73e8;">' + r.score + '</b></td>';
+        });
+    }
+
+    // ================= IPA 软键盘构建 =================
+    function buildKeyboard() {
+        var vc = document.getElementById('kbVowels');
+        var cc = document.getElementById('kbCons');
+        var colorMap = { short: '#ea4335', long: '#34a853', diph: '#f9ab00' };
+        PHONEMES.forEach(function(p) {
+            var btn = document.createElement('button');
+            btn.className = 'kb-key';
+            btn.textContent = p.ipa;
+            btn.onclick = function() { kbInput(p.ipa); };
+            if (colorMap[p.cat]) {
+                btn.style.borderColor = colorMap[p.cat];
+                vc.appendChild(btn);
+            } else {
+                cc.appendChild(btn);
+            }
+        });
+    }
+
+    // ================= 初始化 =================
+    window.addEventListener('load', function() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+        }
+        buildKeyboard();
+        renderWrongBook();
+        renderHistory();
+        checkCompat();
+    });
+</script>
+
+</body>
+</html>

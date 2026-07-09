@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 70px;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+        .top-nav .nav-sep { color: rgba(255,255,255,0.4); align-self: center; }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 40px 20px 20px;
+        }
+        .hero h1 { font-size: 2.2em; margin-bottom: 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .hero p { font-size: 1.1em; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+
+        .features {
+            max-width: 960px;
+            margin: 0 auto 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .feature {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        .feature .num { font-size: 2em; font-weight: bold; }
+        .feature .label { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+
+        /* 年级分区标题 */
+        .grade-title {
+            max-width: 960px; margin: 34px auto 2px;
+            color: white; font-size: 1.5em; font-weight: bold;
+            display: flex; align-items: center; gap: 12px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            scroll-margin-top: 66px;
+        }
+        .grade-title .badge {
+            background: rgba(255,255,255,0.25); border-radius: 20px;
+            padding: 3px 14px; font-size: 0.55em; font-weight: 600;
+        }
+        .grade-sub {
+            max-width: 960px; margin: 0 auto 8px;
+            color: rgba(255,255,255,0.82); font-size: 0.92em;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 960px;
+            margin: 12px auto 0;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .card.c-blue::before   { background: linear-gradient(90deg, #1a73e8, #4285f4); }
+        .card.c-red::before    { background: linear-gradient(90deg, #ea4335, #ff6d5a); }
+        .card.c-green::before  { background: linear-gradient(90deg, #34a853, #57c97a); }
+        .card.c-orange::before { background: linear-gradient(90deg, #f9ab00, #ffc933); }
+        .card.c-purple::before { background: linear-gradient(90deg, #7627bb, #a458e0); }
+        .card.c-teal::before   { background: linear-gradient(90deg, #009688, #4db6ac); }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+        }
+        .card-icon { font-size: 44px; margin-bottom: 12px; display: block; }
+        .card h2 { font-size: 1.2em; margin-bottom: 8px; color: #202124; }
+        .card p { font-size: 13.5px; color: #5f6368; line-height: 1.65; }
+        .card .tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .card .tag.new { background: #e6f4ea; color: #137333; }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            padding: 34px 20px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6em; }
+            .cards { grid-template-columns: 1fr; }
+            .features { grid-template-columns: repeat(2, 1fr); }
+            .grade-title { font-size: 1.25em; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="start.html">← 学习阶段</a>
+    <a href="index.html" class="active">🏠 初中首页</a>
+    <a href="#grade1">初一</a>
+    <a href="#grade2">初二</a>
+    <a href="#grade3">初三</a>
+    <span class="nav-sep">|</span>
+    <a href="高中/index.html">🎓 高中英语</a>
+</nav>
+
+<div class="hero">
+    <h1>🎓 初中英语智能学习系统</h1>
+    <p>初一到初三三年贯通，从自然拼读到中考冲刺。采用英式发音标准（British English），见字能读、听音能写、下笔能写。</p>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <div class="num">3</div>
+        <div class="label">年级贯通</div>
+    </div>
+    <div class="feature">
+        <div class="num">12</div>
+        <div class="label">学习模块</div>
+    </div>
+    <div class="feature">
+        <div class="num">44</div>
+        <div class="label">英语音标</div>
+    </div>
+    <div class="feature">
+        <div class="num">中考</div>
+        <div class="label">目标导向</div>
+    </div>
+</div>
+
+<!-- 初一 -->
+<div class="grade-title" id="grade1">📗 初一英语 <span class="badge">零基础起步</span></div>
+<p class="grade-sub">建立坚实基础：自然拼读、音标、五大句型、基础写作</p>
+<div class="cards">
+    <a href="英语.HTML" class="card c-blue">
+        <span class="card-icon">📖</span>
+        <h2>智能拼读工具</h2>
+        <p>输入任意单词，自动拆分音节、分析拼读规律、提供英式发音。支持 CVC、Magic E、混合辅音等所有初一拼读规则。</p>
+        <span class="tag">拼读分析 · 听写练习 · 120+词库</span>
+    </a>
+    <a href="音标图谱.HTML" class="card c-blue">
+        <span class="card-icon">🗺️</span>
+        <h2>英语音标知识图谱</h2>
+        <p>完整的英式英语 44 个音标总览，20 个元音 + 24 个辅音。点击即可听发音，配口型提示和代表单词。</p>
+        <span class="tag">元音 · 辅音 · 字母组合</span>
+    </a>
+    <a href="音标练习.HTML" class="card c-blue">
+        <span class="card-icon">🎤</span>
+        <h2>音标专项练习</h2>
+        <p>双向练习打分：听音写音标（IPA软键盘），或看音标对麦克风发音（语音识别比对）。自动记录错题、综合评分。</p>
+        <span class="tag">听写 · 发音 · 错题本 · 打分</span>
+    </a>
+    <a href="语法入门.HTML" class="card c-blue">
+        <span class="card-icon">📝</span>
+        <h2>语法入门大白话</h2>
+        <p>用最简单的中文解释英语语法：五大句型、八大词性、基础时态、句型转换。全部配互动例句，一看就懂。</p>
+        <span class="tag">句型 · 词性 · 时态</span>
+    </a>
+    <a href="英语写作入门.HTML" class="card c-blue">
+        <span class="card-icon">✍️</span>
+        <h2>写作入门</h2>
+        <p>从正确的句子开始：SVO 语序、段落结构、邮件/请假条/邀请信模板，常见错误纠正与自查清单。</p>
+        <span class="tag">句子 · 段落 · 应用文</span>
+    </a>
+</div>
+
+<!-- 初二 -->
+<div class="grade-title" id="grade2">📘 初二英语 <span class="badge">进阶提升</span></div>
+<p class="grade-sub">承上启下：语法进阶、词汇扩展、写作提升</p>
+<div class="cards">
+    <a href="初二语法.html" class="card c-green">
+        <span class="card-icon">📗</span>
+        <h2>语法进阶</h2>
+        <p>现在完成时、过去进行时、比较级与最高级、情态动词、宾语从句入门。用大白话讲清初二核心语法。</p>
+        <span class="tag new">完成时 · 比较级 · 从句入门</span>
+    </a>
+    <a href="初二词汇.html" class="card c-green">
+        <span class="card-icon">💬</span>
+        <h2>词汇扩展</h2>
+        <p>初二核心词汇分类记忆、高频词组搭配、常用短语动词。为初三词汇量打好基础。</p>
+        <span class="tag new">分类记忆 · 词组 · 短语动词</span>
+    </a>
+    <a href="初二写作.html" class="card c-green">
+        <span class="card-icon">🖊️</span>
+        <h2>写作提升</h2>
+        <p>多样应用文（日记、书信、通知）、看图作文、范例对比。写作从"能写对"到"写得好"。</p>
+        <span class="tag new">应用文 · 看图作文 · 范例</span>
+    </a>
+</div>
+
+<!-- 初三 -->
+<div class="grade-title" id="grade3">📙 初三英语 <span class="badge">中考冲刺</span></div>
+<p class="grade-sub">冲刺中考：复杂语法、中考词汇、高分写作、总复习专项</p>
+<div class="cards">
+    <a href="初三语法.html" class="card c-orange">
+        <span class="card-icon">📙</span>
+        <h2>初三语法</h2>
+        <p>被动语态、定语从句、宾语从句进阶、复合时态综合。中考语法核心考点系统突破。</p>
+        <span class="tag new">被动语态 · 定语从句 · 时态</span>
+    </a>
+    <a href="初三词汇.html" class="card c-orange">
+        <span class="card-icon">📚</span>
+        <h2>中考词汇</h2>
+        <p>中考高频词（约 1600 词）分类精讲、词义辨析、中考常考搭配。词汇是中考得分的根基。</p>
+        <span class="tag new">1600 词 · 辨析 · 搭配</span>
+    </a>
+    <a href="初三写作.html" class="card c-orange">
+        <span class="card-icon">✒️</span>
+        <h2>中考写作</h2>
+        <p>中考写作题型全解、高分模板、范文分析。对标中考评分标准，稳拿写作高分。</p>
+        <span class="tag new">题型 · 模板 · 范文</span>
+    </a>
+    <a href="中考总复习.html" class="card c-red">
+        <span class="card-icon">🎯</span>
+        <h2>中考总复习</h2>
+        <p>中考题型解析、听力/阅读/完形应试技巧、真题训练框架。初三冲刺一站式复习。</p>
+        <span class="tag new">题型解析 · 应试技巧 · 真题</span>
+    </a>
+</div>
+
+<div class="footer">
+    <p>初中英语智能学习系统 · 初一～初三三年贯通 · 采用英式发音 (British English)<br>
+    🎧 智能打分系统 · 错题本管理 · 中考目标导向</p>
+</div>
+
+</body>
+</html>

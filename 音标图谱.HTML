@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语音标知识图谱 - 初一英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 960px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #1a73e8; text-align: center; border-bottom: 2px solid #e8f0fe; padding-bottom: 15px; margin-bottom: 20px; }
+        h2 { color: #202124; margin: 20px 0 10px; }
+        .subtitle { text-align: center; color: #5f6368; margin-bottom: 20px; }
+
+        /* 分类标签 */
+        .category-label {
+            display: inline-block; padding: 4px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; margin-bottom: 12px;
+        }
+        .cat-short { background: #fce8e6; color: #c5221f; }
+        .cat-long { background: #e6f4ea; color: #137333; }
+        .cat-diphthong { background: #fef7e0; color: #b06000; }
+        .cat-plosive { background: #e8f0fe; color: #1a73e8; }
+        .cat-fricative { background: #f3e8fd; color: #7627bb; }
+        .cat-affricate { background: #fce8e6; color: #c5221f; }
+        .cat-nasal { background: #e6f4ea; color: #137333; }
+        .cat-approx { background: #fef7e0; color: #b06000; }
+
+        /* 音标网格 */
+        .phoneme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px; margin-bottom: 20px;
+        }
+        .phoneme-card {
+            background: #f8f9fa; border: 2px solid #e8eaed;
+            border-radius: 10px; padding: 12px; text-align: center;
+            cursor: pointer; transition: all 0.2s; position: relative;
+        }
+        .phoneme-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .phoneme-card:active { transform: scale(0.97); }
+        .phoneme-card .ipa {
+            font-size: 28px; font-weight: bold; color: #1a73e8;
+            font-family: "Times New Roman", serif;
+        }
+        .phoneme-card .mouth { font-size: 12px; color: #70757a; margin: 4px 0; }
+        .phoneme-card .example { font-size: 13px; color: #202124; font-weight: 500; }
+        .phoneme-card .example-hl { color: #d93025; font-weight: bold; }
+        .phoneme-card .letters {
+            font-size: 11px; color: #5f6368; margin-top: 4px;
+            background: #e8f0fe; border-radius: 4px; padding: 2px 6px;
+            display: inline-block;
+        }
+
+        /* 元音卡片颜色 */
+        .phoneme-card.vowel-short { border-color: #ea4335; }
+        .phoneme-card.vowel-short:hover { background: #fce8e6; }
+        .phoneme-card.vowel-long { border-color: #34a853; }
+        .phoneme-card.vowel-long:hover { background: #e6f4ea; }
+        .phoneme-card.vowel-diph { border-color: #f9ab00; }
+        .phoneme-card.vowel-diph:hover { background: #fef7e0; }
+        .phoneme-card.cons { border-color: #1a73e8; }
+        .phoneme-card.cons:hover { background: #e8f0fe; }
+
+        /* 字母发音对照表 */
+        .letter-table {
+            width: 100%; border-collapse: collapse; margin: 15px 0;
+        }
+        .letter-table th {
+            background: #1a73e8; color: white; padding: 10px;
+            text-align: left; font-size: 14px;
+        }
+        .letter-table td {
+            padding: 8px 10px; border-bottom: 1px solid #e8eaed; font-size: 14px;
+        }
+        .letter-table tr:hover { background: #f8f9fa; }
+        .letter-table .letter-cell {
+            font-size: 20px; font-weight: bold; color: #1a73e8;
+            width: 50px; text-align: center;
+        }
+
+        /* 规则卡 */
+        .rule-box {
+            background: #f8f9fa; border-left: 4px solid #1a73e8;
+            padding: 15px; border-radius: 0 8px 8px 0; margin: 12px 0;
+        }
+        .rule-box h4 { color: #202124; margin-bottom: 6px; }
+        .rule-box p { font-size: 14px; margin: 4px 0; }
+
+        .speaking-indicator {
+            display: none;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #1a73e8; color: white; padding: 10px 24px;
+            border-radius: 30px; font-size: 14px; z-index: 999;
+            box-shadow: 0 4px 15px rgba(26,115,232,0.4);
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* 发音对比区 */
+        .pair-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px; margin: 12px 0;
+        }
+        .pair-card {
+            display: flex; align-items: center; gap: 10px;
+            background: #f8f9fa; border-radius: 8px; padding: 10px 14px;
+            cursor: pointer; transition: all 0.2s; border: 1px solid #e8eaed;
+        }
+        .pair-card:hover { background: #e8f0fe; border-color: #1a73e8; }
+        .pair-ipa { font-size: 18px; font-weight: bold; color: #1a73e8; min-width: 45px; }
+        .pair-vs { color: #9aa0a6; font-size: 12px; }
+        .pair-info { font-size: 13px; color: #5f6368; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .phoneme-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="英语.HTML">📖 拼读工具</a>
+    <a href="音标图谱.HTML" class="active">🗺️ 音标图谱</a>
+    <a href="音标练习.HTML">🎤 音标练习</a>
+    <a href="语法入门.HTML">📝 语法入门</a>
+    <a href="英语写作入门.HTML">✍️ 写作入门</a>
+    <a href="index.html#grade2">初二 ▸</a>
+</nav>
+
+<div id="speakingIndicator" class="speaking-indicator">🔊 正在播放英式发音...</div>
+
+<div class="container">
+    <h1>🗺️ 英语音标知识图谱</h1>
+    <p class="subtitle">英式英语 (British English) 共有 <strong>44 个音标</strong>：20 个元音 + 24 个辅音<br>点击任意音标卡片即可听到标准英式发音</p>
+
+    <!-- ===== 元音 VOWELS ===== -->
+    <h2>🔴 元音 Vowels（20个）</h2>
+    <p style="color:#5f6368;font-size:14px;margin-bottom:15px;">元音就是"张嘴能直接发出来的音"，发音时气流不受阻碍。分为短元音、长元音和双元音三类。</p>
+
+    <!-- 短元音 -->
+    <span class="category-label cat-short">短元音 Short Vowels（7个）—— 发音短促有力，嘴巴很快收住</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card vowel-short" onclick="speak('bit')">
+            <div class="ipa">/ɪ/</div>
+            <div class="mouth">嘴微开，像微笑</div>
+            <div class="example">b<span class="example-hl">i</span>t 咬一口</div>
+            <div class="letters">i</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('bed')">
+            <div class="ipa">/e/</div>
+            <div class="mouth">嘴半开，舌中位</div>
+            <div class="example">b<span class="example-hl">e</span>d 床</div>
+            <div class="letters">e, ea</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('cat')">
+            <div class="ipa">/æ/</div>
+            <div class="mouth">嘴大张，像"啊"</div>
+            <div class="example">c<span class="example-hl">a</span>t 猫</div>
+            <div class="letters">a</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('hot')">
+            <div class="ipa">/ɒ/</div>
+            <div class="mouth">嘴圆张开</div>
+            <div class="example">h<span class="example-hl">o</span>t 热的</div>
+            <div class="letters">o</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('put')">
+            <div class="ipa">/ʊ/</div>
+            <div class="mouth">嘴圆微收</div>
+            <div class="example">p<span class="example-hl">u</span>t 放</div>
+            <div class="letters">u, oo</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('cup')">
+            <div class="ipa">/ʌ/</div>
+            <div class="mouth">嘴半开，像"啊"但短</div>
+            <div class="example">c<span class="example-hl">u</span>p 杯子</div>
+            <div class="letters">u, o</div>
+        </div>
+        <div class="phoneme-card vowel-short" onclick="speak('about')">
+            <div class="ipa">/ə/</div>
+            <div class="mouth">最轻最懒的音</div>
+            <div class="example"><span class="example-hl">a</span>bout 关于</div>
+            <div class="letters">a, e, o, u</div>
+        </div>
+    </div>
+
+    <!-- 长元音 -->
+    <span class="category-label cat-long">长元音 Long Vowels（5个）—— 发音拉长，比短元音多念一拍</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card vowel-long" onclick="speak('see')">
+            <div class="ipa">/iː/</div>
+            <div class="mouth">嘴扁平，像大笑</div>
+            <div class="example">s<span class="example-hl">ee</span> 看</div>
+            <div class="letters">ee, ea, e_e</div>
+        </div>
+        <div class="phoneme-card vowel-long" onclick="speak('car')">
+            <div class="ipa">/ɑː/</div>
+            <div class="mouth">嘴大张，发"啊"</div>
+            <div class="example">c<span class="example-hl">ar</span> 车</div>
+            <div class="letters">ar, a</div>
+        </div>
+        <div class="phoneme-card vowel-long" onclick="speak('door')">
+            <div class="ipa">/ɔː/</div>
+            <div class="mouth">嘴圆形，发"哦"</div>
+            <div class="example">d<span class="example-hl">oor</span> 门</div>
+            <div class="letters">or, oor, aw, al</div>
+        </div>
+        <div class="phoneme-card vowel-long" onclick="speak('moon')">
+            <div class="ipa">/uː/</div>
+            <div class="mouth">嘴圆突出，发"乌"</div>
+            <div class="example">m<span class="example-hl">oo</span>n 月亮</div>
+            <div class="letters">oo, u_e, ew</div>
+        </div>
+        <div class="phoneme-card vowel-long" onclick="speak('bird')">
+            <div class="ipa">/ɜː/</div>
+            <div class="mouth">嘴微开，舌卷起</div>
+            <div class="example">b<span class="example-hl">ir</span>d 鸟</div>
+            <div class="letters">ir, er, ur</div>
+        </div>
+    </div>
+
+    <!-- 双元音 -->
+    <span class="category-label cat-diphthong">双元音 Diphthongs（8个）—— 一个音滑到另一个音，嘴型有变化</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card vowel-diph" onclick="speak('cake')">
+            <div class="ipa">/eɪ/</div>
+            <div class="mouth">从"诶"滑到"衣"</div>
+            <div class="example">c<span class="example-hl">a</span>ke 蛋糕</div>
+            <div class="letters">a_e, ai, ay</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('bike')">
+            <div class="ipa">/aɪ/</div>
+            <div class="mouth">从"啊"滑到"衣"</div>
+            <div class="example">b<span class="example-hl">i</span>ke 自行车</div>
+            <div class="letters">i_e, igh, y</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('boy')">
+            <div class="ipa">/ɔɪ/</div>
+            <div class="mouth">从"哦"滑到"衣"</div>
+            <div class="example">b<span class="example-hl">oy</span> 男孩</div>
+            <div class="letters">oi, oy</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('home')">
+            <div class="ipa">/əʊ/</div>
+            <div class="mouth">从"额"滑到"乌"</div>
+            <div class="example">h<span class="example-hl">o</span>me 家</div>
+            <div class="letters">o_e, oa, ow</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('now')">
+            <div class="ipa">/aʊ/</div>
+            <div class="mouth">从"啊"滑到"乌"</div>
+            <div class="example">n<span class="example-hl">ow</span> 现在</div>
+            <div class="letters">ow, ou</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('here')">
+            <div class="ipa">/ɪə/</div>
+            <div class="mouth">从"衣"滑到"额"</div>
+            <div class="example">h<span class="example-hl">ere</span> 这里</div>
+            <div class="letters">ere, ear, eer</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('hair')">
+            <div class="ipa">/eə/</div>
+            <div class="mouth">从"诶"滑到"额"</div>
+            <div class="example">h<span class="example-hl">air</span> 头发</div>
+            <div class="letters">air, are, ear</div>
+        </div>
+        <div class="phoneme-card vowel-diph" onclick="speak('tour')">
+            <div class="ipa">/ʊə/</div>
+            <div class="mouth">从"乌"滑到"额"</div>
+            <div class="example">t<span class="example-hl">our</span> 旅行</div>
+            <div class="letters">ure, oor</div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- ===== 辅音 CONSONANTS ===== -->
+    <h2>🔵 辅音 Consonants（24个）</h2>
+    <p style="color:#5f6368;font-size:14px;margin-bottom:15px;">辅音就是"气流受到嘴巴某部分阻碍才能发出来的音"。很多辅音成对出现：一个清音（声带不振动）+ 一个浊音（声带振动）。</p>
+
+    <!-- 爆破音 -->
+    <span class="category-label cat-plosive">爆破音 Plosives（6个）—— 气流先被完全堵住，然后突然"爆"出来</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card cons" onclick="speak('pen')">
+            <div class="ipa">/p/</div>
+            <div class="mouth">双唇紧闭后弹开（清）</div>
+            <div class="example"><span class="example-hl">p</span>en 笔</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('bag')">
+            <div class="ipa">/b/</div>
+            <div class="mouth">双唇紧闭后弹开（浊）</div>
+            <div class="example"><span class="example-hl">b</span>ag 包</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('ten')">
+            <div class="ipa">/t/</div>
+            <div class="mouth">舌尖顶上牙后弹开（清）</div>
+            <div class="example"><span class="example-hl">t</span>en 十</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('dog')">
+            <div class="ipa">/d/</div>
+            <div class="mouth">舌尖顶上牙后弹开（浊）</div>
+            <div class="example"><span class="example-hl">d</span>og 狗</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('cat')">
+            <div class="ipa">/k/</div>
+            <div class="mouth">舌根顶软腭后弹开（清）</div>
+            <div class="example"><span class="example-hl">c</span>at 猫</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('go')">
+            <div class="ipa">/g/</div>
+            <div class="mouth">舌根顶软腭后弹开（浊）</div>
+            <div class="example"><span class="example-hl">g</span>o 去</div>
+        </div>
+    </div>
+
+    <!-- 摩擦音 -->
+    <span class="category-label cat-fricative">摩擦音 Fricatives（9个）—— 气流从窄缝中挤出来，有"沙沙"感</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card cons" onclick="speak('fish')">
+            <div class="ipa">/f/</div>
+            <div class="mouth">上牙咬下唇吹气（清）</div>
+            <div class="example"><span class="example-hl">f</span>ish 鱼</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('van')">
+            <div class="ipa">/v/</div>
+            <div class="mouth">上牙咬下唇振动（浊）</div>
+            <div class="example"><span class="example-hl">v</span>an 货车</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('thin')">
+            <div class="ipa">/θ/</div>
+            <div class="mouth">舌尖伸出上下牙间吹气（清）</div>
+            <div class="example"><span class="example-hl">th</span>in 薄的</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('this')">
+            <div class="ipa">/ð/</div>
+            <div class="mouth">舌尖伸出上下牙间振动（浊）</div>
+            <div class="example"><span class="example-hl">th</span>is 这个</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('sit')">
+            <div class="ipa">/s/</div>
+            <div class="mouth">舌尖靠近上牙吹气（清）</div>
+            <div class="example"><span class="example-hl">s</span>it 坐</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('zoo')">
+            <div class="ipa">/z/</div>
+            <div class="mouth">舌尖靠近上牙振动（浊）</div>
+            <div class="example"><span class="example-hl">z</span>oo 动物园</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('ship')">
+            <div class="ipa">/ʃ/</div>
+            <div class="mouth">嘴唇微圆，舌面抬起（清）</div>
+            <div class="example"><span class="example-hl">sh</span>ip 船</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('measure')">
+            <div class="ipa">/ʒ/</div>
+            <div class="mouth">嘴唇微圆，舌面抬起（浊）</div>
+            <div class="example">mea<span class="example-hl">s</span>ure 测量</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('hat')">
+            <div class="ipa">/h/</div>
+            <div class="mouth">张嘴哈气，像叹气</div>
+            <div class="example"><span class="example-hl">h</span>at 帽子</div>
+        </div>
+    </div>
+
+    <!-- 塞擦音 -->
+    <span class="category-label cat-affricate">塞擦音 Affricates（2个）—— 先堵住再摩擦出来，"爆破+摩擦"二合一</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card cons" onclick="speak('chip')">
+            <div class="ipa">/tʃ/</div>
+            <div class="mouth">像说"吃"但不带"衣"（清）</div>
+            <div class="example"><span class="example-hl">ch</span>ip 薯片</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('jam')">
+            <div class="ipa">/dʒ/</div>
+            <div class="mouth">像说"知"但声带振（浊）</div>
+            <div class="example"><span class="example-hl">j</span>am 果酱</div>
+        </div>
+    </div>
+
+    <!-- 鼻音 -->
+    <span class="category-label cat-nasal">鼻音 Nasals（3个）—— 嘴巴堵住，气流从鼻子出来</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card cons" onclick="speak('man')">
+            <div class="ipa">/m/</div>
+            <div class="mouth">双唇闭合，鼻子出气</div>
+            <div class="example"><span class="example-hl">m</span>an 男人</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('net')">
+            <div class="ipa">/n/</div>
+            <div class="mouth">舌尖顶上牙龈，鼻子出气</div>
+            <div class="example"><span class="example-hl">n</span>et 网</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('sing')">
+            <div class="ipa">/ŋ/</div>
+            <div class="mouth">舌根顶软腭，鼻子出气</div>
+            <div class="example">si<span class="example-hl">ng</span> 唱</div>
+        </div>
+    </div>
+
+    <!-- 近音/半元音 -->
+    <span class="category-label cat-approx">近音/半元音/边音 Approximants（4个）—— 气流几乎不受阻，像元音又像辅音</span>
+    <div class="phoneme-grid">
+        <div class="phoneme-card cons" onclick="speak('leg')">
+            <div class="ipa">/l/</div>
+            <div class="mouth">舌尖顶上牙龈，气流从两边</div>
+            <div class="example"><span class="example-hl">l</span>eg 腿</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('red')">
+            <div class="ipa">/r/</div>
+            <div class="mouth">舌尖卷起但不碰</div>
+            <div class="example"><span class="example-hl">r</span>ed 红色</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('wet')">
+            <div class="ipa">/w/</div>
+            <div class="mouth">嘴唇圆起再打开</div>
+            <div class="example"><span class="example-hl">w</span>et 湿的</div>
+        </div>
+        <div class="phoneme-card cons" onclick="speak('yes')">
+            <div class="ipa">/j/</div>
+            <div class="mouth">像"耶"的开头</div>
+            <div class="example"><span class="example-hl">y</span>es 是的</div>
+        </div>
+    </div>
+</div>
+
+<!-- 易混淆发音对比 -->
+<div class="container">
+    <h2>⚡ 易混淆发音对比</h2>
+    <p style="color:#5f6368;font-size:14px;margin-bottom:15px;">这些音很容易搞混，点击对比听一听区别：</p>
+    <div class="pair-grid">
+        <div class="pair-card" onclick="speakPair('ship','sheep')">
+            <div class="pair-ipa">/ɪ/ <span class="pair-vs">vs</span> /iː/</div>
+            <div class="pair-info">sh<b>i</b>p 船 ↔ sh<b>ee</b>p 羊</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('cat','cut')">
+            <div class="pair-ipa">/æ/ <span class="pair-vs">vs</span> /ʌ/</div>
+            <div class="pair-info">c<b>a</b>t 猫 ↔ c<b>u</b>t 切</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('bad','bed')">
+            <div class="pair-ipa">/æ/ <span class="pair-vs">vs</span> /e/</div>
+            <div class="pair-info">b<b>a</b>d 坏 ↔ b<b>e</b>d 床</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('pen','pan')">
+            <div class="pair-ipa">/e/ <span class="pair-vs">vs</span> /æ/</div>
+            <div class="pair-info">p<b>e</b>n 笔 ↔ p<b>a</b>n 锅</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('thin','this')">
+            <div class="pair-ipa">/θ/ <span class="pair-vs">vs</span> /ð/</div>
+            <div class="pair-info"><b>th</b>in 薄 ↔ <b>th</b>is 这</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('light','right')">
+            <div class="pair-ipa">/l/ <span class="pair-vs">vs</span> /r/</div>
+            <div class="pair-info"><b>l</b>ight 灯 ↔ <b>r</b>ight 对</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('full','fool')">
+            <div class="pair-ipa">/ʊ/ <span class="pair-vs">vs</span> /uː/</div>
+            <div class="pair-info">f<b>u</b>ll 满 ↔ f<b>oo</b>l 傻</div>
+        </div>
+        <div class="pair-card" onclick="speakPair('fan','van')">
+            <div class="pair-ipa">/f/ <span class="pair-vs">vs</span> /v/</div>
+            <div class="pair-info"><b>f</b>an 扇 ↔ <b>v</b>an 货车</div>
+        </div>
+    </div>
+</div>
+
+<!-- 26个字母发音对照 -->
+<div class="container">
+    <h2>🔤 26个字母与常见发音对照</h2>
+    <p style="color:#5f6368;font-size:14px;margin-bottom:15px;">每个字母在单词中的常见发音（不含全部特殊情况）：</p>
+    <div style="overflow-x:auto;">
+    <table class="letter-table">
+        <tr><th>字母</th><th>常见发音</th><th>例词</th><th>分类</th></tr>
+        <tr><td class="letter-cell">A a</td><td>/æ/ 短音 · /eɪ/ 长音</td><td>c<b>a</b>t · c<b>a</b>ke</td><td>元音</td></tr>
+        <tr><td class="letter-cell">B b</td><td>/b/</td><td><b>b</b>ag</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">C c</td><td>/k/ · /s/(在e,i前)</td><td><b>c</b>at · <b>c</b>ity</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">D d</td><td>/d/</td><td><b>d</b>og</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">E e</td><td>/e/ 短音 · /iː/ 长音</td><td>b<b>e</b>d · m<b>e</b></td><td>元音</td></tr>
+        <tr><td class="letter-cell">F f</td><td>/f/</td><td><b>f</b>ish</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">G g</td><td>/g/ · /dʒ/(在e,i前)</td><td><b>g</b>o · <b>g</b>em</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">H h</td><td>/h/</td><td><b>h</b>at</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">I i</td><td>/ɪ/ 短音 · /aɪ/ 长音</td><td>b<b>i</b>t · b<b>i</b>ke</td><td>元音</td></tr>
+        <tr><td class="letter-cell">J j</td><td>/dʒ/</td><td><b>j</b>am</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">K k</td><td>/k/</td><td><b>k</b>it</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">L l</td><td>/l/</td><td><b>l</b>eg</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">M m</td><td>/m/</td><td><b>m</b>an</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">N n</td><td>/n/</td><td><b>n</b>et</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">O o</td><td>/ɒ/ 短音 · /əʊ/ 长音</td><td>h<b>o</b>t · h<b>o</b>me</td><td>元音</td></tr>
+        <tr><td class="letter-cell">P p</td><td>/p/</td><td><b>p</b>en</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">Q q</td><td>/kw/ (总和u搭配)</td><td><b>qu</b>een</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">R r</td><td>/r/</td><td><b>r</b>ed</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">S s</td><td>/s/ · /z/</td><td><b>s</b>it · i<b>s</b></td><td>辅音</td></tr>
+        <tr><td class="letter-cell">T t</td><td>/t/</td><td><b>t</b>en</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">U u</td><td>/ʌ/ 短音 · /juː/ 长音</td><td>c<b>u</b>p · c<b>u</b>te</td><td>元音</td></tr>
+        <tr><td class="letter-cell">V v</td><td>/v/</td><td><b>v</b>an</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">W w</td><td>/w/</td><td><b>w</b>et</td><td>辅音</td></tr>
+        <tr><td class="letter-cell">X x</td><td>/ks/</td><td>bo<b>x</b></td><td>辅音</td></tr>
+        <tr><td class="letter-cell">Y y</td><td>/j/ · /aɪ/ · /i/</td><td><b>y</b>es · fl<b>y</b> · happ<b>y</b></td><td>半元音</td></tr>
+        <tr><td class="letter-cell">Z z</td><td>/z/</td><td><b>z</b>oo</td><td>辅音</td></tr>
+    </table>
+    </div>
+
+    <div class="rule-box" style="margin-top:20px;">
+        <h4>💡 记忆口诀：5个元音字母</h4>
+        <p>英语26个字母中，<strong>A、E、I、O、U</strong> 是元音字母，其余21个是辅音字母（Y比较特殊，有时也当元音用）。</p>
+        <p>口诀：<strong>"阿姨爱偶遇"</strong>（A-E-I-O-U 的谐音），元音就这5个！</p>
+    </div>
+</div>
+
+<script>
+    function speak(word) {
+        if (!('speechSynthesis' in window)) {
+            alert('您的浏览器不支持语音合成，请使用 Chrome 或 Edge。');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.75;
+        u.pitch = 1;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang === 'en-GB') { u.voice = voices[i]; break; }
+        }
+        var indicator = document.getElementById('speakingIndicator');
+        indicator.style.display = 'block';
+        u.onend = function() { indicator.style.display = 'none'; };
+        u.onerror = function() { indicator.style.display = 'none'; };
+        window.speechSynthesis.speak(u);
+    }
+
+    function speakPair(w1, w2) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        var voices = window.speechSynthesis.getVoices();
+        var gbVoice = null;
+        for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang === 'en-GB') { gbVoice = voices[i]; break; }
+        }
+        var u1 = new SpeechSynthesisUtterance(w1);
+        u1.lang = 'en-GB'; u1.rate = 0.7;
+        if (gbVoice) u1.voice = gbVoice;
+
+        var u2 = new SpeechSynthesisUtterance(w2);
+        u2.lang = 'en-GB'; u2.rate = 0.7;
+        if (gbVoice) u2.voice = gbVoice;
+
+        var indicator = document.getElementById('speakingIndicator');
+        indicator.style.display = 'block';
+        u2.onend = function() { indicator.style.display = 'none'; };
+
+        window.speechSynthesis.speak(u1);
+        window.speechSynthesis.speak(u2);
+    }
+
+    window.addEventListener('load', function() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+        }
+    });
+</script>
+
+</body>
+</html>

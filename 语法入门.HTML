@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语法入门大白话 - 初一英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #1a73e8; text-align: center; border-bottom: 2px solid #e8f0fe; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 25px 0 12px; font-size: 1.3em; }
+        h3 { color: #1a73e8; margin: 15px 0 8px; font-size: 1.1em; }
+        .subtitle { text-align: center; color: #5f6368; margin-bottom: 20px; font-size: 15px; }
+
+        /* 导航目录 */
+        .toc {
+            background: #e8f0fe; border-radius: 8px; padding: 15px 20px; margin-bottom: 20px;
+        }
+        .toc h4 { margin-bottom: 8px; color: #1a73e8; }
+        .toc a {
+            display: inline-block; margin: 4px 6px; padding: 5px 14px;
+            background: white; border-radius: 20px; text-decoration: none;
+            color: #1a73e8; font-size: 13px; font-weight: 500;
+            border: 1px solid #d2e3fc; transition: all 0.2s;
+        }
+        .toc a:hover { background: #1a73e8; color: white; }
+
+        /* 大白话解释卡 */
+        .explain-box {
+            background: #fef7e0; border-left: 4px solid #f9ab00;
+            padding: 15px; border-radius: 0 8px 8px 0; margin: 12px 0;
+        }
+        .explain-box .big { font-size: 16px; font-weight: bold; color: #b06000; }
+
+        /* 公式框 */
+        .formula {
+            background: linear-gradient(135deg, #e8f0fe, #f1f3f4);
+            border: 2px solid #1a73e8; border-radius: 10px;
+            padding: 16px; margin: 12px 0; text-align: center;
+            font-size: 18px; font-weight: bold; color: #1a73e8;
+        }
+        .formula .label {
+            font-size: 12px; color: #5f6368; font-weight: normal;
+            display: block; margin-bottom: 4px;
+        }
+
+        /* 例句 */
+        .example-list { margin: 10px 0; }
+        .ex-item {
+            background: #f8f9fa; border-radius: 8px; padding: 12px 16px;
+            margin: 8px 0; display: flex; align-items: flex-start; gap: 12px;
+            border: 1px solid #e8eaed; cursor: pointer; transition: all 0.2s;
+        }
+        .ex-item:hover { background: #e8f0fe; border-color: #1a73e8; }
+        .ex-en { font-size: 16px; font-weight: 600; color: #1a73e8; }
+        .ex-cn { font-size: 14px; color: #5f6368; }
+        .ex-note { font-size: 12px; color: #ea4335; margin-top: 2px; }
+        .ex-play { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+        /* 词性颜色标注 */
+        .pos-n { color: #ea4335; font-weight: bold; }
+        .pos-v { color: #1a73e8; font-weight: bold; }
+        .pos-adj { color: #34a853; font-weight: bold; }
+        .pos-adv { color: #f9ab00; font-weight: bold; }
+        .pos-prep { color: #7627bb; font-weight: bold; }
+        .pos-pron { color: #e37400; font-weight: bold; }
+        .pos-art { color: #185abc; font-weight: bold; }
+        .pos-conj { color: #137333; font-weight: bold; }
+
+        /* 词性标签网格 */
+        .pos-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px; margin: 12px 0;
+        }
+        .pos-card {
+            border-radius: 10px; padding: 16px; border: 2px solid #e8eaed;
+            transition: all 0.2s;
+        }
+        .pos-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .pos-card h4 { margin-bottom: 6px; }
+        .pos-card p { font-size: 14px; color: #5f6368; margin: 3px 0; }
+        .pos-card .pos-examples { font-size: 13px; color: #202124; margin-top: 6px; }
+
+        /* 时态对比表 */
+        .tense-table {
+            width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px;
+        }
+        .tense-table th {
+            background: #1a73e8; color: white; padding: 10px; text-align: left;
+        }
+        .tense-table td {
+            padding: 10px; border-bottom: 1px solid #e8eaed;
+        }
+        .tense-table tr:hover { background: #f8f9fa; }
+        .tense-table .tense-name { font-weight: bold; color: #1a73e8; white-space: nowrap; }
+
+        /* 互动练习区 */
+        .quiz-section {
+            background: #e6f4ea; border: 2px dashed #34a853;
+            border-radius: 8px; padding: 20px; margin: 20px 0;
+        }
+        .quiz-q { font-size: 16px; font-weight: 600; color: #202124; margin-bottom: 12px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+        .quiz-opt {
+            background: white; border: 2px solid #dadce0; border-radius: 8px;
+            padding: 10px 16px; cursor: pointer; transition: all 0.2s; font-size: 15px;
+        }
+        .quiz-opt:hover { border-color: #1a73e8; background: #e8f0fe; }
+        .quiz-opt.correct { border-color: #34a853; background: #e6f4ea; }
+        .quiz-opt.wrong { border-color: #ea4335; background: #fce8e6; }
+        .quiz-feedback {
+            margin-top: 10px; padding: 10px; border-radius: 6px;
+            display: none; font-size: 14px;
+        }
+        .quiz-nav { margin-top: 12px; text-align: right; }
+        .quiz-nav button {
+            background: #34a853; color: white; border: none;
+            padding: 8px 20px; border-radius: 6px; cursor: pointer;
+            font-size: 14px; font-weight: 500;
+        }
+        .quiz-nav button:hover { background: #2b8845; }
+
+        /* 句型转换区 */
+        .transform-box {
+            background: #f8f9fa; border-radius: 8px; padding: 16px;
+            margin: 10px 0; border: 1px solid #e8eaed;
+        }
+        .transform-arrow {
+            text-align: center; font-size: 24px; color: #1a73e8; margin: 5px 0;
+        }
+        .transform-label {
+            display: inline-block; background: #1a73e8; color: white;
+            padding: 2px 10px; border-radius: 4px; font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .transform-sentence {
+            font-size: 16px; padding: 8px 0; color: #202124;
+        }
+        .hl { background: #fef7e0; padding: 1px 4px; border-radius: 3px; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .pos-grid { grid-template-columns: 1fr; }
+            .tense-table { font-size: 12px; }
+            .tense-table th, .tense-table td { padding: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="英语.HTML">📖 拼读工具</a>
+    <a href="音标图谱.HTML">🗺️ 音标图谱</a>
+    <a href="音标练习.HTML">🎤 音标练习</a>
+    <a href="语法入门.HTML" class="active">📝 语法入门</a>
+    <a href="英语写作入门.HTML">✍️ 写作入门</a>
+    <a href="index.html#grade2">初二 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>📝 语法入门大白话</h1>
+    <p class="subtitle">用最简单的中文解释英语语法，全部例句可点击听英式发音</p>
+
+    <div class="toc">
+        <h4>📚 本页目录（点击跳转）</h4>
+        <a href="#sec1">英语句子的秘密</a>
+        <a href="#sec2">八大词性</a>
+        <a href="#sec3">五大基本句型</a>
+        <a href="#sec4">基础时态</a>
+        <a href="#sec5">句型转换三板斧</a>
+        <a href="#sec6">冠词 a/an/the</a>
+        <a href="#sec7">介词小口诀</a>
+        <a href="#sec8">随堂小测</a>
+    </div>
+</div>
+
+<!-- 第1节：英语句子的秘密 -->
+<div class="container" id="sec1">
+    <h2>1️⃣ 英语句子的秘密</h2>
+    <div class="explain-box">
+        <p class="big">中文说"我吃饭"，英文也说"I eat rice"——顺序一样！</p>
+        <p>英语句子最基本的顺序就是：<strong>谁 + 干什么 + 对象</strong>，跟中文差不多。<br>
+        但英语有个硬规矩：<strong>每个句子必须有"主语"和"谓语"</strong>（就是"谁"和"干什么"），少一个都不行。</p>
+    </div>
+
+    <div class="formula">
+        <span class="label">英语造句万能公式</span>
+        谁(主语) + 干什么(谓语动词) + [补充信息]
+    </div>
+
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('I run.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">I run.</div>
+                <div class="ex-cn">我跑。（最短的完整句子，"谁"+"干什么"就够了）</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('She likes cats.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">She likes cats.</div>
+                <div class="ex-cn">她喜欢猫。（"谁"+"干什么"+"对象"）</div>
+                <div class="ex-note">注意：she/he/it 后面的动词要加 s，这叫"三单"规则</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第2节：八大词性 -->
+<div class="container" id="sec2">
+    <h2>2️⃣ 八大词性——英语单词的"身份证"</h2>
+    <div class="explain-box">
+        <p class="big">每个英文单词都有自己的"身份"，就像人有不同的职业。</p>
+        <p>搞清楚8种"身份"，你就知道每个单词在句子里该站什么位置了。</p>
+    </div>
+
+    <div class="pos-grid">
+        <div class="pos-card" style="border-color:#ea4335;">
+            <h4><span class="pos-n">名词 Noun (n.)</span></h4>
+            <p>大白话：就是"东西"的名字，能看到、摸到、想到的都算。</p>
+            <p class="pos-examples">📌 cat 猫 · book 书 · water 水 · love 爱 · China 中国</p>
+        </div>
+        <div class="pos-card" style="border-color:#1a73e8;">
+            <h4><span class="pos-v">动词 Verb (v.)</span></h4>
+            <p>大白话：就是"动作"——跑、跳、吃、喝、想、喜欢，做什么都是动词。</p>
+            <p class="pos-examples">📌 run 跑 · eat 吃 · like 喜欢 · is/am/are 是 · have 有</p>
+        </div>
+        <div class="pos-card" style="border-color:#34a853;">
+            <h4><span class="pos-adj">形容词 Adjective (adj.)</span></h4>
+            <p>大白话：用来"形容"名词的——大的、小的、红的、好的、快乐的。</p>
+            <p class="pos-examples">📌 big 大 · red 红 · happy 快乐 · cold 冷 · new 新</p>
+        </div>
+        <div class="pos-card" style="border-color:#f9ab00;">
+            <h4><span class="pos-adv">副词 Adverb (adv.)</span></h4>
+            <p>大白话：用来"修饰"动词的——跑得"快"、说得"好"、"非常"冷。</p>
+            <p class="pos-examples">📌 fast 快地 · well 好地 · very 非常 · often 经常</p>
+        </div>
+        <div class="pos-card" style="border-color:#e37400;">
+            <h4><span class="pos-pron">代词 Pronoun (pron.)</span></h4>
+            <p>大白话：代替名词的"替身"——不想重复说"小明"，就用"他"代替。</p>
+            <p class="pos-examples">📌 I 我 · you 你 · he 他 · she 她 · it 它 · they 他们</p>
+        </div>
+        <div class="pos-card" style="border-color:#7627bb;">
+            <h4><span class="pos-prep">介词 Preposition (prep.)</span></h4>
+            <p>大白话：表示"位置"和"关系"的小词——在...上面、在...里面、和...一起。</p>
+            <p class="pos-examples">📌 in 在里面 · on 在上面 · at 在(某地) · with 和 · to 到</p>
+        </div>
+        <div class="pos-card" style="border-color:#185abc;">
+            <h4><span class="pos-art">冠词 Article (art.)</span></h4>
+            <p>大白话：名词前面的"小帽子"——a/an 是"任意一个"，the 是"那个特定的"。</p>
+            <p class="pos-examples">📌 a book 一本书 · an apple 一个苹果 · the sun 太阳</p>
+        </div>
+        <div class="pos-card" style="border-color:#137333;">
+            <h4><span class="pos-conj">连词 Conjunction (conj.)</span></h4>
+            <p>大白话：把两个东西"连"起来的词——和、但是、或者、因为。</p>
+            <p class="pos-examples">📌 and 和 · but 但是 · or 或者 · because 因为 · so 所以</p>
+        </div>
+    </div>
+</div>
+
+<!-- 第3节：五大基本句型 -->
+<div class="container" id="sec3">
+    <h2>3️⃣ 五大基本句型——造句的5个模板</h2>
+    <div class="explain-box">
+        <p class="big">英语再复杂的句子，拆到最后都是这5种"骨架"之一。</p>
+        <p>记住这5个公式，你就能造出大部分英语句子了！</p>
+    </div>
+
+    <!-- 句型1 -->
+    <h3>句型一：主语 + 谓语（最简单，就俩词）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        <span class="pos-pron">谁</span> + <span class="pos-v">干什么</span>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('Birds fly.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-n">Birds</span> <span class="pos-v">fly</span>.</div>
+                <div class="ex-cn">鸟儿飞。</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('He laughs.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">He</span> <span class="pos-v">laughs</span>.</div>
+                <div class="ex-cn">他笑了。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 句型2 -->
+    <h3>句型二：主语 + 谓语 + 宾语（做事有对象）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        <span class="pos-pron">谁</span> + <span class="pos-v">干什么</span> + <span class="pos-n">对谁/对什么</span>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('I like music.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">I</span> <span class="pos-v">like</span> <span class="pos-n">music</span>.</div>
+                <div class="ex-cn">我喜欢音乐。</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('She reads books.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">She</span> <span class="pos-v">reads</span> <span class="pos-n">books</span>.</div>
+                <div class="ex-cn">她读书。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 句型3 -->
+    <h3>句型三：主语 + 系动词 + 表语（描述状态/身份）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        <span class="pos-pron">谁</span> + <span class="pos-v">是/感觉</span> + <span class="pos-adj">什么样/是什么</span>
+    </div>
+    <div class="explain-box">
+        <p>"系动词"就是 is/am/are（是）、feel（感觉）、look（看起来）这类词。它不表示动作，只是把前后连起来。</p>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('I am happy.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">I</span> <span class="pos-v">am</span> <span class="pos-adj">happy</span>.</div>
+                <div class="ex-cn">我是快乐的。</div>
+                <div class="ex-note">am/is/are 怎么选？I → am，he/she/it → is，you/we/they → are</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('She is a teacher.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">She</span> <span class="pos-v">is</span> <span class="pos-art">a</span> <span class="pos-n">teacher</span>.</div>
+                <div class="ex-cn">她是一名老师。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 句型4 -->
+    <h3>句型四：主语 + 谓语 + 间接宾语 + 直接宾语（给谁东西）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        <span class="pos-pron">谁</span> + <span class="pos-v">干什么</span> + <span class="pos-pron">给谁</span> + <span class="pos-n">什么东西</span>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('He gave me a book.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">He</span> <span class="pos-v">gave</span> <span class="pos-pron">me</span> <span class="pos-art">a</span> <span class="pos-n">book</span>.</div>
+                <div class="ex-cn">他给了我一本书。</div>
+                <div class="ex-note">"me"是"给谁"（间接宾语），"a book"是"给什么"（直接宾语）</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 句型5 -->
+    <h3>句型五：主语 + 谓语 + 宾语 + 补语（补充说明）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        <span class="pos-pron">谁</span> + <span class="pos-v">干什么</span> + <span class="pos-n">对象</span> + <span class="pos-adj">怎么样/叫什么</span>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('We call him Tom.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="pos-pron">We</span> <span class="pos-v">call</span> <span class="pos-pron">him</span> <span class="pos-n">Tom</span>.</div>
+                <div class="ex-cn">我们叫他 Tom。</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('The news made me happy.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">The <span class="pos-n">news</span> <span class="pos-v">made</span> <span class="pos-pron">me</span> <span class="pos-adj">happy</span>.</div>
+                <div class="ex-cn">这个消息让我开心。</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第4节：基础时态 -->
+<div class="container" id="sec4">
+    <h2>4️⃣ 基础时态——什么时候做的事？</h2>
+    <div class="explain-box">
+        <p class="big">中文说"我吃了""我在吃""我要吃"，英语也差不多，只是动词要变形。</p>
+        <p>初一先搞定最重要的4个时态就够了！</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+    <table class="tense-table">
+        <tr>
+            <th>时态</th>
+            <th>什么时候用</th>
+            <th>动词怎么变</th>
+            <th>例句</th>
+        </tr>
+        <tr>
+            <td class="tense-name">一般现在时</td>
+            <td>经常做的事、客观事实</td>
+            <td>原形；he/she/it 后 +s</td>
+            <td class="ex-item" onclick="speak('I play football every day.')" style="cursor:pointer;border:none;padding:0;background:none;">
+                🔊 I play football every day.<br><small>我每天踢足球。</small>
+            </td>
+        </tr>
+        <tr>
+            <td class="tense-name">现在进行时</td>
+            <td>正在做的事（此刻进行中）</td>
+            <td>am/is/are + doing</td>
+            <td class="ex-item" onclick="speak('She is reading a book.')" style="cursor:pointer;border:none;padding:0;background:none;">
+                🔊 She is reading a book.<br><small>她正在看书。</small>
+            </td>
+        </tr>
+        <tr>
+            <td class="tense-name">一般过去时</td>
+            <td>过去做过的事（已经结束）</td>
+            <td>动词变过去式（+ed 或不规则）</td>
+            <td class="ex-item" onclick="speak('I watched TV last night.')" style="cursor:pointer;border:none;padding:0;background:none;">
+                🔊 I watched TV last night.<br><small>我昨晚看了电视。</small>
+            </td>
+        </tr>
+        <tr>
+            <td class="tense-name">一般将来时</td>
+            <td>将要做的事（还没发生）</td>
+            <td>will + 原形 / be going to + 原形</td>
+            <td class="ex-item" onclick="speak('I will go to school tomorrow.')" style="cursor:pointer;border:none;padding:0;background:none;">
+                🔊 I will go to school tomorrow.<br><small>我明天要去上学。</small>
+            </td>
+        </tr>
+    </table>
+    </div>
+
+    <div class="explain-box">
+        <p class="big">💡 动词过去式变化口诀</p>
+        <p><strong>规则变化：</strong>大部分动词直接加 <span class="hl">-ed</span>（play → played），以e结尾加 <span class="hl">-d</span>（like → liked），辅音+y结尾变y为i加 <span class="hl">-ed</span>（study → studied）</p>
+        <p><strong>不规则变化：</strong>要死记硬背的——go → went，eat → ate，see → saw，have → had，is → was，are → were</p>
+    </div>
+</div>
+
+<!-- 第5节：句型转换三板斧 -->
+<div class="container" id="sec5">
+    <h2>5️⃣ 句型转换三板斧</h2>
+    <div class="explain-box">
+        <p class="big">一句话能变出三种花样：肯定句、否定句、疑问句。</p>
+    </div>
+
+    <!-- 有be动词的句子 -->
+    <h3>A. 有 be 动词（is/am/are）的句子</h3>
+    <div class="transform-box">
+        <div><span class="transform-label">肯定句</span></div>
+        <div class="transform-sentence" onclick="speak('She is a student.')">🔊 She <span class="hl">is</span> a student. （她是学生）</div>
+        <div class="transform-arrow">↓ 否定：在 be 后面加 not ↓</div>
+        <div><span class="transform-label">否定句</span></div>
+        <div class="transform-sentence" onclick="speak('She is not a student.')">🔊 She is <span class="hl">not</span> a student. （她不是学生）</div>
+        <div class="transform-arrow">↓ 疑问：把 be 提到句首 ↓</div>
+        <div><span class="transform-label">一般疑问句</span></div>
+        <div class="transform-sentence" onclick="speak('Is she a student?')">🔊 <span class="hl">Is</span> she a student? （她是学生吗？）</div>
+    </div>
+    <div class="explain-box">
+        <p>口诀：<strong>"否定加 not，疑问提 be"</strong>——有 be 动词就这么简单！</p>
+    </div>
+
+    <!-- 有实义动词的句子 -->
+    <h3>B. 有实义动词（非 be 动词）的句子</h3>
+    <div class="transform-box">
+        <div><span class="transform-label">肯定句</span></div>
+        <div class="transform-sentence" onclick="speak('I like apples.')">🔊 I <span class="hl">like</span> apples. （我喜欢苹果）</div>
+        <div class="transform-arrow">↓ 否定/疑问：请"助动词 do/does"出场 ↓</div>
+        <div><span class="transform-label">否定句</span></div>
+        <div class="transform-sentence" onclick="speak('I do not like apples.')">🔊 I <span class="hl">do not (don't)</span> like apples. （我不喜欢苹果）</div>
+        <div><span class="transform-label">一般疑问句</span></div>
+        <div class="transform-sentence" onclick="speak('Do you like apples?')">🔊 <span class="hl">Do</span> you like apples? （你喜欢苹果吗？）</div>
+    </div>
+
+    <div class="transform-box">
+        <div><span class="transform-label">三单(he/she/it)的情况</span></div>
+        <div class="transform-sentence" onclick="speak('He likes apples.')">🔊 He <span class="hl">likes</span> apples. （他喜欢苹果）</div>
+        <div class="transform-arrow">↓ 三单用 does，动词变回原形 ↓</div>
+        <div class="transform-sentence" onclick="speak('He does not like apples.')">🔊 He <span class="hl">does not (doesn't)</span> <span class="hl">like</span> apples.</div>
+        <div class="transform-sentence" onclick="speak('Does he like apples?')">🔊 <span class="hl">Does</span> he <span class="hl">like</span> apples?</div>
+    </div>
+    <div class="explain-box">
+        <p>口诀：<strong>"没有 be，请 do 帮忙；三单他她它，do 变 does，动词脱 s"</strong></p>
+    </div>
+
+    <!-- 特殊疑问句 -->
+    <h3>C. 特殊疑问句（用疑问词开头）</h3>
+    <div class="formula">
+        <span class="label">公式</span>
+        疑问词 + 一般疑问句的语序
+    </div>
+    <div class="explain-box">
+        <p><strong>常用疑问词：</strong>
+            What（什么）· Where（哪里）· When（什么时候）· Who（谁）· Why（为什么）· How（怎么样）· How many（多少）· How old（多大）
+        </p>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('What do you like?')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="hl">What</span> do you like?</div>
+                <div class="ex-cn">你喜欢什么？</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('Where is the book?')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="hl">Where</span> is the book?</div>
+                <div class="ex-cn">书在哪里？</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('How old are you?')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en"><span class="hl">How old</span> are you?</div>
+                <div class="ex-cn">你多大了？</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第6节：冠词 -->
+<div class="container" id="sec6">
+    <h2>6️⃣ 冠词 a / an / the ——名词的"小帽子"</h2>
+    <div class="explain-box">
+        <p class="big">英语里名词前面经常要戴"帽子"，不戴就像出门没穿鞋一样奇怪。</p>
+    </div>
+
+    <div class="transform-box">
+        <h4>🅰️ a 和 an：泛指"一个（随便哪个）"</h4>
+        <p style="font-size:14px;">
+            <strong>a</strong> 用在辅音开头的词前面：a <span class="hl">b</span>ook, a <span class="hl">c</span>at, a <span class="hl">d</span>og<br>
+            <strong>an</strong> 用在元音开头的词前面：an <span class="hl">a</span>pple, an <span class="hl">e</span>gg, an <span class="hl">o</span>range
+        </p>
+        <p style="font-size:13px;color:#ea4335;margin-top:6px;">⚠️ 看的是"发音"不是"字母"！an hour（h不发音），a university（u发/ju/）</p>
+    </div>
+    <div class="transform-box">
+        <h4>🔵 the：特指"那个（你我都知道是哪个）"</h4>
+        <div class="example-list">
+            <div class="ex-item" onclick="speak('The sun is big.')">
+                <span class="ex-play">🔊</span>
+                <div>
+                    <div class="ex-en"><span class="hl">The</span> sun is big.</div>
+                    <div class="ex-cn">太阳很大。（世上只有一个太阳，所以用 the）</div>
+                </div>
+            </div>
+            <div class="ex-item" onclick="speak('Close the door, please.')">
+                <span class="ex-play">🔊</span>
+                <div>
+                    <div class="ex-en">Close <span class="hl">the</span> door, please.</div>
+                    <div class="ex-cn">请关门。（说话的人指的是眼前"那扇"门）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第7节：介词 -->
+<div class="container" id="sec7">
+    <h2>7️⃣ 介词小口诀——表示位置和时间</h2>
+
+    <h3>📍 表示位置的介词</h3>
+    <div class="explain-box">
+        <p class="big">口诀："in 里面，on 上面，at 小地点，under 下面"</p>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('The cat is in the box.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">The cat is <span class="hl">in</span> the box.</div>
+                <div class="ex-cn">猫在盒子<strong>里面</strong>。</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('The book is on the desk.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">The book is <span class="hl">on</span> the desk.</div>
+                <div class="ex-cn">书在桌子<strong>上面</strong>。</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('I am at school.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">I am <span class="hl">at</span> school.</div>
+                <div class="ex-cn">我在学校。（at + 小地点/具体位置）</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('The dog is under the table.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">The dog is <span class="hl">under</span> the table.</div>
+                <div class="ex-cn">狗在桌子<strong>下面</strong>。</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>⏰ 表示时间的介词</h3>
+    <div class="explain-box">
+        <p class="big">口诀："at 几点，on 几号/星期，in 年月季节和上下午"</p>
+    </div>
+    <div class="example-list">
+        <div class="ex-item" onclick="speak('I get up at seven.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">I get up <span class="hl">at</span> seven.</div>
+                <div class="ex-cn">我7点起床。（at + 具体时刻）</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('We have a meeting on Monday.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">We have a meeting <span class="hl">on</span> Monday.</div>
+                <div class="ex-cn">我们星期一开会。（on + 星期/日期）</div>
+            </div>
+        </div>
+        <div class="ex-item" onclick="speak('It is cold in winter.')">
+            <span class="ex-play">🔊</span>
+            <div>
+                <div class="ex-en">It is cold <span class="hl">in</span> winter.</div>
+                <div class="ex-cn">冬天很冷。（in + 年/月/季节/上下午）</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第8节：随堂小测 -->
+<div class="container" id="sec8">
+    <h2>8️⃣ 随堂小测</h2>
+    <div class="quiz-section">
+        <div id="quizQuestion" class="quiz-q"></div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+        <div class="quiz-nav">
+            <span id="quizScore" style="color:#5f6368;font-size:14px;margin-right:12px;"></span>
+            <button onclick="nextQuiz()">下一题 ➡️</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== 英式发音 =====
+    function speak(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB'; u.rate = 0.8; u.pitch = 1;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang === 'en-GB') { u.voice = voices[i]; break; }
+        }
+        window.speechSynthesis.speak(u);
+    }
+
+    // ===== 随堂测验 =====
+    var quizzes = [
+        {q: '"她是一名学生" 用英语怎么说？', opts: ['She is a student.', 'She are a student.', 'She am a student.', 'Her is a student.'], ans: 0, tip: 'she/he/it 后面用 is。'},
+        {q: '"I like apples." 的否定句是？', opts: ['I don\'t like apples.', 'I not like apples.', 'I am not like apples.', 'I doesn\'t like apples.'], ans: 0, tip: '没有 be 动词，否定用 do not (don\'t)。'},
+        {q: '"He plays football." 变一般疑问句是？', opts: ['Does he play football?', 'Do he plays football?', 'Is he play football?', 'Does he plays football?'], ans: 0, tip: '三单用 does，动词变回原形（去掉s）。'},
+        {q: '下面哪个用 an 而不是 a？', opts: ['an apple', 'a umbrella', 'a egg', 'a orange'], ans: 0, tip: 'apple 以元音 /æ/ 开头，要用 an。'},
+        {q: '"我正在读书" 用什么时态？', opts: ['现在进行时：I am reading.', '一般现在时：I read.', '一般过去时：I readed.', '一般将来时：I will read.'], ans: 0, tip: '"正在"做的事用现在进行时：am/is/are + doing。'},
+        {q: '"The cat is ___ the box." 猫在盒子里面，填什么介词？', opts: ['in', 'on', 'at', 'under'], ans: 0, tip: 'in 表示"在里面"。'},
+        {q: '下面哪个是形容词（adj.）？', opts: ['happy 快乐的', 'run 跑', 'cat 猫', 'quickly 快速地'], ans: 0, tip: '形容词用来描述名词——happy 描述人的状态。'},
+        {q: '"I get up ___ 7 o\'clock." 填什么介词？', opts: ['at', 'in', 'on', 'to'], ans: 0, tip: 'at + 具体时刻。'},
+        {q: '"go" 的过去式是？', opts: ['went', 'goed', 'goes', 'going'], ans: 0, tip: 'go 是不规则动词，过去式是 went。'},
+        {q: '"They ___ students." 填什么 be 动词？', opts: ['are', 'is', 'am', 'be'], ans: 0, tip: 'they 是复数，用 are。'}
+    ];
+
+    var quizIndex = 0, quizCorrect = 0, quizTotal = 0;
+
+    function shuffleArray(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+    }
+
+    function loadQuiz() {
+        var q = quizzes[quizIndex];
+        document.getElementById('quizQuestion').textContent = '第' + (quizIndex+1) + '/' + quizzes.length + '题：' + q.q;
+
+        var optContainer = document.getElementById('quizOptions');
+        optContainer.innerHTML = '';
+        document.getElementById('quizFeedback').style.display = 'none';
+
+        var indices = [];
+        for (var i = 0; i < q.opts.length; i++) indices.push(i);
+        shuffleArray(indices);
+
+        for (var k = 0; k < indices.length; k++) {
+            var idx = indices[k];
+            var btn = document.createElement('div');
+            btn.className = 'quiz-opt';
+            btn.textContent = q.opts[idx];
+            btn.setAttribute('data-idx', idx);
+            (function(optIdx, el) {
+                el.onclick = function() { checkQuiz(optIdx, el); };
+            })(idx, btn);
+            optContainer.appendChild(btn);
+        }
+    }
+
+    function checkQuiz(selectedIdx, el) {
+        var q = quizzes[quizIndex];
+        var fb = document.getElementById('quizFeedback');
+        var opts = document.querySelectorAll('.quiz-opt');
+        for (var i = 0; i < opts.length; i++) {
+            opts[i].style.pointerEvents = 'none';
+            if (parseInt(opts[i].getAttribute('data-idx')) === q.ans) {
+                opts[i].classList.add('correct');
+            }
+        }
+
+        quizTotal++;
+        if (selectedIdx === q.ans) {
+            quizCorrect++;
+            fb.className = 'quiz-feedback feedback-correct';
+            fb.innerHTML = '✅ 正确！' + q.tip;
+            fb.style.cssText = 'display:block;background:#e6f4ea;color:#137333;border:1px solid #34a853;padding:12px;border-radius:6px;margin-top:10px;';
+        } else {
+            el.classList.add('wrong');
+            fb.className = 'quiz-feedback feedback-wrong';
+            fb.innerHTML = '❌ 再想想！正确答案是"' + q.opts[q.ans] + '"。<br>💡 ' + q.tip;
+            fb.style.cssText = 'display:block;background:#fce8e6;color:#c5221f;border:1px solid #ea4335;padding:12px;border-radius:6px;margin-top:10px;';
+        }
+        document.getElementById('quizScore').textContent = '得分：' + quizCorrect + '/' + quizTotal;
+    }
+
+    function nextQuiz() {
+        quizIndex = (quizIndex + 1) % quizzes.length;
+        if (quizIndex === 0 && quizTotal > 0) {
+            shuffleArray(quizzes);
+            alert('🎉 一轮做完了！正确率：' + Math.round(quizCorrect/quizTotal*100) + '%，再来一轮！');
+            quizCorrect = 0; quizTotal = 0;
+            document.getElementById('quizScore').textContent = '';
+        }
+        loadQuiz();
+    }
+
+    // 初始化
+    window.addEventListener('load', function() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+        }
+        loadQuiz();
+    });
+</script>
+
+</body>
+</html>

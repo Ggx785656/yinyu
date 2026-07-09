@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初三语法 - 初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #e37400; text-align: center; border-bottom: 3px solid #f9ab00; padding-bottom: 15px; margin-bottom: 10px; }
+        h3 { color: #1a73e8; margin: 15px 0 8px; font-size: 1.1em; }
+        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 15px; }
+
+        .toc { background: #fef7e0; border-radius: 8px; padding: 15px 20px; margin-bottom: 20px; }
+        .toc h4 { margin-bottom: 8px; color: #b06000; }
+        .toc a { display: inline-block; margin: 4px 6px; padding: 5px 14px;
+            background: white; border-radius: 20px; text-decoration: none;
+            color: #b06000; font-size: 13px; font-weight: 500;
+            border: 1px solid #f5e6b3; transition: all 0.2s; cursor: pointer; }
+        .toc a:hover { background: #f9ab00; color: white; }
+
+        .grammar-module {
+            background: linear-gradient(135deg, #fef7e0, #fff9e6);
+            border: 2px solid #f9ab00; border-radius: 10px;
+            padding: 18px; margin: 15px 0; cursor: pointer; transition: all 0.2s;
+        }
+        .grammar-module:hover { box-shadow: 0 6px 18px rgba(249,171,0,0.25); transform: translateY(-2px); }
+        .gm-header { display: flex; justify-content: space-between; align-items: center; }
+        .gm-title { font-size: 1.15em; font-weight: 600; color: #202124; }
+        .gm-level { display: inline-block; background: #e37400; color: #fff;
+            padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+        .gm-toggle { font-size: 20px; color: #e37400; }
+        .gm-content { display: none; padding-top: 12px; border-top: 1px solid #f5e6b3; margin-top: 12px; }
+        .gm-content.show { display: block; }
+
+        .explain-box {
+            background: #e8f0fe; border-left: 4px solid #1a73e8;
+            padding: 15px; border-radius: 0 8px 8px 0; margin: 12px 0;
+        }
+        .explain-box .big { font-size: 15px; font-weight: bold; color: #1557b0; display: block; margin-bottom: 4px; }
+
+        .formula {
+            background: linear-gradient(135deg, #fef7e0, #f1f3f4);
+            border: 2px solid #f9ab00; border-radius: 8px;
+            padding: 14px; margin: 12px 0; font-weight: bold;
+            color: #b06000; text-align: center; font-size: 16px;
+        }
+        .formula .label { font-size: 12px; color: #5f6368; font-weight: normal; display: block; margin-bottom: 4px; }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        .comparison-table th { background: #f1f3f4; padding: 10px; text-align: left; font-weight: 600; border-bottom: 2px solid #dadce0; }
+        .comparison-table td { padding: 10px; border-bottom: 1px solid #dadce0; }
+        .comparison-table tr:hover { background: #f8f9fa; }
+
+        .example-list { margin: 10px 0; }
+        .ex-item {
+            background: #f8f9fa; border-radius: 8px; padding: 12px 16px;
+            margin: 8px 0; display: flex; align-items: flex-start; gap: 12px;
+            border: 1px solid #e8eaed; cursor: pointer; transition: all 0.2s;
+        }
+        .ex-item:hover { background: #fff3cd; border-color: #f9ab00; }
+        .ex-play { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+        .ex-en { font-size: 15px; font-weight: 600; color: #1a73e8; }
+        .ex-cn { font-size: 13px; color: #5f6368; }
+        .ex-note { font-size: 12px; color: #ea4335; margin-top: 2px; }
+        .hl { background: #fff3cd; padding: 1px 5px; border-radius: 3px; font-weight: bold; color: #b06000; }
+
+        .tip-box { background: #fce8e6; border-left: 4px solid #ea4335; padding: 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+
+        .speaking-indicator {
+            display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #1a73e8; color: white; padding: 10px 24px; border-radius: 30px;
+            font-size: 14px; z-index: 999; box-shadow: 0 4px 15px rgba(26,115,232,0.4);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .comparison-table { font-size: 12px; }
+            .comparison-table th, .comparison-table td { padding: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="index.html#grade2">◂ 初二</a>
+    <a href="初三语法.html" class="active">📙 初三语法</a>
+    <a href="初三词汇.html">📚 中考词汇</a>
+    <a href="初三写作.html">✒️ 中考写作</a>
+    <a href="中考总复习.html">🎯 中考总复习</a>
+</nav>
+
+<div class="container">
+    <h1>📙 初三语法（中考核心）</h1>
+    <p class="subtitle">被动语态 · 定语从句 · 宾语从句进阶 · 过去完成时 · 例句可点击听英式发音</p>
+
+    <div class="toc">
+        <h4>📚 本页目录（点击展开对应模块）</h4>
+        <a onclick="openModule(0)">1. 被动语态</a>
+        <a onclick="openModule(1)">2. 定语从句</a>
+        <a onclick="openModule(2)">3. 宾语从句进阶</a>
+        <a onclick="openModule(3)">4. 过去完成时与时态综合</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 模块1：被动语态 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div><span class="gm-title">1️⃣ 被动语态</span><span class="gm-level">中考必考</span></div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="explain-box">
+                <span class="big">💡 大白话：主语不是"动手的人"，而是"被处理的对象"</span>
+                主动：<b>老师</b>批评了他（老师动手）。被动：<b>他</b>被老师批评了（他被处理）。
+                当我们更关心"谁被怎么样"，或不知道/不想说谁做的，就用被动语态。
+            </div>
+
+            <div class="formula">
+                <span class="label">核心结构</span>
+                主语 + be + 过去分词 (p.p.) + (by + 执行者)
+            </div>
+
+            <h3>各时态的被动语态</h3>
+            <table class="comparison-table">
+                <tr><th>时态</th><th>被动结构</th><th>例句</th></tr>
+                <tr><td>一般现在时</td><td>am/is/are + p.p.</td><td>English is spoken here.</td></tr>
+                <tr><td>一般过去时</td><td>was/were + p.p.</td><td>The window was broken.</td></tr>
+                <tr><td>一般将来时</td><td>will be + p.p.</td><td>The work will be done tomorrow.</td></tr>
+                <tr><td>情态动词</td><td>can/must + be + p.p.</td><td>It must be finished today.</td></tr>
+            </table>
+
+            <h3>主动 → 被动 三步走</h3>
+            <div class="tip-box">
+                ① 把主动句的<b>宾语</b>提到句首当主语<br>
+                ② 动词改成 <b>be + 过去分词</b>（be 的时态跟原句一致）<br>
+                ③ 原来的主语放到 <b>by</b> 后面（不重要就省略）
+            </div>
+
+            <div class="example-list">
+                <div class="ex-item" onclick="speak('Many people speak English.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">主动：Many people <span class="hl">speak</span> English.</div>
+                        <div class="ex-cn">很多人说英语。</div>
+                    </div>
+                </div>
+                <div class="ex-item" onclick="speak('English is spoken by many people.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">被动：English <span class="hl">is spoken</span> by many people.</div>
+                        <div class="ex-cn">英语被很多人说。</div>
+                    </div>
+                </div>
+                <div class="ex-item" onclick="speak('The bridge was built in 1990.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">The bridge <span class="hl">was built</span> in 1990.</div>
+                        <div class="ex-cn">这座桥建于1990年。（不知/不必说谁建的）</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">⚠️ 别忘了 be 动词！最常见错误是写成 "English spoken by..."，漏了 is。</div>
+        </div>
+    </div>
+
+    <!-- 模块2：定语从句 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div><span class="gm-title">2️⃣ 定语从句</span><span class="gm-level">难点</span></div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="explain-box">
+                <span class="big">💡 大白话：用一整句话，去"修饰"前面的一个名词</span>
+                中文里"<u>正在讲话的</u>那个人是我老师"——"正在讲话的"修饰"人"。英语把这种修饰放在名词<b>后面</b>，用关系词连接，就是定语从句。被修饰的名词叫<b>先行词</b>。
+            </div>
+
+            <div class="formula">
+                <span class="label">结构</span>
+                先行词 + 关系词 (who/which/that/whose...) + 从句
+            </div>
+
+            <h3>选哪个关系词？</h3>
+            <table class="comparison-table">
+                <tr><th>关系词</th><th>指代</th><th>例句</th></tr>
+                <tr><td><b>who</b></td><td>人（作主语）</td><td>The man who helped me is kind.</td></tr>
+                <tr><td><b>which</b></td><td>物</td><td>The book which I bought is good.</td></tr>
+                <tr><td><b>that</b></td><td>人或物都可以</td><td>The girl that sings well is Amy.</td></tr>
+                <tr><td><b>whose</b></td><td>所属关系（谁的）</td><td>The boy whose bag is red is Tom.</td></tr>
+                <tr><td><b>where</b></td><td>地点</td><td>This is the school where I study.</td></tr>
+            </table>
+
+            <div class="example-list">
+                <div class="ex-item" onclick="speak('The man who is talking is my teacher.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">The man <span class="hl">who is talking</span> is my teacher.</div>
+                        <div class="ex-cn">正在讲话的那个人是我老师。</div>
+                    </div>
+                </div>
+                <div class="ex-item" onclick="speak('I like the film which won the prize.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">I like the film <span class="hl">which won</span> the prize.</div>
+                        <div class="ex-cn">我喜欢那部获奖的电影。</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">📌 只能用 <b>that</b> 不能用 which 的情况：先行词是 <b>everything, anything, all, the only</b> 等，或先行词同时含人和物。</div>
+        </div>
+    </div>
+
+    <!-- 模块3：宾语从句进阶 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div><span class="gm-title">3️⃣ 宾语从句进阶</span><span class="gm-level">中考高频</span></div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="explain-box">
+                <span class="big">💡 复习三要素 + 攻克时态呼应</span>
+                初二学过：连接词、陈述语序、时态呼应。初三重点攻克<b>时态呼应</b>——这是中考最爱考的陷阱。
+            </div>
+
+            <h3>时态呼应规则</h3>
+            <table class="comparison-table">
+                <tr><th>主句时态</th><th>从句时态</th><th>例句</th></tr>
+                <tr><td>现在时</td><td>任何需要的时态</td><td>He says (that) he is busy.</td></tr>
+                <tr><td>过去时</td><td>必须用相应的<b>过去</b>时态</td><td>He said (that) he was busy.</td></tr>
+                <tr><td>过去时</td><td>但客观真理仍用<b>现在时</b></td><td>The teacher said the earth is round.</td></tr>
+            </table>
+
+            <div class="example-list">
+                <div class="ex-item" onclick="speak('He said that he would come the next day.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">He said that he <span class="hl">would</span> come the next day.</div>
+                        <div class="ex-cn">他说他第二天会来。（主句 said 过去 → will 变 would）</div>
+                        <div class="ex-note">陷阱：主句过去，从句 will 要变 would</div>
+                    </div>
+                </div>
+                <div class="ex-item" onclick="speak('The teacher told us that the earth moves around the sun.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">The teacher told us that the earth <span class="hl">moves</span> around the sun.</div>
+                        <div class="ex-cn">老师告诉我们地球绕着太阳转。（客观真理，仍用现在时）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块4：过去完成时 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div><span class="gm-title">4️⃣ 过去完成时与时态综合</span><span class="gm-level">拔高</span></div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="explain-box">
+                <span class="big">💡 大白话：过去完成时 = "过去的过去"</span>
+                在过去某个时间点之前<b>就已经</b>完成的动作。常用来表示"两件过去的事，哪件更早"。
+            </div>
+
+            <div class="formula">
+                <span class="label">结构</span>
+                主语 + had + 过去分词 (p.p.)
+            </div>
+
+            <div class="example-list">
+                <div class="ex-item" onclick="speak('When I got to the station, the train had already left.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">When I got to the station, the train <span class="hl">had already left</span>.</div>
+                        <div class="ex-cn">我到车站时，火车已经开走了。（"开走"比"我到"更早）</div>
+                    </div>
+                </div>
+                <div class="ex-item" onclick="speak('She had finished her homework before dinner.')">
+                    <div class="ex-play">🔊</div>
+                    <div>
+                        <div class="ex-en">She <span class="hl">had finished</span> her homework before dinner.</div>
+                        <div class="ex-cn">她在晚饭前就已完成作业。</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>初中六大时态一览（中考综合）</h3>
+            <table class="comparison-table">
+                <tr><th>时态</th><th>结构</th><th>关键词</th></tr>
+                <tr><td>一般现在时</td><td>do / does</td><td>usually, every day</td></tr>
+                <tr><td>一般过去时</td><td>did</td><td>yesterday, ago, last...</td></tr>
+                <tr><td>一般将来时</td><td>will do / be going to</td><td>tomorrow, next...</td></tr>
+                <tr><td>现在进行时</td><td>am/is/are doing</td><td>now, look!, listen!</td></tr>
+                <tr><td>现在完成时</td><td>have/has done</td><td>already, yet, just, ever</td></tr>
+                <tr><td>过去完成时</td><td>had done</td><td>before, after, by the time</td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="speaking-indicator" id="speakingIndicator">🔊 正在朗读...</div>
+
+<script>
+    function toggleModule(el) {
+        var content = el.querySelector('.gm-content');
+        var toggle = el.querySelector('.gm-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+    function openModule(index) {
+        var modules = document.querySelectorAll('.grammar-module');
+        if (modules[index]) {
+            var content = modules[index].querySelector('.gm-content');
+            var toggle = modules[index].querySelector('.gm-toggle');
+            if (!content.classList.contains('show')) { content.classList.add('show'); toggle.textContent = '▲'; }
+            modules[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+    var speakingIndicator = document.getElementById('speakingIndicator');
+    function speak(text) {
+        if (!('speechSynthesis' in window)) { alert('您的浏览器不支持语音朗读'); return; }
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB'; utter.rate = 0.85;
+        var voices = window.speechSynthesis.getVoices();
+        var gb = voices.find(function(v){ return v.lang === 'en-GB'; });
+        if (gb) utter.voice = gb;
+        utter.onstart = function(){ speakingIndicator.style.display = 'block'; };
+        utter.onend = function(){ speakingIndicator.style.display = 'none'; };
+        window.speechSynthesis.speak(utter);
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+</script>
+
+</body>
+</html>

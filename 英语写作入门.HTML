@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写作入门 - 初中英语</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 1000px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #4285f4, #5f9ff0);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; white-space: nowrap; transition: all 0.2s;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        h1 { color: #4285f4; text-align: center; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 25px 0 12px; border-left: 4px solid #4285f4; padding-left: 12px; }
+        h3 { color: #1a73e8; margin: 15px 0 8px; }
+
+        .grammar-module {
+            background: linear-gradient(135deg, #e8f0fe, #f1f5fd);
+            border: 2px solid #d2e3fc;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .grammar-module:hover {
+            box-shadow: 0 6px 18px rgba(26,115,232,0.2);
+            transform: translateY(-2px);
+        }
+        .gm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gm-title { font-size: 1.15em; font-weight: 600; color: #202124; }
+        .gm-toggle { font-size: 20px; }
+        .gm-content { display: none; padding-top: 12px; border-top: 1px solid #d2e3fc; margin-top: 12px; }
+        .gm-content.show { display: block; }
+
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 12px 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .example-label { font-size: 11px; color: #5f6368; font-family: inherit; margin-bottom: 4px; font-weight: 600; }
+        .example-en { color: #1a73e8; margin: 4px 0; }
+        .example-cn { color: #5f6368; margin: 4px 0; font-family: inherit; }
+        .example-good { border-left-color: #34a853; background: #f0f7f4; }
+        .example-bad { border-left-color: #ea4335; background: #fdf5f5; }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        .comparison-table th {
+            background: #f1f3f4;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #dadce0;
+        }
+        .comparison-table td {
+            padding: 10px;
+            border-bottom: 1px solid #dadce0;
+        }
+        .comparison-table tr:hover { background: #f8f9fa; }
+
+        .template-box {
+            background: #e6f4ea;
+            border: 2px dashed #34a853;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        .template-box strong { color: #137333; }
+
+        .tip-box {
+            background: #fef7e0;
+            border-left: 4px solid #f9ab00;
+            padding: 12px;
+            border-radius: 0 6px 6px 0;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .checklist {
+            background: #e8f0fe;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+        .checklist h4 { color: #1a73e8; margin-top: 0; }
+        .checklist li { margin: 6px 0; font-size: 13px; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            h2 { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="英语.HTML">📖 拼读工具</a>
+    <a href="音标图谱.HTML">🗺️ 音标图谱</a>
+    <a href="音标练习.HTML">🎤 音标练习</a>
+    <a href="语法入门.HTML">📝 语法入门</a>
+    <a href="英语写作入门.HTML" class="active">✍️ 写作入门</a>
+    <a href="index.html#grade2">初二 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>✍️ 初中英语写作入门</h1>
+    <p style="text-align:center;color:#5f6368;">从正确的句子开始 · 段落结构 · 应用文模板 · 常见错误纠正</p>
+</div>
+
+<!-- 模块1：基础句式 -->
+<div class="container">
+    <h2>1️⃣ 英文句子的基础</h2>
+    <p style="color:#5f6368;font-size:14px;">写好英文的第一步就是写对一个句子。英文句子有严格的语序和时态要求。</p>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">🔤 5种基本句型</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>英文最重要的是语序：SVO</h3>
+            <p><strong>S = Subject（主语）</strong> | <strong>V = Verb（谓语）</strong> | <strong>O = Object（宾语）</strong></p>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>句型</th>
+                    <th>结构</th>
+                    <th>例句</th>
+                </tr>
+                <tr>
+                    <td><strong>1. 陈述句</strong></td>
+                    <td>S + V + O</td>
+                    <td>I like English.<br/>她喜欢英语。</td>
+                </tr>
+                <tr>
+                    <td><strong>2. 疑问句</strong></td>
+                    <td>助动词 + S + V?</td>
+                    <td>Do you like English?<br/>你喜欢英语吗?</td>
+                </tr>
+                <tr>
+                    <td><strong>3. 祈使句</strong></td>
+                    <td>动词原形 + O</td>
+                    <td>Come here!<br/>来这里!</td>
+                </tr>
+                <tr>
+                    <td><strong>4. 感叹句</strong></td>
+                    <td>What/How + ...!</td>
+                    <td>What a beautiful day!<br/>多么美好的一天啊!</td>
+                </tr>
+            </table>
+
+            <h3>时态选择（初中必学）</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>时态</th>
+                    <th>用法</th>
+                    <th>例句</th>
+                </tr>
+                <tr>
+                    <td><strong>一般现在时</strong></td>
+                    <td>现在的状态、习惯</td>
+                    <td>I am a student. (我是一名学生)</td>
+                </tr>
+                <tr>
+                    <td><strong>一般过去时</strong></td>
+                    <td>已经完成的动作</td>
+                    <td>I went to school yesterday. (我昨天去上学了)</td>
+                </tr>
+                <tr>
+                    <td><strong>一般将来时</strong></td>
+                    <td>未来要发生的事</td>
+                    <td>I will come tomorrow. (我明天会来)</td>
+                </tr>
+                <tr>
+                    <td><strong>现在进行时</strong></td>
+                    <td>现在正在进行的动作</td>
+                    <td>I am studying. (我正在学习)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">✅ 好句子 vs 差句子</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>对比学习</h3>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误句子：</div>
+                <div class="example-en">Me like English.</div>
+                <div class="example-cn">【问题】：主语不能用宾语形式 me，应该用 I</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 正确句子：</div>
+                <div class="example-en">I like English.</div>
+            </div>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误句子：</div>
+                <div class="example-en">I go to school yesterday.</div>
+                <div class="example-cn">【问题】：yesterday表示过去，但动词用的是现在式 go</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 正确句子：</div>
+                <div class="example-en">I went to school yesterday.</div>
+                <div class="example-cn">【正确】：过去的事用过去式 went</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块2：段落结构 -->
+<div class="container">
+    <h2>2️⃣ 段落写作</h2>
+    <p style="color:#5f6368;font-size:14px;">把句子连起来写成一个段落。一个好段落要有开始、中间和结尾。</p>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📝 段落的三部分</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>段落结构三部分</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>部分</th>
+                    <th>作用</th>
+                    <th>常用开头词</th>
+                </tr>
+                <tr>
+                    <td><strong>开头句（Topic Sentence）</strong></td>
+                    <td>说出这段要讲什么</td>
+                    <td>I have three favorite things. / First, I want to...</td>
+                </tr>
+                <tr>
+                    <td><strong>中间句（Supporting Sentences）</strong></td>
+                    <td>补充说明、举例、详细解释</td>
+                    <td>First... / Second... / Also... / For example...</td>
+                </tr>
+                <tr>
+                    <td><strong>结尾句（Closing Sentence）</strong></td>
+                    <td>总结一下这段讲了什么</td>
+                    <td>In conclusion... / So... / That is why...</td>
+                </tr>
+            </table>
+
+            <h3>段落范例</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 完整段落：</div>
+                <div class="example-en"><strong>开头：</strong> I like three activities.</div>
+                <div class="example-en"><strong>中间1：</strong> First, I enjoy reading because it is interesting.</div>
+                <div class="example-en"><strong>中间2：</strong> Second, I love playing football with my friends.</div>
+                <div class="example-en"><strong>中间3：</strong> Third, I like watching movies on weekends.</div>
+                <div class="example-en"><strong>结尾：</strong> These activities make my life more enjoyable.</div>
+                <div class="example-cn">【亮点】：结构清晰，每句都有意义，用了连接词 First, Second, Third</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">🔗 常用连接词</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>让段落更流畅的词</h3>
+            <ul style="font-size:13px;line-height:1.8;">
+                <li><strong>递进（添加信息）：</strong> First / Second / Third / Also / In addition / Besides</li>
+                <li><strong>例子：</strong> For example / For instance / Such as</li>
+                <li><strong>原因：</strong> Because / Since / As</li>
+                <li><strong>结论：</strong> In conclusion / Finally / So / Therefore</li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>小技巧：</strong> 在段落开头用这些词，能让你的文章读起来更有逻辑，更专业。
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块3：应用文写作 -->
+<div class="container">
+    <h2>3️⃣ 初中应用文写作</h2>
+    <p style="color:#5f6368;font-size:14px;">初中英语常见的应用文有：邮件、请假条、邀请信、感谢信。掌握格式和基本表达就能拿高分。</p>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📧 邮件格式</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>邮件的基本格式</h3>
+            <div class="template-box">
+                <strong>Dear [收件人名字],</strong><br><br>
+                I am writing to [目的：ask, request, inform, apologize...]<br><br>
+                [中间内容：详细说明]<br><br>
+                I would appreciate your help. / Thank you for your understanding.<br><br>
+                <strong>Yours sincerely,</strong><br>
+                <strong>[你的名字]</strong>
+            </div>
+
+            <h3>常见邮件类型</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>邮件类型</th>
+                    <th>目的短语</th>
+                    <th>中文意思</th>
+                </tr>
+                <tr>
+                    <td><strong>询问邮件</strong></td>
+                    <td>I am writing to ask about...</td>
+                    <td>我写信来询问关于...</td>
+                </tr>
+                <tr>
+                    <td><strong>请求邮件</strong></td>
+                    <td>I am writing to request...</td>
+                    <td>我写信来请求...</td>
+                </tr>
+                <tr>
+                    <td><strong>通知邮件</strong></td>
+                    <td>I am writing to inform you that...</td>
+                    <td>我写信来通知你...</td>
+                </tr>
+                <tr>
+                    <td><strong>道歉邮件</strong></td>
+                    <td>I am writing to apologize for...</td>
+                    <td>我写信来为...道歉</td>
+                </tr>
+            </table>
+
+            <h3>邮件范例</h3>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 询问邮件示例：</div>
+                <div class="example-en">Dear Mr. Wang,</div>
+                <div class="example-en">I am writing to ask about the English test schedule.</div>
+                <div class="example-en">Could you please tell me when the test will be held?</div>
+                <div class="example-en">I need to prepare well for it.</div>
+                <div class="example-en">Thank you very much.</div>
+                <div class="example-en">Yours sincerely,<br/>Li Ming</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📋 请假条 / 邀请信</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <h3>请假条格式</h3>
+            <div class="template-box">
+                <strong>Dear [老师名字],</strong><br><br>
+                I would like to ask for leave on [日期].<br>
+                The reason is [理由].<br>
+                I will catch up with the lessons after I come back.<br><br>
+                <strong>Thank you for your understanding.</strong><br>
+                <strong>[你的名字]</strong>
+            </div>
+
+            <h3>邀请信格式</h3>
+            <div class="template-box">
+                <strong>Dear [朋友名字],</strong><br><br>
+                I am inviting you to [活动] on [日期] at [地点].<br>
+                It will be a fun day and I hope you can join us.<br>
+                Please let me know if you can come.<br><br>
+                <strong>Looking forward to your reply.</strong><br>
+                <strong>[你的名字]</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模块4：常见错误纠正 -->
+<div class="container">
+    <h2>4️⃣ 常见写作错误与改正</h2>
+    <p style="color:#5f6368;font-size:14px;">避免这些高频错误，写作分数直接提高5-10分！</p>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">❌ 时态错误（最常见）</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误1：时态混乱</div>
+                <div class="example-en">Last Sunday, I go to the park and play football.</div>
+                <div class="example-cn">【问题】：Last Sunday 表示过去，but动词用了 go 和 play（现在式）</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 改正：</div>
+                <div class="example-en">Last Sunday, I went to the park and played football.</div>
+                <div class="example-cn">【改法】：去掉 -ed 后缀表示过去式</div>
+            </div>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误2：完全错用时态</div>
+                <div class="example-en">Tomorrow I will went to school.</div>
+                <div class="example-cn">【问题】：will 后面不能跟过去式，这是语法错误</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 改正：</div>
+                <div class="example-en">Tomorrow I will go to school.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">❌ 单复数与主谓一致</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误1：主语单数，动词复数</div>
+                <div class="example-en">The boy are very happy.</div>
+                <div class="example-cn">【问题】：boy 是单数，所以动词要用 is，不能用 are</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 改正：</div>
+                <div class="example-en">The boy is very happy.</div>
+            </div>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误2：名词单复数不一致</div>
+                <div class="example-en">I have two book on my desk.</div>
+                <div class="example-cn">【问题】：two表示复数，但 book 是单数，应该是 books</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 改正：</div>
+                <div class="example-en">I have two books on my desk.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">❌ 词汇搭配错误</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误1：中式英文</div>
+                <div class="example-en">I do my homework every day.</div>
+                <div class="example-cn">【可接受但不自然】：这样翻译中文"做作业"，但英文更常说 "do my assignments" 或 "study"</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 更地道的说法：</div>
+                <div class="example-en">I study hard every day. / I complete my assignments.</div>
+            </div>
+
+            <div class="example-box example-bad">
+                <div class="example-label">❌ 错误2：搭配错误</div>
+                <div class="example-en">I enjoy to watch TV.</div>
+                <div class="example-cn">【问题】：enjoy后面要跟动名词 -ing，不能跟 to do</div>
+            </div>
+            <div class="example-box example-good">
+                <div class="example-label">✓ 改正：</div>
+                <div class="example-en">I enjoy watching TV.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 末尾：自查清单 -->
+<div class="container">
+    <h2>📋 写作完成后的自查清单</h2>
+    <div class="checklist">
+        <h4>✅ 句子检查</h4>
+        <ul>
+            <li>☐ 每个句子都有主语和谓语吗？</li>
+            <li>☐ 时态前后一致吗？（不要混用过去式和现在式）</li>
+            <li>☐ 主语和动词的单复数一致吗？</li>
+            <li>☐ 没有拼写错误吗？</li>
+        </ul>
+
+        <h4>✅ 段落检查</h4>
+        <ul>
+            <li>☐ 段落有清晰的开头句吗？</li>
+            <li>☐ 用了连接词吗？（First, Second, Also...）</li>
+            <li>☐ 有结尾句来总结一下吗？</li>
+            <li>☐ 段落内的每句话都有关系吗？（不要乱跳话题）</li>
+        </ul>
+
+        <h4>✅ 应用文检查</h4>
+        <ul>
+            <li>☐ 格式正确吗？（称呼、落款）</li>
+            <li>☐ 写清楚了目的吗？（写邮件/请假/邀请的原因）</li>
+            <li>☐ 用了礼貌表达吗？（Please, Thank you, I would appreciate...）</li>
+        </ul>
+
+        <h4>✅ 最后检查</h4>
+        <ul>
+            <li>☐ 是否符合题目要求的字数？</li>
+            <li>☐ 没有偏题吗？</li>
+            <li>☐ 通读一遍，有没有不通顺的地方？</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleModule(el) {
+        var content = el.querySelector('.gm-content');
+        var toggle = el.querySelector('.gm-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+</script>
+
+</body>
+</html>

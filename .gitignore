@@ -1,0 +1,7 @@
+# 本地工具配置（不发布）
+.claude/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

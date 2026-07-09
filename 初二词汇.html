@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初二词汇扩展 - 初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #34a853; text-align: center; border-bottom: 3px solid #57c97a; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 22px 0 10px; border-left: 4px solid #34a853; padding-left: 12px; }
+        h3 { color: #137333; margin: 14px 0 6px; font-size: 1.05em; }
+        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 15px; }
+
+        .vocab-group {
+            background: #e6f4ea; border: 1px solid #c6e6d0;
+            border-radius: 10px; padding: 16px; margin: 12px 0;
+        }
+        .chip-set { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chip {
+            background: white; border: 1.5px solid #34a853; border-radius: 8px;
+            padding: 8px 12px; cursor: pointer; transition: all 0.15s;
+            display: flex; flex-direction: column; align-items: center; min-width: 90px;
+        }
+        .chip:hover { background: #34a853; }
+        .chip:hover .w, .chip:hover .cn { color: white; }
+        .chip .w { font-size: 15px; font-weight: 600; color: #137333; }
+        .chip .cn { font-size: 11px; color: #5f6368; margin-top: 2px; }
+
+        .phrase-card {
+            background: linear-gradient(135deg, #fef7e0, #fff9e6);
+            border: 1px solid #f5e6b3; border-radius: 8px;
+            padding: 14px; margin: 10px 0;
+        }
+        .phrase-card .main { font-size: 16px; font-weight: bold; color: #202124; margin-bottom: 6px; }
+        .phrase-line {
+            display: flex; align-items: center; gap: 8px; cursor: pointer;
+            padding: 5px 8px; border-radius: 6px; transition: all 0.15s; font-size: 14px;
+        }
+        .phrase-line:hover { background: #fff3cd; }
+        .phrase-line .en { color: #1a73e8; font-weight: 600; }
+        .phrase-line .cn { color: #5f6368; font-size: 13px; }
+        .phrase-line .play { font-size: 16px; }
+
+        .tip-box { background: #e8f0fe; border-left: 4px solid #1a73e8; padding: 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+
+        .speaking-indicator {
+            display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #1a73e8; color: white; padding: 10px 24px; border-radius: 30px;
+            font-size: 14px; z-index: 999; box-shadow: 0 4px 15px rgba(26,115,232,0.4);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="index.html#grade1">◂ 初一</a>
+    <a href="初二语法.html">📗 语法进阶</a>
+    <a href="初二词汇.html" class="active">💬 词汇扩展</a>
+    <a href="初二写作.html">🖊️ 写作提升</a>
+    <a href="index.html#grade3">初三 ▸</a>
+</nav>
+
+<div class="container">
+    <h1>💬 初二词汇扩展</h1>
+    <p class="subtitle">分类记忆 · 高频词组 · 短语动词 · 点击单词听英式发音</p>
+    <div class="tip-box">💡 学习建议：不要孤立地背单词，按"主题分类 + 词组搭配"记忆，效率翻倍。点击任意单词/短语即可听英式发音。</div>
+</div>
+
+<!-- 分类词汇 -->
+<div class="container">
+    <h2>📂 主题分类词汇</h2>
+
+    <div class="vocab-group">
+        <h3>😊 情感与性格</h3>
+        <div class="chip-set">
+            <div class="chip" onclick="speak('nervous')"><span class="w">nervous</span><span class="cn">紧张的</span></div>
+            <div class="chip" onclick="speak('confident')"><span class="w">confident</span><span class="cn">自信的</span></div>
+            <div class="chip" onclick="speak('proud')"><span class="w">proud</span><span class="cn">自豪的</span></div>
+            <div class="chip" onclick="speak('curious')"><span class="w">curious</span><span class="cn">好奇的</span></div>
+            <div class="chip" onclick="speak('patient')"><span class="w">patient</span><span class="cn">有耐心的</span></div>
+            <div class="chip" onclick="speak('honest')"><span class="w">honest</span><span class="cn">诚实的</span></div>
+            <div class="chip" onclick="speak('generous')"><span class="w">generous</span><span class="cn">慷慨的</span></div>
+            <div class="chip" onclick="speak('shy')"><span class="w">shy</span><span class="cn">害羞的</span></div>
+        </div>
+    </div>
+
+    <div class="vocab-group">
+        <h3>📚 学习与校园</h3>
+        <div class="chip-set">
+            <div class="chip" onclick="speak('subject')"><span class="w">subject</span><span class="cn">科目</span></div>
+            <div class="chip" onclick="speak('knowledge')"><span class="w">knowledge</span><span class="cn">知识</span></div>
+            <div class="chip" onclick="speak('exam')"><span class="w">exam</span><span class="cn">考试</span></div>
+            <div class="chip" onclick="speak('mark')"><span class="w">mark</span><span class="cn">分数</span></div>
+            <div class="chip" onclick="speak('progress')"><span class="w">progress</span><span class="cn">进步</span></div>
+            <div class="chip" onclick="speak('mistake')"><span class="w">mistake</span><span class="cn">错误</span></div>
+            <div class="chip" onclick="speak('dictionary')"><span class="w">dictionary</span><span class="cn">词典</span></div>
+            <div class="chip" onclick="speak('education')"><span class="w">education</span><span class="cn">教育</span></div>
+        </div>
+    </div>
+
+    <div class="vocab-group">
+        <h3>🏥 健康与身体</h3>
+        <div class="chip-set">
+            <div class="chip" onclick="speak('healthy')"><span class="w">healthy</span><span class="cn">健康的</span></div>
+            <div class="chip" onclick="speak('illness')"><span class="w">illness</span><span class="cn">疾病</span></div>
+            <div class="chip" onclick="speak('medicine')"><span class="w">medicine</span><span class="cn">药</span></div>
+            <div class="chip" onclick="speak('headache')"><span class="w">headache</span><span class="cn">头痛</span></div>
+            <div class="chip" onclick="speak('exercise')"><span class="w">exercise</span><span class="cn">锻炼</span></div>
+            <div class="chip" onclick="speak('energy')"><span class="w">energy</span><span class="cn">精力</span></div>
+            <div class="chip" onclick="speak('weight')"><span class="w">weight</span><span class="cn">体重</span></div>
+            <div class="chip" onclick="speak('relax')"><span class="w">relax</span><span class="cn">放松</span></div>
+        </div>
+    </div>
+
+    <div class="vocab-group">
+        <h3>✈️ 旅行与地点</h3>
+        <div class="chip-set">
+            <div class="chip" onclick="speak('journey')"><span class="w">journey</span><span class="cn">旅程</span></div>
+            <div class="chip" onclick="speak('museum')"><span class="w">museum</span><span class="cn">博物馆</span></div>
+            <div class="chip" onclick="speak('ticket')"><span class="w">ticket</span><span class="cn">票</span></div>
+            <div class="chip" onclick="speak('station')"><span class="w">station</span><span class="cn">车站</span></div>
+            <div class="chip" onclick="speak('abroad')"><span class="w">abroad</span><span class="cn">在国外</span></div>
+            <div class="chip" onclick="speak('foreign')"><span class="w">foreign</span><span class="cn">外国的</span></div>
+            <div class="chip" onclick="speak('nature')"><span class="w">nature</span><span class="cn">大自然</span></div>
+            <div class="chip" onclick="speak('adventure')"><span class="w">adventure</span><span class="cn">冒险</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- 高频词组搭配 -->
+<div class="container">
+    <h2>🤝 高频词组搭配</h2>
+    <p style="color:#5f6368;font-size:14px;">"be + 形容词 + 介词" 是初二最常考的固定搭配，一定要整组记。</p>
+
+    <div class="phrase-card">
+        <div class="main">be + 形容词 + 介词</div>
+        <div class="phrase-line" onclick="speak('be good at')"><span class="play">🔊</span><span class="en">be good at</span><span class="cn">擅长于</span></div>
+        <div class="phrase-line" onclick="speak('be interested in')"><span class="play">🔊</span><span class="en">be interested in</span><span class="cn">对…感兴趣</span></div>
+        <div class="phrase-line" onclick="speak('be afraid of')"><span class="play">🔊</span><span class="en">be afraid of</span><span class="cn">害怕</span></div>
+        <div class="phrase-line" onclick="speak('be proud of')"><span class="play">🔊</span><span class="en">be proud of</span><span class="cn">为…自豪</span></div>
+        <div class="phrase-line" onclick="speak('be different from')"><span class="play">🔊</span><span class="en">be different from</span><span class="cn">与…不同</span></div>
+        <div class="phrase-line" onclick="speak('be full of')"><span class="play">🔊</span><span class="en">be full of</span><span class="cn">充满</span></div>
+    </div>
+
+    <div class="phrase-card">
+        <div class="main">动词 + 名词 常用搭配</div>
+        <div class="phrase-line" onclick="speak('make a decision')"><span class="play">🔊</span><span class="en">make a decision</span><span class="cn">做决定</span></div>
+        <div class="phrase-line" onclick="speak('take part in')"><span class="play">🔊</span><span class="en">take part in</span><span class="cn">参加</span></div>
+        <div class="phrase-line" onclick="speak('pay attention to')"><span class="play">🔊</span><span class="en">pay attention to</span><span class="cn">注意</span></div>
+        <div class="phrase-line" onclick="speak('make progress')"><span class="play">🔊</span><span class="en">make progress</span><span class="cn">取得进步</span></div>
+        <div class="phrase-line" onclick="speak('keep a diary')"><span class="play">🔊</span><span class="en">keep a diary</span><span class="cn">写日记</span></div>
+    </div>
+</div>
+
+<!-- 短语动词 -->
+<div class="container">
+    <h2>🔗 常用短语动词</h2>
+    <p style="color:#5f6368;font-size:14px;">同一个动词加不同的介词/副词，意思完全变了——初二开始必须掌握。</p>
+
+    <div class="phrase-card">
+        <div class="main">look 系列</div>
+        <div class="phrase-line" onclick="speak('look after the children')"><span class="play">🔊</span><span class="en">look after</span><span class="cn">照顾</span></div>
+        <div class="phrase-line" onclick="speak('look for my keys')"><span class="play">🔊</span><span class="en">look for</span><span class="cn">寻找</span></div>
+        <div class="phrase-line" onclick="speak('look up the word in a dictionary')"><span class="play">🔊</span><span class="en">look up</span><span class="cn">查阅（单词）</span></div>
+        <div class="phrase-line" onclick="speak('look forward to the holiday')"><span class="play">🔊</span><span class="en">look forward to</span><span class="cn">盼望</span></div>
+    </div>
+
+    <div class="phrase-card">
+        <div class="main">give / turn 系列</div>
+        <div class="phrase-line" onclick="speak('give up smoking')"><span class="play">🔊</span><span class="en">give up</span><span class="cn">放弃</span></div>
+        <div class="phrase-line" onclick="speak('give back the book')"><span class="play">🔊</span><span class="en">give back</span><span class="cn">归还</span></div>
+        <div class="phrase-line" onclick="speak('turn on the light')"><span class="play">🔊</span><span class="en">turn on / off</span><span class="cn">打开 / 关闭</span></div>
+        <div class="phrase-line" onclick="speak('turn up the volume')"><span class="play">🔊</span><span class="en">turn up / down</span><span class="cn">调大 / 调小</span></div>
+    </div>
+
+    <div class="tip-box">📌 记短语动词的技巧：<b>造一个自己的句子</b>去用它，比单背中文意思记得牢得多。</div>
+</div>
+
+<div class="speaking-indicator" id="speakingIndicator">🔊 正在朗读...</div>
+
+<script>
+    var speakingIndicator = document.getElementById('speakingIndicator');
+    function speak(text) {
+        if (!('speechSynthesis' in window)) { alert('您的浏览器不支持语音朗读'); return; }
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.85;
+        var voices = window.speechSynthesis.getVoices();
+        var gb = voices.find(function(v){ return v.lang === 'en-GB'; });
+        if (gb) utter.voice = gb;
+        utter.onstart = function(){ speakingIndicator.style.display = 'block'; };
+        utter.onend = function(){ speakingIndicator.style.display = 'none'; };
+        window.speechSynthesis.speak(utter);
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+</script>
+
+</body>
+</html>

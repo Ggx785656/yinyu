@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中考写作 - 初中英语智能学习系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7; color: #333;
+            max-width: 900px; margin: 0 auto;
+            padding: 20px; padding-top: 70px;
+            background-color: #f4f7f6;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            padding: 0 20px; height: 54px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            padding: 8px 16px; border-radius: 6px;
+            font-size: 14px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+        }
+        .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .top-nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .container {
+            background: #fff; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        h1 { color: #e37400; text-align: center; border-bottom: 3px solid #f9ab00; padding-bottom: 15px; margin-bottom: 10px; }
+        h2 { color: #202124; margin: 22px 0 10px; border-left: 4px solid #f9ab00; padding-left: 12px; }
+        h3 { color: #b06000; margin: 14px 0 6px; font-size: 1.05em; }
+        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 15px; }
+
+        .grammar-module {
+            background: linear-gradient(135deg, #fef7e0, #fff9e6);
+            border: 2px solid #f9ab00; border-radius: 10px;
+            padding: 18px; margin: 15px 0; cursor: pointer; transition: all 0.2s;
+        }
+        .grammar-module:hover { box-shadow: 0 6px 18px rgba(249,171,0,0.25); transform: translateY(-2px); }
+        .gm-header { display: flex; justify-content: space-between; align-items: center; }
+        .gm-title { font-size: 1.15em; font-weight: 600; color: #202124; }
+        .gm-toggle { font-size: 20px; color: #e37400; }
+        .gm-content { display: none; padding-top: 12px; border-top: 1px solid #f5e6b3; margin-top: 12px; }
+        .gm-content.show { display: block; }
+
+        .template-box {
+            background: #e6f4ea; border: 2px dashed #34a853; border-radius: 8px;
+            padding: 14px; margin: 10px 0; font-size: 13px; line-height: 1.9;
+        }
+        .template-box strong { color: #137333; }
+
+        .example-box {
+            background: #f8f9fa; border-left: 4px solid #1a73e8;
+            padding: 12px 15px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px;
+        }
+        .example-label { font-size: 11px; color: #5f6368; margin-bottom: 4px; font-weight: 600; }
+        .example-en { color: #1a73e8; margin: 4px 0; }
+        .example-cn { color: #5f6368; margin: 4px 0; }
+        .example-good { border-left-color: #34a853; background: #f0f7f4; }
+
+        .score-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        .score-table th { background: #f1f3f4; padding: 10px; text-align: left; font-weight: 600; border-bottom: 2px solid #dadce0; }
+        .score-table td { padding: 10px; border-bottom: 1px solid #dadce0; }
+
+        .tip-box { background: #fce8e6; border-left: 4px solid #ea4335; padding: 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+        .hl { background: #fff3cd; padding: 1px 5px; border-radius: 3px; font-weight: bold; color: #b06000; }
+
+        .checklist { background: #e8f0fe; border-radius: 8px; padding: 16px; margin: 15px 0; }
+        .checklist h4 { color: #1a73e8; margin-top: 0; }
+        .checklist li { margin: 6px 0; font-size: 13px; list-style: none; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-top: 64px; }
+            .container { padding: 15px; }
+            .score-table { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="index.html">🏠 初中首页</a>
+    <a href="index.html#grade2">◂ 初二</a>
+    <a href="初三语法.html">📙 初三语法</a>
+    <a href="初三词汇.html">📚 中考词汇</a>
+    <a href="初三写作.html" class="active">✒️ 中考写作</a>
+    <a href="中考总复习.html">🎯 中考总复习</a>
+</nav>
+
+<div class="container">
+    <h1>✒️ 中考英语写作</h1>
+    <p class="subtitle">评分标准 · 万能框架 · 题型模板 · 高分范文分析</p>
+    <div class="tip-box">💡 中考写作通常 15～20 分，是"性价比"最高的提分项。掌握<strong>三段式框架 + 高级句型 + 卷面工整</strong>，稳拿高分档。</div>
+</div>
+
+<div class="container">
+    <h2>📊 先搞懂评分标准</h2>
+
+    <!-- 评分标准 -->
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">🎯 阅卷老师怎么给分？</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <table class="score-table">
+                <tr><th>档次</th><th>特征</th><th>得分</th></tr>
+                <tr><td><b>一档（优秀）</b></td><td>切题、要点全、结构清晰、语言丰富、几乎无错、卷面整洁</td><td>90%+</td></tr>
+                <tr><td><b>二档（良好）</b></td><td>基本切题、要点较全、有少量语言错误但不影响理解</td><td>70%~89%</td></tr>
+                <tr><td><b>三档（及格）</b></td><td>能表达部分要点、错误较多、结构一般</td><td>50%~69%</td></tr>
+                <tr><td><b>四档（较差）</b></td><td>偏题、要点缺失、错误严重影响理解</td><td>50%以下</td></tr>
+            </table>
+            <div class="tip-box">
+                <strong>拿高分的 4 个关键：</strong><br>
+                ① <b>切题、要点全</b>——题目给的要点一个都不能漏<br>
+                ② <b>结构清晰</b>——用三段式和连接词<br>
+                ③ <b>语言出彩</b>——用上从句、高级词、多样句型<br>
+                ④ <b>卷面工整</b>——不涂改、书写清楚（隐形加分项）
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>🏗️ 万能三段式框架</h2>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">📐 开头 → 主体 → 结尾</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="template-box">
+                <strong>第一段（开头，1~2句）：点题</strong><br>
+                • 引出话题：Nowadays, ... is becoming more and more popular.<br>
+                • 表明立场：In my opinion, ... / I think that ...<br><br>
+
+                <strong>第二段（主体，3~5句）：展开要点</strong><br>
+                • 分点论述：First, ... Second, ... Besides, ...<br>
+                • 举例说明：For example, ... / such as ...<br>
+                • 这一段承载题目要求的所有<b>要点</b>，是评分核心<br><br>
+
+                <strong>第三段（结尾，1~2句）：总结</strong><br>
+                • 归纳：In a word, ... / All in all, ...<br>
+                • 升华/号召：Let's ... / I believe ...
+            </div>
+
+            <h3>各段落"高级句型"储备</h3>
+            <table class="score-table">
+                <tr><th>用途</th><th>高级句型</th></tr>
+                <tr><td>开头引入</td><td>With the development of society, ...</td></tr>
+                <tr><td>表达观点</td><td>As far as I'm concerned, ...</td></tr>
+                <tr><td>并列要点</td><td>Not only... but also... / On one hand... on the other hand...</td></tr>
+                <tr><td>使用从句</td><td>It is important that we (should) ...</td></tr>
+                <tr><td>结尾升华</td><td>Only in this way can we ...（倒装，高分）</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📖 高分范文分析</h2>
+
+    <div class="grammar-module" onclick="toggleModule(this)">
+        <div class="gm-header">
+            <div class="gm-title">✍️ 范文：How to Keep Healthy（如何保持健康）</div>
+            <div class="gm-toggle">▼</div>
+        </div>
+        <div class="gm-content">
+            <div class="example-box example-good">
+                <div class="example-label">✓ 高分范文（附点评）：</div>
+                <div class="example-en"><b>【开头·点题】</b> Health is the most important thing in our life. However, many students don't pay enough attention to it. Here are some tips on how to keep healthy.</div>
+                <div class="example-en"><b>【主体·分点】</b> First, we should eat a balanced diet and have more vegetables and fruit instead of junk food. Second, doing exercise every day is a good way to stay strong. What's more, we'd better go to bed early and get enough sleep.</div>
+                <div class="example-en"><b>【结尾·升华】</b> In a word, if we keep these good habits, we will surely stay healthy and enjoy our life. Let's take action from now on!</div>
+                <div class="example-cn" style="margin-top:8px;border-top:1px dashed #ccc;padding-top:6px;">
+                    <b>【亮点点评】</b><br>
+                    ✓ 结构：三段式清晰，开头点题、主体分点、结尾号召<br>
+                    ✓ 连接词：First / Second / What's more / In a word<br>
+                    ✓ 高级表达：instead of, a good way to, we'd better, if 条件句<br>
+                    ✓ 要点全：饮食、运动、睡眠三个要点都覆盖
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📋 中考写作提分自查清单</h2>
+    <div class="checklist">
+        <h4>✅ 动笔前（1分钟）</h4>
+        <ul>
+            <li>☐ 审题：文体是什么？要点有几个？人称和时态用哪个？</li>
+            <li>☐ 列提纲：把每个要点用英文关键词记在草稿上</li>
+        </ul>
+        <h4>✅ 写作中</h4>
+        <ul>
+            <li>☐ 三段式结构清楚（开头/主体/结尾）</li>
+            <li>☐ 每个要点都写到了，没有遗漏</li>
+            <li>☐ 用了连接词（First, Besides, In a word...）</li>
+            <li>☐ 至少用上 1~2 个高级句型（从句/倒装/条件句）</li>
+        </ul>
+        <h4>✅ 写完后（检查）</h4>
+        <ul>
+            <li>☐ 时态、单复数、主谓一致检查一遍</li>
+            <li>☐ 大小写、标点、拼写没问题</li>
+            <li>☐ 字数达标，卷面整洁无乱涂</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleModule(el) {
+        var content = el.querySelector('.gm-content');
+        var toggle = el.querySelector('.gm-toggle');
+        content.classList.toggle('show');
+        toggle.textContent = content.classList.contains('show') ? '▲' : '▼';
+    }
+</script>
+
+</body>
+</html>
