@@ -1,12 +1,14 @@
 /* 英语智能学习系统 · Service Worker
    首次打开后把整站缓存到本机，之后断网也能做题、看讲义。 */
-const CACHE = 'yinyu-v1';
+const CACHE = 'yinyu-v2';
 
 // 需要预缓存的页面（相对本文件所在目录）
 const PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
   "./tts-bridge.js",
+  "./app-update.js",
+  "./更新.html",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-180.png",
@@ -93,6 +95,8 @@ self.addEventListener('fetch', event => {
 
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
+  // 更新清单必须实时获取，不能走缓存
+  if (/\/update\.json$/.test(url.pathname)) return;
   if (url.origin !== self.location.origin) return;
 
   event.respondWith((async () => {

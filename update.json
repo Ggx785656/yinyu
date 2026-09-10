@@ -1,0 +1,21 @@
+{
+  "app": {
+    "versionCode": 3,
+    "versionName": "1.2",
+    "apkUrl": "https://github.com/Ggx785656/yinyu/releases/download/v1.2.0-app/yinyu-english-v1.2.apk",
+    "sha256": "7a0eb0086494982c930357bb54bafeb05359eefe179959b24e4806bf3b1ba8f1",
+    "size": 3830502,
+    "releasedAt": "2026-09-10",
+    "minVersionCode": 1,
+    "notes": [
+      "新增 App 内一键更新：首页自动提示新版本，点一下就能下载安装",
+      "新增「更新」页面，可查看当前版本与更新内容",
+      "安装包自动校验完整性，损坏或篡改的包会被拒绝",
+      "修复语音朗读：接入安卓原生 TTS（v1.1 起）"
+    ]
+  },
+  "web": {
+    "version": "2026-09-10",
+    "notes": "新增高中英语历年真题库（37 套 / 1403 题）、应用更新页面"
+  }
+}

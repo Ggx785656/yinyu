@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应用更新 · 英语学习</title>
+<meta name="description" content="检查并更新英语学习 App，App 内一键下载安装最新版本。">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1a73e8">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="英语学习">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+  .top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#1a73e8,#4285f4);
+    padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+  .top-nav a{color:rgba(255,255,255,.88);text-decoration:none;padding:8px 14px;border-radius:6px;
+    font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+  .top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+  .top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+  .top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+  .hero{text-align:center;color:#fff;padding:26px 20px 16px}
+  .hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .hero p{font-size:.95em;opacity:.95;max-width:680px;margin:0 auto;line-height:1.6}
+  .container{max-width:760px;margin:0 auto 18px}
+  .info{background:rgba(255,255,255,.94);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.15);margin-bottom:16px}
+  .info h3{font-size:1.05em;color:#1a73e8;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .info ul{font-size:13.5px;color:#3c4043;line-height:1.9;padding-left:20px}
+  .info p{font-size:13.5px;color:#3c4043;line-height:1.9}
+  .info code{background:#f1f3f4;border-radius:4px;padding:1px 6px;font-size:12.5px;color:#c5221f;word-break:break-all}
+  .steps{counter-reset:s;list-style:none;padding-left:0!important}
+  .steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:8px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:20px;height:20px;
+    background:#1a73e8;color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 30px;font-size:12.5px;line-height:1.9}
+  .footer a{color:#fff}
+  @media(max-width:600px){.hero h1{font-size:1.4em}.top-nav{justify-content:flex-start}}
+</style>
+<script src="./tts-bridge.js"></script>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="./index.html" class="back-btn">← 初中首页</a>
+  <a href="./更新.html" class="active">🔄 应用更新</a>
+  <a href="./start.html">📚 学习阶段</a>
+  <a href="./高中/index.html">🎯 高中英语</a>
+  <a href="./高中/历年考题.html">📝 历年考题</a>
+</nav>
+
+<div class="hero">
+  <h1>🔄 应用更新</h1>
+  <p>在 App 内直接检查并安装新版本，不用再去网页下载</p>
+</div>
+
+<div class="container">
+  <div id="updApp"></div>
+</div>
+
+<div class="container">
+  <div class="info">
+    <h3>📦 更新方式说明</h3>
+    <ul>
+      <li><b>安卓 App</b>：打开 App 会自动检查新版本，首页顶部出现提示条时点进去即可更新；也可以随时回到本页手动检查。</li>
+      <li><b>网页版</b>：打开的就是最新内容，不需要更新；用手机浏览器「添加到主屏幕」后同样有独立图标。</li>
+      <li><b>更新不丢数据</b>：新版本沿用同一签名，覆盖安装后做题记录、学习进度都会保留。</li>
+    </ul>
+  </div>
+
+  <div class="info">
+    <h3>🔧 首次更新要点一次授权</h3>
+    <p>安卓要求「安装未知应用」需手动授权（这是系统限制，不是 App 的问题）：</p>
+    <ul class="steps">
+      <li>在本页点「立即更新」，若被拦下就点「去授权」</li>
+      <li>在系统设置里找到「英语学习」，打开<b>允许安装未知应用</b></li>
+      <li>返回本页，重新点「立即更新」，下载完成后在系统弹窗点「安装」</li>
+    </ul>
+    <p style="margin-top:10px;color:#5f6368">只需授权一次，之后的更新都会顺畅完成。</p>
+  </div>
+
+  <div class="info">
+    <h3>💾 想手动下载安装包？</h3>
+    <p>所有版本的安装包都在这里：<br>
+      <code>https://github.com/Ggx785656/yinyu/releases</code>
+    </p>
+    <p style="margin-top:8px;color:#5f6368">App 内更新走的就是这里，速度更快、也不用自己找文件。</p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="./index.html">初中英语</a> · <a href="./高中/index.html">高中英语</a> · <a href="./高中/历年考题.html">历年真题库</a></p>
+  <p>英语学习 · 离线可用 · 无广告无账号</p>
+</div>
+
+<script src="./app-update.js"></script>
+<script>
+  (function () {
+    function boot() {
+      var root = document.getElementById('updApp');
+      if (root && window.YinyuUpdate) window.YinyuUpdate.mount(root);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
