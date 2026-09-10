@@ -1,12 +1,13 @@
 /* 英语智能学习系统 · Service Worker
    首次打开后把整站缓存到本机，之后断网也能做题、看讲义。 */
-const CACHE = 'yinyu-v2';
+const CACHE = 'yinyu-v3';
 
 // 需要预缓存的页面（相对本文件所在目录）
 const PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
   "./tts-bridge.js",
+  "./safe-area.js",
   "./app-update.js",
   "./更新.html",
   "./icons/icon-192.png",
