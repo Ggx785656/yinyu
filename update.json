@@ -1,21 +1,25 @@
 {
-  "app": {
-    "versionCode": 3,
-    "versionName": "1.2",
-    "apkUrl": "https://github.com/Ggx785656/yinyu/releases/download/v1.2.0-app/yinyu-english-v1.2.apk",
-    "sha256": "7a0eb0086494982c930357bb54bafeb05359eefe179959b24e4806bf3b1ba8f1",
-    "size": 3830502,
-    "releasedAt": "2026-09-10",
-    "minVersionCode": 1,
-    "notes": [
-      "新增 App 内一键更新：首页自动提示新版本，点一下就能下载安装",
-      "新增「更新」页面，可查看当前版本与更新内容",
-      "安装包自动校验完整性，损坏或篡改的包会被拒绝",
-      "修复语音朗读：接入安卓原生 TTS（v1.1 起）"
-    ]
-  },
-  "web": {
-    "version": "2026-09-10",
-    "notes": "新增高中英语历年真题库（37 套 / 1403 题）、应用更新页面"
-  }
+    "app":  {
+                "versionCode":  4,
+                "versionName":  "1.3",
+                "apkUrl":  "https://github.com/Ggx785656/yinyu/releases/download/v1.3.0-app/yinyu-english-v1.3.apk",
+                "sha256":  "0c960e50851beea620f52cb24120b8da9f7cee006742616018ee633577a8b028",
+                "size":  3834267,
+                "releasedAt":  "2026-09-10",
+                "minVersionCode":  1,
+                "notes":  [
+                              "退出强制全屏绘制：在主题中声明不参与 edge-to-edge，内容从状态栏下方开始",
+                              "运行时兜底：启动时再请求一次内容避让系统栏，兼容部分定制系统",
+                              "自适应安全区：网页会向 App 查询状态栏的真实高度，若发现内容确实被覆盖，",
+                              "v1.2 用户：这一版请手动下载安装一次（旧版导航被遮住，App 内更新入口点不到）",
+                              "v1.0 / v1.1 用户：同样请手动安装这一版",
+                              "从 v1.3 起，顶部导航恢复正常，以后都能在 App 内一键更新",
+                              "版本：1.3（versionCode 4）｜大小约 3.66 MB",
+                              "包名：top.ggxhb.english ｜ 支持 Android 6.0+"
+                          ]
+            },
+    "web":  {
+                "version":  "2026-09-10",
+                "notes":  "随 App v1.3 发布"
+            }
 }
