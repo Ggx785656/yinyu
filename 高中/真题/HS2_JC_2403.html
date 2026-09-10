@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年3月 精诚联盟 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年3月 精诚联盟高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 41 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年3月 精诚联盟</h1>
+  <p>2024 年真题 · 共 41 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 14</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_R1ltxsp">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_R1jicw8c">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_R13877y8">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_R11eo2ji">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2403_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_JC_2403_R1ltxsp"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Specialties<br>Welcome to LoveMama! We are a NY-based Malay, Vietnamese and Thai influenced Southeast Asian Restaurant and Caterer providing you tasty dinner in our Manhattan dining area. We also provide takeout, and catering for individuals and groups or for private events.<br>History<br>Established in 2013. With humble beginnings as a food cart, the popularity of Love Mama's Malaysian street food boosted to opening a Manhattan restaurant in 2014.<br>Popular Items<br>The most commonly ordered items and dishes from this restaurant are as follows: Edamame Dumpling, Korean popcorn chicken, Lucky Noodle, Steak and Bread Pudding.<br>Reviews<br>I love this place. The food, customer service and prices were all great. We ordered the RotiCanai Planta, Rendang Nasilemak with chicken, Vegetable Salad Vietnamese Style, and Uncle Plump's Dumplings. The Rendano Nasi Lemak was the highlight of the meal.<br>My boyfriend forgot to tell them about allergies and told them halfway as they were preparing our order. They responded really well. In the end, we even got to have a nice conversation with the owner of the restaurant. Super great guy! We were pleasantly surprised with the low price at the end of the meal too. If you are in New York, you have to check out LoveMama. Best meal I have had in a while.<br>——Mary Brooklin<br>Stopped by here for Valentine's Day and we were not disappointed. We got 3 different dishes all from the Malaysian portion of the menu as none of us had ever had Malaysian food. While the service was not good, we didn't mind at all. For $20 each with tip and feeling full and happy, this is a spot I'd definitely recommend!<br>—Peter Anderson</p></div><div class="q"><div class="stem"><span class="no">21</span>In which country is the LoveMama restaurant located?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-21" data-ok="0">A. In Thailand.</button><button class="opt" data-q="HS2_JC_2403-21" data-ok="1">B. In America.</button><button class="opt" data-q="HS2_JC_2403-21" data-ok="0">C. In Malaysia.</button><button class="opt" data-q="HS2_JC_2403-21" data-ok="0">D. In Vietnam.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What specialty about this restaurant is true?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-22" data-ok="0">A. It’s centuried and reopened in 2014.</button><button class="opt" data-q="HS2_JC_2403-22" data-ok="0">B. It can provide take-out orders except noodles.</button><button class="opt" data-q="HS2_JC_2403-22" data-ok="1">C. It runs with customer-friendly business strategies.</button><button class="opt" data-q="HS2_JC_2403-22" data-ok="0">D. It is an independent restaurant and runs around the clock.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>How does Peter Anderson find this restaurant?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-23" data-ok="0">A. Disappointing.</button><button class="opt" data-q="HS2_JC_2403-23" data-ok="0">B. Average.</button><button class="opt" data-q="HS2_JC_2403-23" data-ok="0">C. Time-honored.</button><button class="opt" data-q="HS2_JC_2403-23" data-ok="1">D. Cost-effective.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_R1jicw8c"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>Passing the Cities through the Lens (镜头) of Women, a solo exhibition by Swiss artist Catherine Gfeller, is being held at the Swiss embassy in Beijing.<br>Between 2016 and 2019, Swiss artist Catherine Gfeller embarked on a journey to a number of Chinese cities, weaving a narrative as she engaged with the stories of women from different backgrounds. Her vision of the women, the challenges they confront, and their distinctive spirit are the focuses of the artist's subsequent explorations.<br>In the bustling streets of Guangzhou, Guangdong province, Hong Kong, Beijing and Kunming in Yunnan province, Gfeller found a means of exploring the essence of these urban landscapes by focusing her lens on women. On Saturday, the Swiss embassy in Beijing launched a solo exhibition, Passing the Cities through the Lens of Women, which spotlights the perspectives and voices of women with photographs, texts, and videos. Through her lens, Gfeller skillfully establishes a dialogue and builds a bridge between the narratives of the women and the liveliness of the cities they inhabit.<br>For Gfeller, women's voices are very important in modern Chinese society. During shooting, she learned how the women perceive the new ways of life and how they find an anchor in their cities. &quot;The moment I pressed the shutter, I felt like I became part of the city,&quot; Gfeller says.<br>Ambassador of Switzerland to China Jurg Burri said at the opening ceremony, &quot;Ms Gfeller cares very much about people, especially women in cities. Women's issues are a global topic and I hope that more women's voices will be heard.&quot;<br>The exhibition is open to the public until the end of March. The 58-year-old artist is known for her focus on landscape photography. Using techniques like montage, collage, and superimposition, she creates unique photographic artworks.</p></div><div class="q"><div class="stem"><span class="no">24</span>Where is the passage probably taken from?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-24" data-ok="0">A. A leaflet.</button><button class="opt" data-q="HS2_JC_2403-24" data-ok="1">B. A newspaper.</button><button class="opt" data-q="HS2_JC_2403-24" data-ok="0">C. A brochure.</button><button class="opt" data-q="HS2_JC_2403-24" data-ok="0">D. A research paper.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What does Catherine Gfeller’s exhibition focus on?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-25" data-ok="1">A. Chinese women’s viewpoints.</button><button class="opt" data-q="HS2_JC_2403-25" data-ok="0">B. Chinese urban landscapes.</button><button class="opt" data-q="HS2_JC_2403-25" data-ok="0">C. Chinese traditional roles of women.</button><button class="opt" data-q="HS2_JC_2403-25" data-ok="0">D. Chinese women’s status in society.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>Why does the author cite Jurg Burri’s words?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-26" data-ok="0">A. Jurg Burri is the Ambassador of Switzerland to China.</button><button class="opt" data-q="HS2_JC_2403-26" data-ok="0">B. The theme of Catherine Gfeller exhibition is a global topic.</button><button class="opt" data-q="HS2_JC_2403-26" data-ok="0">C. Jurg Burri is in favor of Catherine Gfeller’s means of exploring cities.</button><button class="opt" data-q="HS2_JC_2403-26" data-ok="1">D. Catherine Gfeller attaches great importance to women’s perspectives.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What is the purpose of the passage?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-27" data-ok="1">A. To introduce an exhibition.</button><button class="opt" data-q="HS2_JC_2403-27" data-ok="0">B. To educate readers.</button><button class="opt" data-q="HS2_JC_2403-27" data-ok="0">C. To persuade readers.</button><button class="opt" data-q="HS2_JC_2403-27" data-ok="0">D. To advertise an exhibition.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_R13877y8"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>Many got sleepless nights after Sora amazed the world with its remarkable ability of creating videos directly from text instructions. Discussions about what the artificial intelligence model can do and make a difference continue.<br>Some said it could give a huge blow to traditional industries such as film and television making, looking forward to the day when a movie can be created right after a novel is put into the model. But others remain skeptical about how powerful the model can be in changing the landscape of AI application.<br>Developed by a group of young talent from Microsoft-backed company OpenAI, the text-to-video model can generate videos up to a minute long while maintaining visual quality and adherence to the user's prompt.<br>Shen Yang, a professor at the School of Journalism and Communication, Tsinghua University , said, &quot;Sora represents a revolutionary leap in the field of AI-generated content (AIGC).&quot;<br>As one of the leading scholars in AI research in China, Shen leads a team that studies the philosophy of AI. Until he learned about Sora on February 16, Shen was quite satisfied with his team's AI-generated videos. A two-minute video on the Spring Festival produced by Shen's team have recently won many likes on social media platforms. “Compared with the new model Sora, what we used are tools of the previous generation. There's a huge gap in between,&quot; said Shen.<br>As a frequent user of AI, Shen said the technology not only helps improve his productivity, but also benefits his daily life. His wife was suffering from cancer and many complications, and he used AI to assist in finding treatment, which has remarkably prolonged her life. He even wrote an award-winning science fiction novel using AI.<br>However, new technologies do not mean good news to everyone. Many also concern about AI models' safety issues since related regulations are lagging behind.<br>Sora is going to bring changes in many fields, including short video, film and television, news, games, advertising, education, and even industrial manufacturing, according to Shen. There is still much room to improve AI models. For instance, current AI models are not capable of drawing characters accurately and quickly. Shop signs lack meaning in Sora's demo video showing a woman walking down a street in Tokyo. But these problems are believed to be solved as models update.</p></div><div class="q"><div class="stem"><span class="no">28</span>Which of the following might have similar meaning to the underlined word in Paragraph 2?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-28" data-ok="0">A. push.</button><button class="opt" data-q="HS2_JC_2403-28" data-ok="1">B. strike.</button><button class="opt" data-q="HS2_JC_2403-28" data-ok="0">C. warning.</button><button class="opt" data-q="HS2_JC_2403-28" data-ok="0">D. bonus.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What kind of attitude does Shen have towards Sora?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-30" data-ok="1">A. Favorable.</button><button class="opt" data-q="HS2_JC_2403-30" data-ok="0">B. Objective.</button><button class="opt" data-q="HS2_JC_2403-30" data-ok="0">C. Unconcerned.</button><button class="opt" data-q="HS2_JC_2403-30" data-ok="0">D. Reserved.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>Which of the following is the best title?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-31" data-ok="0">A. Sora: An AI video.</button><button class="opt" data-q="HS2_JC_2403-31" data-ok="0">B. Video Making: AI Models.</button><button class="opt" data-q="HS2_JC_2403-31" data-ok="1">C. Sora: A Powerful AI Tool.</button><button class="opt" data-q="HS2_JC_2403-31" data-ok="0">D. Video Making: Future of AI.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_R11eo2ji"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>The weather in Texas may have cooled since the recent extreme heat, but the temperature will be high at the State Board of Education meeting in Austin this month as officials debate how climate change is taught in Texas schools.<br>Pat Hardy, who agrees with the views of the energy department, is resisting proposed changes to science standards for pre-teen pupils. These would emphasize the significance of human activity in recent climate change and encourage discussion of reduction measures.<br>Most scientists and experts sharply argue against Hardy's views. “They casually view the career work of scholars and scientists as just another misguided opinion,” says Dan Quinn, senior communications strategist at the Texas Freedom Network, a non-profit group that monitors public education. Such debates reflect fierce discussions across the US and around the world, as researchers, policymakers, teachers and students step up demands for a greater focus on teaching about the facts of climate change in schools.<br>A study, looking at how state public schools across the country address climate change in science classes, gave barely half of US states a grade B+ or higher. Among the 10 worst performers were some of the most populous states, including Texas, which was given the lowest grade (F) and has a huge influence because its textbooks are widely sold elsewhere.<br>Glenn Branch, the center's deputy director, cautions that setting state-level science standards is only one limited norm in a country that decentralizes (使分权)decisions to local school boards. Even if a state is considered a high performer in its science standards, “that does not mean it will be taught”, he says.<br>Branch points out that, even if a growing number of official guidelines and textbooks reflect scientific consensus (共识) on climate change, unofficial educational materials that convey more biased(带有偏见的) perspectives are being distributed to teachers. They include materials sponsored by libertarian think-tanks(智库) and energy industry associations.</p></div><div class="q"><div class="stem"><span class="no">32</span>Why is the weather in Texas mentioned in Paragraph1?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-32" data-ok="0">A. To forecast a policy shift in Texas schools.</button><button class="opt" data-q="HS2_JC_2403-32" data-ok="0">B. To stress the consequences of climate change.</button><button class="opt" data-q="HS2_JC_2403-32" data-ok="1">C. To indicate the atmosphere at the board meeting.</button><button class="opt" data-q="HS2_JC_2403-32" data-ok="0">D. To draw the public's attention to energy shortages.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What does Quinn think of Hardy?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-33" data-ok="0">A. Hardy overstates the existing panic.</button><button class="opt" data-q="HS2_JC_2403-33" data-ok="1">B. Hardy denies the value of scientific work.</button><button class="opt" data-q="HS2_JC_2403-33" data-ok="0">C. Hardy shows no concern for pre-teens.</button><button class="opt" data-q="HS2_JC_2403-33" data-ok="0">D. Hardy expresses self-contradictory views</button></div></div><div class="q"><div class="stem"><span class="no">34</span>Which will Branch probably agree about state-level science standards?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-34" data-ok="0">A. The standards call for regular revision.</button><button class="opt" data-q="HS2_JC_2403-34" data-ok="0">B. The standards cater to local needs.</button><button class="opt" data-q="HS2_JC_2403-34" data-ok="1">C. The standards have limited influence.</button><button class="opt" data-q="HS2_JC_2403-34" data-ok="0">D. The standards require urgent application.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>What is implied about climate change teaching in some schools in the last paragraph?</div><div class="opts"><button class="opt" data-q="HS2_JC_2403-35" data-ok="0">A. It agrees to major public demands.</button><button class="opt" data-q="HS2_JC_2403-35" data-ok="0">B. It reflects teachers' personal biases.</button><button class="opt" data-q="HS2_JC_2403-35" data-ok="0">C. It may misrepresent the energy department.</button><button class="opt" data-q="HS2_JC_2403-35" data-ok="1">D. It can be impacted by external forces.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>Each morning at 6 a.m., Kamaljeet Singh, 57, is up and out of the house. He starts by spending three hours helping   41   food to nearly two dozen drop-off locations across Delhi, India, then   42    the numerous facilities run by the volunteer organization he leads with his brother, Premjit. The organization, Veerji Ka Dera, was founded in 1989 by their father, Trilokchan Singh.<br>“He was a very   43    man,” says Kamaljeet of his father, who died in 2010. In the 1980s, Trilokchan began organizing volunteers to help him clean temples. Then they began   44  one of India’s most underserved groups（弱势群体）: the migrant workers who came to Delhi from rural areas. It started with a free breakfast, and eventually the group was also providing basic first aid for minor, often job-related,  45  .<br>After his death, Kamaljeet and Premjit, inspired by their father’s lifetime of service,  46   the organization. “We are continuing helping the poor,” says Premjit, 61, “Our aim is that no one goes hungry and   47  for in Delhi.”<br>Veerji Ka Dera now  48   about 2,500 daily wage workers and homeless people a day, in addition to offering basic medical care to as many as 500 people. It’s all made  49    by the roughly 250 families who   50    their time to cook, drive, nurse, farm and clean. During the Covid-19 pandemic, with special   51    from the government, it   52   down to feed 5,000 people a day and offer medical care to those   53  .<br>In 2023, the award -the Real Heroes of Rising India - was   54   to them by India’s Health Minister for their   55   act.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-41" data-ok="0">A. contribute</button><button class="opt" data-q="HS2_JC_2403-41" data-ok="1">B. distribute</button><button class="opt" data-q="HS2_JC_2403-41" data-ok="0">C. purchase</button><button class="opt" data-q="HS2_JC_2403-41" data-ok="0">D. donate</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-42" data-ok="1">A. checks on</button><button class="opt" data-q="HS2_JC_2403-42" data-ok="0">B. decides on</button><button class="opt" data-q="HS2_JC_2403-42" data-ok="0">C. carries on</button><button class="opt" data-q="HS2_JC_2403-42" data-ok="0">D. checks out</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-43" data-ok="0">A. selfish</button><button class="opt" data-q="HS2_JC_2403-43" data-ok="0">B. mean</button><button class="opt" data-q="HS2_JC_2403-43" data-ok="1">C. selfless</button><button class="opt" data-q="HS2_JC_2403-43" data-ok="0">D. fearless</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-44" data-ok="1">A. supporting</button><button class="opt" data-q="HS2_JC_2403-44" data-ok="0">B. convincing</button><button class="opt" data-q="HS2_JC_2403-44" data-ok="0">C. supposing</button><button class="opt" data-q="HS2_JC_2403-44" data-ok="0">D. reminding</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-45" data-ok="0">A. issues</button><button class="opt" data-q="HS2_JC_2403-45" data-ok="0">B. sufferings</button><button class="opt" data-q="HS2_JC_2403-45" data-ok="0">C. pains</button><button class="opt" data-q="HS2_JC_2403-45" data-ok="1">D. injuries</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-46" data-ok="0">A. took on</button><button class="opt" data-q="HS2_JC_2403-46" data-ok="0">B. turned on</button><button class="opt" data-q="HS2_JC_2403-46" data-ok="0">C. turned over</button><button class="opt" data-q="HS2_JC_2403-46" data-ok="1">D. took over</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-47" data-ok="0">A. unfriendly</button><button class="opt" data-q="HS2_JC_2403-47" data-ok="1">B. uncared</button><button class="opt" data-q="HS2_JC_2403-47" data-ok="0">C. unconcerned</button><button class="opt" data-q="HS2_JC_2403-47" data-ok="0">D. unnecessary</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-48" data-ok="0">A. sponsors</button><button class="opt" data-q="HS2_JC_2403-48" data-ok="0">B. employs С. feeds</button><button class="opt" data-q="HS2_JC_2403-48" data-ok="0">D. dismisses</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-49" data-ok="0">A. apparent</button><button class="opt" data-q="HS2_JC_2403-49" data-ok="0">B. adequate</button><button class="opt" data-q="HS2_JC_2403-49" data-ok="1">C. possible</button><button class="opt" data-q="HS2_JC_2403-49" data-ok="0">D. moderate</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-50" data-ok="1">A. volunteer</button><button class="opt" data-q="HS2_JC_2403-50" data-ok="0">B. waste</button><button class="opt" data-q="HS2_JC_2403-50" data-ok="0">C. take</button><button class="opt" data-q="HS2_JC_2403-50" data-ok="0">D. spend</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-51" data-ok="0">A. authority</button><button class="opt" data-q="HS2_JC_2403-51" data-ok="0">B. potential</button><button class="opt" data-q="HS2_JC_2403-51" data-ok="0">C. privilege</button><button class="opt" data-q="HS2_JC_2403-51" data-ok="1">D. permission</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-52" data-ok="1">A. doubled</button><button class="opt" data-q="HS2_JC_2403-52" data-ok="0">B. brought</button><button class="opt" data-q="HS2_JC_2403-52" data-ok="0">C. slid</button><button class="opt" data-q="HS2_JC_2403-52" data-ok="0">D. fell</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-53" data-ok="0">A. in place</button><button class="opt" data-q="HS2_JC_2403-53" data-ok="0">B. in time</button><button class="opt" data-q="HS2_JC_2403-53" data-ok="1">C. in panic</button><button class="opt" data-q="HS2_JC_2403-53" data-ok="0">D. in relief</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-54" data-ok="0">A. provided</button><button class="opt" data-q="HS2_JC_2403-54" data-ok="1">B. presented</button><button class="opt" data-q="HS2_JC_2403-54" data-ok="0">C. preserved</button><button class="opt" data-q="HS2_JC_2403-54" data-ok="0">D. observed</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2403-55" data-ok="0">A. concerning</button><button class="opt" data-q="HS2_JC_2403-55" data-ok="0">B. stunning</button><button class="opt" data-q="HS2_JC_2403-55" data-ok="0">C. challenging</button><button class="opt" data-q="HS2_JC_2403-55" data-ok="1">D. rewarding</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>The Lantern Festival falls on the first full moon of the new lunar year. The Festival, with  56  history of over 2,000 years,  57  (date) back to the Han Dynasty. The festival originates from an Act, released by Emperor Wendi of the Western Han Dynasty,   58   (honor) deities(神明) and ancestors with lantern displays.<br>A large quantity of customs and traditions are associated with the Lantern Festival, one of   59   is the lighting of Lanterns that   60  (display) in different shapes and sizes. In many northern parts of China, grand lantern displays featuring diverse sizes and themes, create an attractive scene,   61  , in the south, the tradition of floating lanterns offers a beautiful gesture of releasing the past to embrace the future. More than just a visual feast, the lanterns are part of China's intangible cultural heritage, representing hope and    renewal as they light up the   62    (dark) to welcome the new year.<br>63  important tradition is the solving of lantern riddles. Lantern owners write riddles on pieces of paper and attach them to their lanterns while festival-goers of all ages stroll among the lights, trying to solve these riddles.   64     (basic), successful solvers often receive gifts, adding to the festive atmosphere.<br>The cultural celebration has successfully extended beyond traditional foods   65    the way people prepare for the festival.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_JC_2403_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2403_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2403_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_JC_2403_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>Notice The Student Union Notice The Student Union</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_JC_2403_W67"><h3>📝 读后续写</h3><div class="passage"><p>It was late, about 10:15 p.m., when Janice Esposito arrived at the Bellport train station; she jumped into her Honda Odyssey and began the 20-minute drive home to her husband and seven-year-old son. She'd just returned from visiting her mother and had traveled the route many times before. She practically drove on autopilot: a left onto Station Road, then a left on Montauk Highway, and then — wham!<br>Out of nowhere a car T-boned Esposito's minivan, pushing her to move backward some 100 feet onto the railroad tracks. She sat in the minivan, bruised (撞伤) but mostly just knocked out by the impact and the airbags.<br>As it happened, Pete DiPinto was getting ready for bed. He'd just closed his book and was getting under the covers when he heard the sound of metal on metal and breaking glass coming from not far outside his bedroom window. A volunteer firefighter and retired teacher, DiPinto, 64, never stopped to think. He grabbed a flashlight and, still dressed in his pajamas (睡衣), ran out of the door. &quot;Any firefighter would have done what I did,&quot; he told Newsday. &quot;We're always on duty.&quot;<br>The first car he came upon, 2,000 feet from his front yard, was the one that had hit Esposito. Once DiPinto concluded the driver was OK, he looked around and sprinted to Esposito's minivan positioned on the railroad tracks.</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

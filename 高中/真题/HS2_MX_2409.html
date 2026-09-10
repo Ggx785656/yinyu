@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年9月 名校协作体 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年9月 名校协作体高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 42 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年9月 名校协作体</h1>
+  <p>2024 年真题 · 共 42 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_R8rxhm2">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_R1fq0zz2">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_Rayer6z">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_Rpyu3q9">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2409_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_MX_2409_R8rxhm2"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Dust off your suitcase to set up your out - of - office. The UK has some hidden places worthy of a short vacation. The following are the stylish accommodations you can choose during your vacation.<br>The Cow Shed in Woodbridge<br>Mixing caravan （大篷车） life and camping together, the Cow Shed could only be designed in a child’s imagination. And of course, it’s situated on a farm to provide the full experience. It sleeps up to four guests, with the interior giving you warm, rustic（淳朴的） atmosphere. Toilet and shower facilities are located on the grounds.<br>The Badger Pod in Achiltibuie<br>If you really fancy going off- grid（脱离电网）, this Badger Pod in Achiltibuie, Scotland, is the place for you. A small, remote village on the North - West coast of the Scottish Highlands, you’ll be far away from all your day - to - day stresses. Sleeping two guests in an outsized bed, it is perfect for a couple’s retreat away from the family.<br>The Moon Conker in Llanafan- fawr<br>Located in a small rural village in Wales, the Moon Conker is the perfect place to unwind and rest away from busy day - to - day life and be at one with nature. Sleeping two guests in a super king - sized bed for extra comfort, you can observe the night sky through one of the many skylights in the Conker.<br>The Riverside Cabin in Cornwall<br>Found right on the edge of a stream in prime, picturesque Cornish countryside, the Riverside Cabin is the kind of delightful escape many people dream of. This place is cosy yet airy. It’s just a 20- minute drive to Falmouth, an art y coastal town that’s full of small independent bars and restaurants.</p></div><div class="q"><div class="stem"><span class="no">21</span>What is special about the Cow Shed in Woodbridge?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-21" data-ok="0">A. It is located on a farm.</button><button class="opt" data-q="HS2_MX_2409-21" data-ok="0">B. Its toilet is put on the grounds.</button><button class="opt" data-q="HS2_MX_2409-21" data-ok="0">C. It has home y atmosphere.</button><button class="opt" data-q="HS2_MX_2409-21" data-ok="1">D. It combines caravan life with camping.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What do the four places have in common?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-22" data-ok="0">A. They are on the coast.</button><button class="opt" data-q="HS2_MX_2409-22" data-ok="0">B. They sleep up to four guests.</button><button class="opt" data-q="HS2_MX_2409-22" data-ok="0">C. They are imaginative in shapes.</button><button class="opt" data-q="HS2_MX_2409-22" data-ok="1">D. They allow travelers to embrace nature.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Where can the text be found?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-23" data-ok="0">A. In a history book.</button><button class="opt" data-q="HS2_MX_2409-23" data-ok="1">B. In a travel brochure.</button><button class="opt" data-q="HS2_MX_2409-23" data-ok="0">C. In a geography magazine.</button><button class="opt" data-q="HS2_MX_2409-23" data-ok="0">D. In an adventurous story.</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_R1fq0zz2"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>By the time Nalin Kamat was 13, the Toronto teen was well on his way to becoming a working artist. He had already had his first show at a local art center, showcasing his series titled “Dispositions”, which illustrated his own growth during adolescence（青少年）.<br>Yet he wanted more — specifically to start showing his work in a juried exhibition, where a group of art experts would evaluate and select pieces in a competitive review process. That’s when he hit an obstacle, discovering in the very last line of a multi- page application that the minimum age for submission was 18.<br>That rejection became a motivation for creation. “I thought it’d be really cool if I could provide the opportunity to more young artists,” says Nalin, now 15. With the support of his parents, in January 2023, Nalin rented a storefront and founded Little EGG Gallery, which is now profitable enough to make ends meet by charging a small hanging fee for any displayed work. In turn, Little EGG helps promote young talent by showcasing their work.<br>Not long after opening, David Griffin, a professor and artist of Ontario College of Art and Design University stepped into the gallery and met Nalin. Griffin regards him as someone special: “a strong young artist with a really excellent idea — creating a space for showing the natural genius of young people. It was a void（空白） in the art world.” There Nalin asked Griffin to help judge an upcoming competition. The first juried show was last spring, and five- year - old Jack Gamble won for his abstract painting titled Pokemon.<br>As Nalin was busy with school, life and his own art, Little EGG is mostly open by appointment only, but he’s still committed to growing it with seasonal and themed shows scheduled a few times a year.</p></div><div class="q"><div class="stem"><span class="no">24</span>What do we know about Nalin Kamat from the first two paragraphs?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-24" data-ok="0">A. He drew teenagers’ growth in his work.</button><button class="opt" data-q="HS2_MX_2409-24" data-ok="0">B. He became a working artist when aged 13.</button><button class="opt" data-q="HS2_MX_2409-24" data-ok="1">C. He was disqualified for a juried exhibition.</button><button class="opt" data-q="HS2_MX_2409-24" data-ok="0">D. He showed his series at the capital art center.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>Why did Nalin decide to set up Little EGG Gallery?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-25" data-ok="0">A. To promote artists by showcasing their work.</button><button class="opt" data-q="HS2_MX_2409-25" data-ok="0">B. To form the connection between different galleries.</button><button class="opt" data-q="HS2_MX_2409-25" data-ok="0">C. To expand his own business through themed shows.</button><button class="opt" data-q="HS2_MX_2409-25" data-ok="1">D. To show young artists’ talent by offering them a stage.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>Which of the following can best describe Nalin’s idea of opening the gallery?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-26" data-ok="1">A. Pioneering.</button><button class="opt" data-q="HS2_MX_2409-26" data-ok="0">B. Short- lived.</button><button class="opt" data-q="HS2_MX_2409-26" data-ok="0">C. Popular.</button><button class="opt" data-q="HS2_MX_2409-26" data-ok="0">D. Unpromising.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What kind of person is Nalin Kamat according to the text?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-27" data-ok="0">A. Helpful and cautious.</button><button class="opt" data-q="HS2_MX_2409-27" data-ok="1">B. Devoted and creative.</button><button class="opt" data-q="HS2_MX_2409-27" data-ok="0">C. Humorous and intelligent.</button><button class="opt" data-q="HS2_MX_2409-27" data-ok="0">D. Knowledgeable and ambitious.</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_Rayer6z"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>On a recent afternoon, dozens of elderly farmers were playing chess in a courtyard, a common scene at the Madongchuan Township Zhaotai Village Mutual Support Nursing Home in Yan’ an, a hilly part of Northwest China’s Shaanxi province.<br>There are no caregivers in sight. Instead, the residents look after one another at the self - service nursing facility, which was rebuilt from a deserted primary school in Madongchuan township. The younger ones grow vegetables in a small path of land nearby. They cook outdoors using a shared kitchen, and the food is delivered to those with mobility issues. After meals, many play chess or chat at their leisure. Local authorities also hired a retired village doctor to oversee the facility so that the residents no longer have to go to the hospital for less severe health problems such as cold and fever.<br>“They were enjoying themselves in the moment, and leading rather independent lives,” Zhao Liwen, secretary - general of Taika ng Yicai Foundation, said of her first impression about the residents during a visit in2019. The Beijing- based charity offered help by donating I million yuan to the nursing home. When she arrived, the seniors, all empty - nesters who are either childless or have children working in big cities, were wrapping dumplings together.<br>The scene was a sharp contrast from life in the area more than a decade ago. Village elders used to live lonely lives, scattered （分散） among the remote area and unable to access hospitals and other public services. Then in2013, a flood washed their homes away, forcing them to move into the nursing facility.<br>The nursing home in Yan’ an is one of the best examples of China’s increasing efforts to take advantage of the strength of “relationship - based communities” in rural（乡村的） areas to ensure fast - graying residents are cared for. Compared with a more commercial or rule - based society in cities, rural communities in China are known to operate through personal connections and mutual trust. The self- sufficient, interdependent culture displayed by the nursing home is being supported by authorities to deal with aging in the countryside.</p></div><div class="q"><div class="stem"><span class="no">28</span>What do the elderly residents do in the nursing facility?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-28" data-ok="0">A. They use their separate kitchens.</button><button class="opt" data-q="HS2_MX_2409-28" data-ok="1">B. They enjoy their leisure activities.</button><button class="opt" data-q="HS2_MX_2409-28" data-ok="0">C. They share advanced medical services.</button><button class="opt" data-q="HS2_MX_2409-28" data-ok="0">D. They employ caregivers to look after them.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What approach does the nursing home in Yan’ an take to deal with the rural aging?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-29" data-ok="0">A. Following strict regulations.</button><button class="opt" data-q="HS2_MX_2409-29" data-ok="1">B. Developing mutual cooperation.</button><button class="opt" data-q="HS2_MX_2409-29" data-ok="0">C. Conducting commercial strategies.</button><button class="opt" data-q="HS2_MX_2409-29" data-ok="0">D. Promoting individual independence.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What is the author’s attitude to the self- service nursing home?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-30" data-ok="0">A. Objective.</button><button class="opt" data-q="HS2_MX_2409-30" data-ok="0">B. Indifferent.</button><button class="opt" data-q="HS2_MX_2409-30" data-ok="1">C. Favorable.</button><button class="opt" data-q="HS2_MX_2409-30" data-ok="0">D. Disapproving.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>Which is the most suitable title for the text?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-31" data-ok="0">A. Rural Revival: China’s Approach to Aging Population</button><button class="opt" data-q="HS2_MX_2409-31" data-ok="0">B. Promoting traditional values: A Tale of Aging in Rural China</button><button class="opt" data-q="HS2_MX_2409-31" data-ok="0">C. Bridging Generation Gaps: The Story of Yan’ an’s Nursing Home</button><button class="opt" data-q="HS2_MX_2409-31" data-ok="1">D. Relationship - Based Community: A Nursing Home in Rural China</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_Rpyu3q9"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>Researchers have discovered that limiting a certain enzyme（酶） can have a dramatic impact in protecting against the effects of Alzheimer’s disease（阿尔兹海默症）. The finding could lead to a new class of drugs that fight the disease.<br>Much of the historical research into Alzheimer’s disease（AD） has focused on plaques（斑块） that form in the brain, which recently, though, have been found not likely to be the direct cause of it. In seeking another way forward, a group of British researchers turned to an Australian study which showed having the gene for the production of an enzyme known as PDE4B was identified as a risk factor for developing Alzheimer’s.<br>With the intention of investigating how PDE4B might affect the brain, the UK team genetically modified（改造） mice with Alzheimer’s to reduce PDE4B activity. The results are astonishing.<br>First, the mice with Alzheimer’s and normal PDE4B expression showed memory loss in the sense of direction, a distinctive characteristic of AD. But those who had the genetic modification to have less PDE4B activity showed no damage at all. The team also observed that inflammation（炎症）, another hallmark of AD, decreased to some extent in the brains of mice with less PDE4B activity, compared to those with more of the enzyme.<br>Because all of these effects were found in the mice that already had Alzheimer’s but had significant improvement in symptoms, the researchers say that further investigation into how to limit PDE4B in human patients with the condition could lead to new treatment pathways.<br>“These results offer real hope for the development of new treatments that will benefit patients with Alzheimer’s disease in the future,” said Neil Dawson, a co- author of the study. “The next stage is to test whetherPDE4B- limiting drugs have similar beneficial effects in the AD mouse model, to test their potential effectiveness in human Alzheimer’s disease.”</p></div><div class="q"><div class="stem"><span class="no">32</span>How did the British researchers get the inspiration?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-32" data-ok="0">A. By figuring out the direct cause of AD.</button><button class="opt" data-q="HS2_MX_2409-32" data-ok="0">B. By going over much historical research.</button><button class="opt" data-q="HS2_MX_2409-32" data-ok="1">C. By referring to a previous Australian study.</button><button class="opt" data-q="HS2_MX_2409-32" data-ok="0">D. By breaking down PDE4B in the AD mouse.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What can be learnt about PDE4B?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-33" data-ok="0">A. Its activity promotes the sense of direction.</button><button class="opt" data-q="HS2_MX_2409-33" data-ok="1">B. It might bring about the development of AD.</button><button class="opt" data-q="HS2_MX_2409-33" data-ok="0">C. It is processed by a certain enzyme in the brain.</button><button class="opt" data-q="HS2_MX_2409-33" data-ok="0">D. It will be investigated to reduce mice brain activity.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What does the underlined word “hallmark” in Paragraph 4 mean?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-34" data-ok="0">A. Cause.</button><button class="opt" data-q="HS2_MX_2409-34" data-ok="1">B. Feature.</button><button class="opt" data-q="HS2_MX_2409-34" data-ok="0">C. Principle.</button><button class="opt" data-q="HS2_MX_2409-34" data-ok="0">D. Finding.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>What do the last two paragraphs mainly talk about?</div><div class="opts"><button class="opt" data-q="HS2_MX_2409-35" data-ok="1">A. The future research focus.</button><button class="opt" data-q="HS2_MX_2409-35" data-ok="0">B. The existing research background.</button><button class="opt" data-q="HS2_MX_2409-35" data-ok="0">C. The probable research limitation.</button><button class="opt" data-q="HS2_MX_2409-35" data-ok="0">D. The practical research application.</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>Here I was, sitting in the roller coaster（过山车） cart of Kingda Ka in New Jersey, the tallest and second fastest roller coaster on Earth. My friends shouted in excitement, while I shakily   41   my hands on my shorts. “How can you be so excited when...”<br>My words caught in my throat and melted into screams as the roller coaster suddenly   42   forward. It was the fastest   43   I had ever experienced in my life: 128 miles per hour. I screamed at the top of my  44   as fear froze me up from inside. We rapidly moved up the skinny hump（驼峰） rising into the clouds at a ninety degree angle, having crossed the track bringing us forward in me re   45  .<br>46  , close to the highest part of the hump, I   47   a little. My screams became less terrified and more energetic. Once we reached the   48   of the hump, I could almost touch the sky.<br>And then we were spiraling（盘旋） downwards, curving and twisting and   49   towards Earth at the same speed.   50   I realized it, we had already met the ground. It was a thirty - second - long ride. I managed to   51   the entire ride without a breakdown.<br>I gasped in surprise. It was over. I had not only survived the ride—I had   52   it. My friend turned to me, her eyes   53  . “Are you ready for the next roller coaster?”<br>My head felt light as we walked away from the ride spinning with something I didn’t   54   recognize. It took me a few minutes to put a name to it — thrill. “I’m ready for anything.”<br>Until today, that   55   ride that I went on 20 years ago is still kept alive in my memory.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-41" data-ok="1">A. wiped</button><button class="opt" data-q="HS2_MX_2409-41" data-ok="0">B. waved</button><button class="opt" data-q="HS2_MX_2409-41" data-ok="0">C. joined</button><button class="opt" data-q="HS2_MX_2409-41" data-ok="0">D. cleaned</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-42" data-ok="0">A. removed</button><button class="opt" data-q="HS2_MX_2409-42" data-ok="1">B. rocketed</button><button class="opt" data-q="HS2_MX_2409-42" data-ok="0">C. struggled</button><button class="opt" data-q="HS2_MX_2409-42" data-ok="0">D. marched</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-43" data-ok="0">A. launch</button><button class="opt" data-q="HS2_MX_2409-43" data-ok="0">B. operation</button><button class="opt" data-q="HS2_MX_2409-43" data-ok="1">C. ride</button><button class="opt" data-q="HS2_MX_2409-43" data-ok="0">D. flight</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-44" data-ok="0">A. cheeks</button><button class="opt" data-q="HS2_MX_2409-44" data-ok="0">B. throat</button><button class="opt" data-q="HS2_MX_2409-44" data-ok="0">C. heart</button><button class="opt" data-q="HS2_MX_2409-44" data-ok="1">D. lungs</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-45" data-ok="0">A. minutes</button><button class="opt" data-q="HS2_MX_2409-45" data-ok="0">B. hours</button><button class="opt" data-q="HS2_MX_2409-45" data-ok="1">C. seconds</button><button class="opt" data-q="HS2_MX_2409-45" data-ok="0">D. occasions</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-46" data-ok="0">A. Instead</button><button class="opt" data-q="HS2_MX_2409-46" data-ok="0">B. Meanwhile</button><button class="opt" data-q="HS2_MX_2409-46" data-ok="0">C. Therefore</button><button class="opt" data-q="HS2_MX_2409-46" data-ok="1">D. However</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-47" data-ok="0">A. broke down</button><button class="opt" data-q="HS2_MX_2409-47" data-ok="1">B. calmed down</button><button class="opt" data-q="HS2_MX_2409-47" data-ok="0">C. made up</button><button class="opt" data-q="HS2_MX_2409-47" data-ok="0">D. dressed up</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-48" data-ok="1">A. top</button><button class="opt" data-q="HS2_MX_2409-48" data-ok="0">B. point</button><button class="opt" data-q="HS2_MX_2409-48" data-ok="0">C. track</button><button class="opt" data-q="HS2_MX_2409-48" data-ok="0">D. location</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-49" data-ok="0">A. swinging</button><button class="opt" data-q="HS2_MX_2409-49" data-ok="0">B. escaping</button><button class="opt" data-q="HS2_MX_2409-49" data-ok="1">C. shooting</button><button class="opt" data-q="HS2_MX_2409-49" data-ok="0">D. roaring</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-50" data-ok="0">A. After</button><button class="opt" data-q="HS2_MX_2409-50" data-ok="0">B. Though</button><button class="opt" data-q="HS2_MX_2409-50" data-ok="1">C. Before</button><button class="opt" data-q="HS2_MX_2409-50" data-ok="0">D. While</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-51" data-ok="0">A. take off</button><button class="opt" data-q="HS2_MX_2409-51" data-ok="0">B. carry on</button><button class="opt" data-q="HS2_MX_2409-51" data-ok="0">C. go through</button><button class="opt" data-q="HS2_MX_2409-51" data-ok="1">D. get through</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-52" data-ok="1">A. enjoyed</button><button class="opt" data-q="HS2_MX_2409-52" data-ok="0">B. deserved</button><button class="opt" data-q="HS2_MX_2409-52" data-ok="0">C. hated</button><button class="opt" data-q="HS2_MX_2409-52" data-ok="0">D. confirmed</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-53" data-ok="1">A. bright</button><button class="opt" data-q="HS2_MX_2409-53" data-ok="0">B. wet</button><button class="opt" data-q="HS2_MX_2409-53" data-ok="0">C. closed</button><button class="opt" data-q="HS2_MX_2409-53" data-ok="0">D. open</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-54" data-ok="0">A. gradually</button><button class="opt" data-q="HS2_MX_2409-54" data-ok="0">B. absolutely</button><button class="opt" data-q="HS2_MX_2409-54" data-ok="1">C. immediately</button><button class="opt" data-q="HS2_MX_2409-54" data-ok="0">D. eventually</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2409-55" data-ok="0">A. romantic</button><button class="opt" data-q="HS2_MX_2409-55" data-ok="1">B. thrilling</button><button class="opt" data-q="HS2_MX_2409-55" data-ok="0">C. alarming</button><button class="opt" data-q="HS2_MX_2409-55" data-ok="0">D. awkward</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>Scientists believe there could be life on the planet Venus（金星）, or at least in the clouds above it. They have discovered a mysterious gas there, but they have not been able to provide an   56  （explain） for it. This gas,  57   is commonly found where there is life, can also   58  （produce） in factories. However, there are no factories on Venus. So why is this gas there, 50 kilometers up from the planet’s surface? Prof. Jane Greaves from Cardiff University, UK, together with other scientists,   59  （try） to solve this mystery at present. They have published a paper   60  （outline） their findings and done some work   61  （determine） the gas doesn’t originate from life. Despite their efforts, they have not yet reached a conclusion. No one has yet been able to say how the gas can be there without living things to create it. “I have devoted my entire career   62   searching for extraterrestrial（地球外的） life,” said Prof. Greaves, “so   63   idea that we might have found a sign of life on Venus is exciting. But we are encouraging others to contribute their ideas and help us identify   64   we may have missed.” The scientists are also investigating the possibility that the gas could be a byproduct of geological processes, but further research is needed to confirm this.   65   the mystery remains unsolved, the discovery of this gas has sparked renewed interest in the search for extraterrestrial life.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_MX_2409_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="explanation">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：explanation</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="which">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：which</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="be">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：be</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="is">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：is</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="outlining">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：outlining</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="to">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：to</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="to">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：to</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="the">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：the</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="what">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：what</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2409_GRAMMAR" data-ans="Although/">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2409_GRAMMAR" style="display:none">参考答案：Although/</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_MX_2409_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>假定你是李华，本学期你校新开设了英语歌曲鉴赏课。请你写一篇短文向学校英文报“Voice on Campus”栏目投稿，内容包括： （1）课程介绍； （2）你的评价。 （2）请按如下格式在答题纸的相应位置作答。 English Song Appreciation Course</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_MX_2409_W67"><h3>📝 读后续写</h3><div class="passage"><p>&quot;She wants a what?&quot; barked the fruit seller. I was in one of the many street markets of Luzhou, a small city located in China's Sichuan Province. Already, a crowd of curious on-lookers was gathering: white-haired grandmas, toothless old men, mothers holding infants. Everyone was waiting, wondering why the foreigner was causing such a fuss（大惊小怪）.<br>I took a deep breath. The crowd leaned in. &quot;Do you have a pumpkin?&quot; I asked as clearly as possible. A mother holding an infant explained there was no pumpkin here in English. I had to move on to yet another market in my search for Halloween.<br>As an American English teacher in China, the urge was strong to explain my country's cultural traditions to my students. I'd had plenty of success in teaching the Chinese about significant United States holidays and events, Halloween being one of them. Yet I was now in a new teaching position, in a different region of the country which seems to have every kind of produce known to man except the one I wanted for Oct. 31.<br>I had learned that in teaching about Halloween, there was no substitute（替代品）for a carved pumpkin. Descriptions produced blank stares. Drawings were misinterpreted. Pictures only puzzled.<br>Sure, I could give up showing a real jack-o'-lantern（南瓜灯）to my students. I could lecture on the history of this tradition, which had its origin in old beliefs about the return of the spirits of dead people. We could have a go at wearing masks, and role-play trick-or-treat.<br>But nothing could compare with the pumpkin. For that reason, I was willing to go through just about anything to find a pumpkin for my students.<br>In another section of the city, I headed to a big market. &quot;Do you have a pumpkin?&quot; I asked the seller I saw. &quot;A what?&quot; she seemed to be at a loss. However, I didn't know how to make her understand what I wanted.</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一个完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

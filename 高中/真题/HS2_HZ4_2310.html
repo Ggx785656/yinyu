@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2023年10月 杭州四校联考 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2023年10月 杭州四校联考高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 40 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2023年10月 杭州四校联考</h1>
+  <p>2023 年真题 · 共 40 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 14</span><span class="chip">✏️ 完形填空 14</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_R19rwi90">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_Rjkrxsh">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_Rebb9mq">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_R4759t5">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_W46">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2310_W47">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_HZ4_2310_R19rwi90"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 1–3 题）</span></h3><div class="passage"><p>Escaping the crowds is all the more important this summer. We pick some of our favourite beaches for a day on the coast with the kids.<br>Earnse Bay, Cumbria<br>Few people come to Cumbria for its beaches, but west-facing, empty Earnse Bay on Walney Island (you’ll reach it across a bridge from Barrow-in-Furness) is perfect for a picnic. Views of the largest wind farm in Europe, the mountains of the Isle of Man and, on a clear day, Snowdonia, can be spectacular.<br>Blackgang Beach, Isle of Wight<br>Blackgang Beach is surely one of the least visited of all the island’s beaches and getting there’s as much fun as being there: you have to slide down a steep, sometimes slippery (but generally safe) path from Niton. The payoff is a glorious beach, overlooked by a magnificent sandstone cliff that looks like a vast slab(厚板)of honeycomb.<br>Chapman’s Pool,Dorset<br>Tucked away on Dorset’s Isle of Purbeck, Chapman’s Pool is far quieter than its better-known neighbour, Lulworth Cove. Its beauty is more than worth the modest effort needed to guide the footpath to the sand and storm. And as this is the Jurassic Coast, the kids will have every chance of finding shell fossils and small bits of Paleolithic reptiles.<br>Embleton Bay, Northumberland<br>Embleton Bay hides in plain sight behind the commanding Dunstanburgh Castle. Even on the sunniest day you can wander, fly a kite or watch seabirds with few concerns about social distancing. The castle looks like something a six-year-old might draw, perched on a cliff, with crumbling ramparts and a huge portcullis.</p></div><div class="q"><div class="stem"><span class="no">1</span>What do these beaches have in common?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-1" data-ok="0">A. They are all perfect for picnics.</button><button class="opt" data-q="HS2_HZ4_2310-1" data-ok="0">B. They all have cliffs and castles.</button><button class="opt" data-q="HS2_HZ4_2310-1" data-ok="0">C. They are all suitable for camping.</button><button class="opt" data-q="HS2_HZ4_2310-1" data-ok="1">D. They all can provide a noise-free day.</button></div></div><div class="q"><div class="stem"><span class="no">3</span>In which section of a newspaper does this text probably appear?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-3" data-ok="1">A. Travel.</button><button class="opt" data-q="HS2_HZ4_2310-3" data-ok="0">B. Health.</button><button class="opt" data-q="HS2_HZ4_2310-3" data-ok="0">C. Culture.</button><button class="opt" data-q="HS2_HZ4_2310-3" data-ok="0">D. Sports.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_Rjkrxsh"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 4–7 题）</span></h3><div class="passage"><p>Zhu Zhiwen, in his 30s,has been on the road, on his most recent bicycle trip since March.<br>Zhu started this adventure, an “Olympic trip”, from Beijing and had spent several months going across the country’s vast land, including Shijiazhuang of Hebei province and Urumqi of the Xinjiang Uygur autonomous region.<br>“My destination is Paris, France, before the Summer Olympics on July 26, 2024,” says Zhu, who was originally from a small village in East China’s Jiangxi province. “It’s my way of celebrating the Games.”<br>Over the past 11 years, Zhu has traveled through 45 countries and regions across four continents, covering a distance of over 90,000 kilometers. From Asia to Africa, from South America to North America, he has encountered many wonderful people and experiences, and witnessed various unique customs.<br>People’s good will has been a highlight of his trips. “I met a small hotel owner when I was cycling in Ecuador, South America, in 2016. After I knew the owner had been to China multiple times and was a fan of the Chinese culture and food, I took the initiative to cook him a Chinese dinner. He was very happy and, in return, offered me a night of accommodation for free,” Zhu says.<br>Yet, it hasn’t all been smooth riding. Zhu came across severe weather on his way to the Arctic in 2020.Moreover, he suffered robberies during his stay in South Africa and escaped attacks from bears and other wild animals in Canada.<br>After the Olympic tour, Zhu says he will continue to explore the world on his bicycle and fulfill his childhood dream of touring the whole world with his feet. Being an experienced traveler, Zhu has often been asked about his understanding of travel. “I think it is to accept what is possible during travel and get pleasure from it, no matter if it is good or bad,” Zhu says.</p></div><div class="q"><div class="stem"><span class="no">4</span>Why did Zhu Zhiwen start his recent bicycle trip?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-4" data-ok="0">A. To bicycle across China’s vast land.</button><button class="opt" data-q="HS2_HZ4_2310-4" data-ok="0">B. To visit his birthplace in Jiangxi province.</button><button class="opt" data-q="HS2_HZ4_2310-4" data-ok="0">C. To reach his destination before July 26, 2024.</button><button class="opt" data-q="HS2_HZ4_2310-4" data-ok="1">D. To celebrate the Summer Olympics in Paris, France.</button></div></div><div class="q"><div class="stem"><span class="no">5</span>What’s Zhu Zhiwen’s purpose in mentioning his trip in Ecuador?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-5" data-ok="0">A. To express his gratitude to a hotel owner.</button><button class="opt" data-q="HS2_HZ4_2310-5" data-ok="0">B. To present his skill in cooking Chinese dinner.</button><button class="opt" data-q="HS2_HZ4_2310-5" data-ok="1">C. To show people’s kindness he experienced in his trips.</button><button class="opt" data-q="HS2_HZ4_2310-5" data-ok="0">D. To introduce a devoted fan of Chinese culture and food.</button></div></div><div class="q"><div class="stem"><span class="no">6</span>What do we know about Zhu Zhiwen’s bicycle journey?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-6" data-ok="1">A. It is a bitter-sweet riding for Zhu Zhiwen.</button><button class="opt" data-q="HS2_HZ4_2310-6" data-ok="0">B. People’s good will fails to impress Zhu Zhiwen.</button><button class="opt" data-q="HS2_HZ4_2310-6" data-ok="0">C. Zhu Zhiwen has traveled through all the countries in Asia.</button><button class="opt" data-q="HS2_HZ4_2310-6" data-ok="0">D. Zhu Zhiwen gave up his trip in Canada for the attacks from wild animals.</button></div></div><div class="q"><div class="stem"><span class="no">7</span>What does travel mean to Zhu Zhiwen?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-7" data-ok="0">A. Fulfilling his lifelong dream.</button><button class="opt" data-q="HS2_HZ4_2310-7" data-ok="0">B. Exploring the entire world by bicycle.</button><button class="opt" data-q="HS2_HZ4_2310-7" data-ok="0">C. Becoming an experienced adventurer.</button><button class="opt" data-q="HS2_HZ4_2310-7" data-ok="1">D. Embracing all the experiences travel offers.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_Rebb9mq"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 8–11 题）</span></h3><div class="passage"><p>Detecting drugs used to be a special job for dogs, but now a drug detection team is welcoming some new colleagues-squirrels. Six Eurasian red squirrels were trained and approved for work responsibilities by police in Chongqing in February.<br>Squirrels have a sharp sense of smell as they can smell food under a foot (about 30 centimeters) of snow. Being so small and quick, the “newcomers” are able to search for drugs in places where dogs may not be able to reach, such as in narrow spaces or on top of packages stacked (堆) high in warehouses. The squirrels have been trained to use their claws to scratch at boxes in order to catch their handlers’ attention if they detect drugs, according to local Chongqing police authorities.<br>“Our self-developed training system can be applied to the training of various animals,” Yin Jin,  a police dog handler in Chongqing, told Global Times, adding that the training has really good results as the squirrels can quickly identify drugs. Although the system is designed for dogs, it can show some information on how squirrels are trained as well.<br>According to a research article published in the journal China Working Dog which details the program，conditioning the animals' reflexes (反射) is the key factor. First， the animals are familiarized with the target’s smell and do special gestures when they smell their target. For example, for explosive detection dogs, the handlers place pieces of cloth with the smell of the explosives next to the dogs’ food.<br>Next, the animals learn to search for the target under various conditions. From a large number of luggage bags to people walking in crowds, the handlers create different situations to test the animals. If the animals successfully identify the location of the target, the animals are then rewarded with snacks and other treats. The animals are soon able to search for targets spontaneously (自动地), showing that the conditioned reflex has been built in them. Their training ends with practice sessions in real-life scenarios.</p></div><div class="q"><div class="stem"><span class="no">8</span>What would the squirrels do once they identify drugs?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-8" data-ok="0">A. Use their claws to take the drugs.</button><button class="opt" data-q="HS2_HZ4_2310-8" data-ok="0">B. Enjoy treats from the handlers.</button><button class="opt" data-q="HS2_HZ4_2310-8" data-ok="1">C. Scratch at the surface of packages.</button><button class="opt" data-q="HS2_HZ4_2310-8" data-ok="0">D. Search for drugs with the same smell.</button></div></div><div class="q"><div class="stem"><span class="no">9</span>What is one advantage of using squirrels for drug detection mentioned in the article?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-9" data-ok="0">A. Squirrels can detect drugs hidden under the earth.</button><button class="opt" data-q="HS2_HZ4_2310-9" data-ok="0">B. Squirrels are better at identifying explosives than dogs.</button><button class="opt" data-q="HS2_HZ4_2310-9" data-ok="1">C. Squirrels can access narrow spaces or high packages in warehouses.</button><button class="opt" data-q="HS2_HZ4_2310-9" data-ok="0">D. Squirrels requires less training compared to police dogs for drug detection.</button></div></div><div class="q"><div class="stem"><span class="no">10</span>What is of vital importance for the animals’ successful detection?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-10" data-ok="1">A. Developing the immediate reactions of animals.</button><button class="opt" data-q="HS2_HZ4_2310-10" data-ok="0">B. Familiarizing the animals with the target’s smell.</button><button class="opt" data-q="HS2_HZ4_2310-10" data-ok="0">C. Doing special gestures when they smell their target.</button><button class="opt" data-q="HS2_HZ4_2310-10" data-ok="0">D. Involving practice sessions under different conditions.</button></div></div><div class="q"><div class="stem"><span class="no">11</span>Which of the following is a suitable title for the text?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-11" data-ok="0">A. The Role of Animals in Drug Detection</button><button class="opt" data-q="HS2_HZ4_2310-11" data-ok="1">B. A New Member in the Drug Detection Force</button><button class="opt" data-q="HS2_HZ4_2310-11" data-ok="0">C. The Challenges of Training Squirrels for Drug Detection</button><button class="opt" data-q="HS2_HZ4_2310-11" data-ok="0">D. Chongqing Police’s Training Program for Sniffer Animals</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_R4759t5"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 12–15 题）</span></h3><div class="passage"><p>A decade ago, I attended a banquet in Guangzhou where the food was exceptional. The bird’s nest soup, made from chicken and possibly ham with dried scallops (干贝), was gentle and slippery. The sea cucumber was rich and sticky, and the fish was sparklingly fresh and steamed to perfection. However, what stood out was the plain white soup of broth (肉汁), served at the end. It was simple, plain, and perfect.<br>Ending a banquet with soup may seem odd to Westerners, who are used to sweets at the end of meals. But as an English food writer named Fuchsia Dunlop explains in her book Invitation to a Banquet, soup is a unique expression of a chef’s art, much like a singer’s voice. The transparent, almost invisible soup is an ideal conclusion to a banquet, with its luxury and strong flavors.<br>Invitation to a Banquet is Dunlop’s seventh book. Unlike her other books on Chinese cuisine such as The Food of Sichuan and Revolutionary Kitchen, this one is not a cookbook. Instead, she has chosen 30 dishes from different regions of China to illustrate different aspects of Chinese cuisine and history.<br>What makes Dunlop’s writing unique is her perspective. She argues that Chinese cuisine is superior (更胜一筹的) not only in taste but also in its ability to incorporate foreign influences while still maintaining its own identity. Furthermore, Dunlop makes an equally compelling case that what Westerners think of as “Chinese food” is neither false nor wrong. It is merely a diasporic (离散的) branch that reflects local tastes and is representative of the cuisine’s diversity. Immigration and adventurousness have made authentic Chinese food more accessible outside China than ever before.<br>In conclusion, Invitation to a Banquet by Fuchsia Dunlop provides a fascinating glimpse into the world of Chinese cuisine. Through her well-researched book and insightful discussions, she encourages readers to appreciate the complexity and richness of Chinese food.</p></div><div class="q"><div class="stem"><span class="no">12</span>To the author, what is the most memorable dish about the banquet in Guangzhou?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-12" data-ok="0">A. A sweet dessert.</button><button class="opt" data-q="HS2_HZ4_2310-12" data-ok="1">B. A bowl of plain white soup.</button><button class="opt" data-q="HS2_HZ4_2310-12" data-ok="0">C. A dish made from expensive ingredients.</button><button class="opt" data-q="HS2_HZ4_2310-12" data-ok="0">D. A fish that was rich and strong-flavoured.</button></div></div><div class="q"><div class="stem"><span class="no">13</span>What does the underlined word “incorporate” mean in Paragraph 4?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-13" data-ok="1">A. Include.</button><button class="opt" data-q="HS2_HZ4_2310-13" data-ok="0">B. Reject.</button><button class="opt" data-q="HS2_HZ4_2310-13" data-ok="0">C. Strengthen.</button><button class="opt" data-q="HS2_HZ4_2310-13" data-ok="0">D. Reduce.</button></div></div><div class="q"><div class="stem"><span class="no">14</span>What is the unique perspective of Chinese cuisine in her book Invitation to a Banquet?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-14" data-ok="0">A. Chinese desserts are the highlight of Chinese cuisine.</button><button class="opt" data-q="HS2_HZ4_2310-14" data-ok="0">B. Immigration makes little difference to Chinese dishes.</button><button class="opt" data-q="HS2_HZ4_2310-14" data-ok="0">C. Chinese food is limited to traditional ingredients and flavors.</button><button class="opt" data-q="HS2_HZ4_2310-14" data-ok="1">D. Chinese food is influenced by foreign elements while preserving its own identity.</button></div></div><div class="q"><div class="stem"><span class="no">15</span>What’s purpose of writing the passage?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-15" data-ok="0">A. To introduce a dish.</button><button class="opt" data-q="HS2_HZ4_2310-15" data-ok="1">B. To recommend a book.</button><button class="opt" data-q="HS2_HZ4_2310-15" data-ok="0">C. To share an experience.</button><button class="opt" data-q="HS2_HZ4_2310-15" data-ok="0">D. To compare different cultures.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–35 题）</span></h3><div class="passage"><p>Long ago there lived a poor man named Naoko. He had a large wart(疣)in his___21___Wherever Naoko went, people___22___his wart. He became so shy that he would take walks only at night.<br>One night Naoko put on his only robe and went for a walk in the woods___23___he was lost. At midnight Naoko___24___a group of elves(精灵)gathering in a nearby clearing. Although Naoko was ___25___, he tiptoed to see what the strange beings would do.<br>The chief elf clapped his hands, and the elves began to___26___, but there never seemed to be any less on the table. As quickly as the food was eaten,___27___appeared in its place.<br>Naoko crept closer and closer to the enchanted party.___28___he lost his fear and stepped into the clearing. The elves welcomed him joyfully and treated him as a(n)___29___guest.<br>When morning came, the chief said, “My friend, you must come again. I will take this as a pledge (抵押)to____30____your return.” With that,the chief elf picked the wart from Naoko’s forehead.<br>Naoko returned home and told his neighbors about his wonderful night with the elves. They all congratulated him on the____31____of his wart. However, one neighbor, Yukio, was jealous. He wanted to visit the elves and____32____in their food and fun. While Naoko was out, Yukio____33____into Naoko’s house, put on Naoko’s robe and slipped into the woods.<br>____34____happened the way Naoko had described. The chief elf____35____him and said, “We are so glad you returned. We will give you back your pledge.” With that, he put wart onto Yukio’s forehead.</p></div><div class="q"><div class="stem"><span class="no">21</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-21" data-ok="0">A. foot</button><button class="opt" data-q="HS2_HZ4_2310-21" data-ok="1">B. forehead</button><button class="opt" data-q="HS2_HZ4_2310-21" data-ok="0">C. finger</button><button class="opt" data-q="HS2_HZ4_2310-21" data-ok="0">D. face</button></div></div><div class="q"><div class="stem"><span class="no">22</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-22" data-ok="0">A. put up with</button><button class="opt" data-q="HS2_HZ4_2310-22" data-ok="0">B. made up for</button><button class="opt" data-q="HS2_HZ4_2310-22" data-ok="1">C. made fun of</button><button class="opt" data-q="HS2_HZ4_2310-22" data-ok="0">D. took pride in</button></div></div><div class="q"><div class="stem"><span class="no">23</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-23" data-ok="1">A. but</button><button class="opt" data-q="HS2_HZ4_2310-23" data-ok="0">B. though</button><button class="opt" data-q="HS2_HZ4_2310-23" data-ok="0">C. so</button><button class="opt" data-q="HS2_HZ4_2310-23" data-ok="0">D. or</button></div></div><div class="q"><div class="stem"><span class="no">24</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-24" data-ok="0">A. arrested</button><button class="opt" data-q="HS2_HZ4_2310-24" data-ok="0">B. sent</button><button class="opt" data-q="HS2_HZ4_2310-24" data-ok="0">C. inspected</button><button class="opt" data-q="HS2_HZ4_2310-24" data-ok="1">D. spotted</button></div></div><div class="q"><div class="stem"><span class="no">25</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-25" data-ok="1">A. frightened</button><button class="opt" data-q="HS2_HZ4_2310-25" data-ok="0">B. curious</button><button class="opt" data-q="HS2_HZ4_2310-25" data-ok="0">C. surprised</button><button class="opt" data-q="HS2_HZ4_2310-25" data-ok="0">D. confused</button></div></div><div class="q"><div class="stem"><span class="no">26</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-26" data-ok="0">A. cheer</button><button class="opt" data-q="HS2_HZ4_2310-26" data-ok="0">B. toast</button><button class="opt" data-q="HS2_HZ4_2310-26" data-ok="0">C. dance</button><button class="opt" data-q="HS2_HZ4_2310-26" data-ok="1">D. feast</button></div></div><div class="q"><div class="stem"><span class="no">27</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-27" data-ok="0">A. less</button><button class="opt" data-q="HS2_HZ4_2310-27" data-ok="0">B. larger</button><button class="opt" data-q="HS2_HZ4_2310-27" data-ok="1">C. more</button><button class="opt" data-q="HS2_HZ4_2310-27" data-ok="0">D. fewer</button></div></div><div class="q"><div class="stem"><span class="no">28</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-28" data-ok="0">A. Suddenly</button><button class="opt" data-q="HS2_HZ4_2310-28" data-ok="0">B. Frequently</button><button class="opt" data-q="HS2_HZ4_2310-28" data-ok="1">C. Eventually</button><button class="opt" data-q="HS2_HZ4_2310-28" data-ok="0">D. Occasionally</button></div></div><div class="q"><div class="stem"><span class="no">29</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-29" data-ok="0">A. strange</button><button class="opt" data-q="HS2_HZ4_2310-29" data-ok="0">B. regular</button><button class="opt" data-q="HS2_HZ4_2310-29" data-ok="0">C. friendly</button><button class="opt" data-q="HS2_HZ4_2310-29" data-ok="1">D. honored</button></div></div><div class="q"><div class="stem"><span class="no">30</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-30" data-ok="1">A. ensure</button><button class="opt" data-q="HS2_HZ4_2310-30" data-ok="0">B. celebrate</button><button class="opt" data-q="HS2_HZ4_2310-30" data-ok="0">C. demand</button><button class="opt" data-q="HS2_HZ4_2310-30" data-ok="0">D. memorize</button></div></div><div class="q"><div class="stem"><span class="no">32</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-32" data-ok="0">A. participate</button><button class="opt" data-q="HS2_HZ4_2310-32" data-ok="1">B. share</button><button class="opt" data-q="HS2_HZ4_2310-32" data-ok="0">C. take</button><button class="opt" data-q="HS2_HZ4_2310-32" data-ok="0">D. cut</button></div></div><div class="q"><div class="stem"><span class="no">33</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-33" data-ok="1">A. stole</button><button class="opt" data-q="HS2_HZ4_2310-33" data-ok="0">B. rushed</button><button class="opt" data-q="HS2_HZ4_2310-33" data-ok="0">C. leaped</button><button class="opt" data-q="HS2_HZ4_2310-33" data-ok="0">D. fled</button></div></div><div class="q"><div class="stem"><span class="no">34</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-34" data-ok="0">A. Nothing</button><button class="opt" data-q="HS2_HZ4_2310-34" data-ok="0">B. Anything</button><button class="opt" data-q="HS2_HZ4_2310-34" data-ok="1">C. Everything</button><button class="opt" data-q="HS2_HZ4_2310-34" data-ok="0">D. Something</button></div></div><div class="q"><div class="stem"><span class="no">35</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2310-35" data-ok="0">A. thanked</button><button class="opt" data-q="HS2_HZ4_2310-35" data-ok="1">B. welcomed</button><button class="opt" data-q="HS2_HZ4_2310-35" data-ok="0">C. praised</button><button class="opt" data-q="HS2_HZ4_2310-35" data-ok="0">D. showed</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 36–45 题）</span></h3><div class="passage"><p>The first Chinese film to expose the inner workings of overseas online fraud (诈骗), No More Bets, has become___36___major hit, taking the lead in terms of screen share and box office. ___37___(base) on tens of thousands of actual fraud cases in China, No More Bets was produced by famed director Ning Hao and his studio and directed by Shen Ao. The movie___38___(follow) characters like programmer Pan Sheng and model Anna who are tricked overseas by high-paid job offers, only___39___(find) themselves falling into the trap of an overseas fraud factory. Shen shared the___40___(origin) intention behind making the film at the premiere ceremony (首映式) in Shanghai on August 2, stating that___41___smartphones have made our lives more convenient, they have “also___42___(accidental) opened the door to online fraud.” He hopes the film will raise the awareness of online safety___43___moviegoers. The film’s release matched with a recent official announcement,___44___government plans were revealed to crack down on (严厉打击) overseas telecom fraud according to the law, in a move to safeguard the____45____(interest) of the public.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_HZ4_2310_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">36</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">37</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">38</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">39</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">40</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">41</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">42</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">43</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">44</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2310_GRAMMAR" data-ans="">
+        <span class="gno">45</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2310_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_W46"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>46. 假如你是高二1班班长李华，你班将于教师节当天在本班举办教师节主题班会活动。请你给你班外教Tom写封英语邮件，邀请他出席活动，内容包括： 1.班会时间和地点； 2.活动安排。 2.请按如下格式在答题卡的相应位置作答。 Dear Tom, ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2310_W47"><h3>📝 读后续写</h3><div class="passage"><p>A Lesson from My Sister<br>My parents worked very hard at ensuring that everything seemed pleasant for me and I mostly ignored the fact that my elder sister was different. The child psychologist had termed it as &quot;Asperger Syndrome&quot;(阿斯伯格综合症，一种自闭障碍). This diagnosis turned my parents world upside down — but they never let it affect me.<br>It was only at the age of ten that I started to notice the differences, and become conscious of my social life and self-image that I had carefully cultivated. My sister was socially awkward. She could not look at people in the eye. She would mumble(嘟哝)to herself and repeat the words she had just said under her breath. She, however, was academically capable, and hence we attended the same primary school. Despite this, I never, ever acknowledged in public that she was my sister. There was one incident, however, just two years ago, that remains imprinted in my consciousness. It was the incident that changed how I viewed my sister. It was the incident that changed me.<br>Being in primary six, about to graduate, my sister and her classmates had to put up a performance, whether in a group, or individually. Due to her inability to integrate(融入), my sister was the only one left without a group. The school had made it a rule for everyone to put up an item, so my sister had to perform individually. &quot;I'll sing.&quot; my sister told my parents, confidently. Hearing that, I was taken aback and completely shocked. I knew she would embarrass me, one way or another. &quot;No!&quot; I protested. My parents shot me a look and that was when I knew my sister was going to perform, no matter what. Silently, I prayed that something would happen and I would not have to watch my sister shame herself.<br>That day came. I sat in the hall, waiting for the performances to start. The lights dimmed(变昏暗) a minute or two later and the curtains parted to reveal the only solo — my sister. She blinked(眨眼) a couple of times, as if the lights shining on her were hurting her eyes.</p></div><div class="q"><div class="stem"><p>阅读下面短文，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年1月 温州期末 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年1月 温州期末高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作，共 41 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年1月 温州期末</h1>
+  <p>2024 年真题 · 共 41 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_Rhwccfq">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_R8cv1yw">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_R1ixbayo">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_R9t3bht">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ_2401_W46">✉️ 应用文写作</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_WZ_2401_Rhwccfq"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 1–3 题）</span></h3><div class="passage"><p>California is home to some of the most beautiful botanical gardens in the country. Suppose you want to appreciate unique landscapes and native plants, this post has what you need to experience in the Golden State.<br>San Francisco Botanical Garden<br>Located in the Golden Gate Park, this garden is home to over 9,000 types of plants. It has 55acres of walking paths and streams where families, couples, and solo travelers can escape from the noise of the city. It offers attractive florals (植物群) during every season of the year.<br>California Botanic Garden<br>It’s the largest botanic garden devoted to California-native plants. As a living museum, the California Botanic Garden features over 22,000 California-native plant species, many of which are endangered species. The garden offers guided walks and tours for visitors who want a behind-the-scenes look at the garden and its many beautiful species.<br>UC Botanical Garden at Berkeley<br>This garden features the most diverse landscapes in the world. It has over 10,000 types of plants. The plant collections here are impressive; visitors can wander for hours and still find new plants to admire. Special events are hosted there throughout the year, including plant sales and summer camps for kids.<br>San Diego Botanic Garden<br>This coastal California botanic garden has 4 miles of trails and ocean views and features over 5,000 plant species. Among 29 uniquely themed gardens on-site, the bamboo garden collection is a must-see. With over 100 species within the living collection of bamboo, guests can experience many distinctive eco-friendly plants up close.<br>If exploring the botanical gardens in California is on your to-do list, don’t wait any longer! We’re confident this collection of must-see outdoor gardens will entertain, amaze, and inspire you.</p></div><div class="q"><div class="stem"><span class="no">1</span>Which botanical garden has the most types of plants?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-1" data-ok="0">A. San Francisco Botanical Garden.</button><button class="opt" data-q="HS2_WZ_2401-1" data-ok="1">B. California Botanic Garden.</button><button class="opt" data-q="HS2_WZ_2401-1" data-ok="0">D. San Diego Botanic Garden.</button></div></div><div class="q"><div class="stem"><span class="no">2</span>What is special about San Diego Botanic Garden?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-2" data-ok="0">A. It holds different events regularly.</button><button class="opt" data-q="HS2_WZ_2401-2" data-ok="1">B. It has distinctive theme gardens.</button><button class="opt" data-q="HS2_WZ_2401-2" data-ok="0">C. It features California-native plants.</button><button class="opt" data-q="HS2_WZ_2401-2" data-ok="0">D. It shows various landscapes worldwide.</button></div></div><div class="q"><div class="stem"><span class="no">3</span>Who are the intended readers of the text?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-3" data-ok="1">A. Travellers.</button><button class="opt" data-q="HS2_WZ_2401-3" data-ok="0">B. Gardeners.</button><button class="opt" data-q="HS2_WZ_2401-3" data-ok="0">C. Researchers.</button><button class="opt" data-q="HS2_WZ_2401-3" data-ok="0">D. Guides.</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_R8cv1yw"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 4–7 题）</span></h3><div class="passage"><p>Have you ever wondered what happens to your mobile phones and laptops after you throw them out to make way for a newer model? According to its latest Global E-Waste Monitor, India is the third top producer of e-waste in the world. E-waste in Indian landfill goes on to pollute soil and groundwater, affecting food supply systems and water sources.<br>Thankfully, the country has a new group of artists who are changing these thrown mechanical items-from mobile phones to old televisions- into large murals (壁画) and artworks to creatively show their concern for the waste problem.<br>Over the past quarter of a century, Mumbai’s Haribaabu Naatesan has transformed hundreds of tonnes of e-waste into art, integrating elements from nature and industry. “I get my waste material from friends, relatives and neighbours who know my interest in e-art and send me bags of thrown electronic appliances,” says Naatesan. Over his career, he has created huge murals for several companies. He has also showed his work at the India Art Fair, as well as several other national displays.<br>Another artist Vishwanath Davangere has also long worked with e-waste. He likes to take apart old laptops and reassemble (重新组装) them into birds, animals and plants. After retirement, he started pursuing this hobby more seriously and started selling his creations across the world. His most outstanding works include a robotic Egyptian statue with glowing red eyes and a Milky Way made from keyboard keys. He hopes to enable others to reconsider their own consumption habits and make more environmentally conscious choices.<br>“By giving e-waste a second chance, I aim to raise awareness about the environmental impact of electronic waste.” says Davangare, who today has a collection of more than 600 eco-art objects.</p></div><div class="q"><div class="stem"><span class="no">4</span>Why do the artists create artworks from E-waste?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-4" data-ok="0">A. To promote their artistic career.</button><button class="opt" data-q="HS2_WZ_2401-4" data-ok="0">B. To update electronic appliances.</button><button class="opt" data-q="HS2_WZ_2401-4" data-ok="0">C. To make profits for several companies.</button><button class="opt" data-q="HS2_WZ_2401-4" data-ok="1">D. To express their environmental concern.</button></div></div><div class="q"><div class="stem"><span class="no">5</span>What can we learn about Naatesan from paragraph 3?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-5" data-ok="0">A. His creations are displayed globally.</button><button class="opt" data-q="HS2_WZ_2401-5" data-ok="1">B. He gains support from people around.</button><button class="opt" data-q="HS2_WZ_2401-5" data-ok="0">C. He has been creating e-art for 10 years.</button><button class="opt" data-q="HS2_WZ_2401-5" data-ok="0">D. His works integrate technology and history.</button></div></div><div class="q"><div class="stem"><span class="no">6</span>Which of the following best describes Davangere?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-6" data-ok="0">A. Reliable.</button><button class="opt" data-q="HS2_WZ_2401-6" data-ok="0">B. Confident.</button><button class="opt" data-q="HS2_WZ_2401-6" data-ok="1">C. Devoted.</button><button class="opt" data-q="HS2_WZ_2401-6" data-ok="0">D. Generous.</button></div></div><div class="q"><div class="stem"><span class="no">7</span>Which can be a suitable title for the text?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-7" data-ok="0">A. E-waste Recycling Sweeping the World</button><button class="opt" data-q="HS2_WZ_2401-7" data-ok="0">B. Environmental Problems Worrying Indians</button><button class="opt" data-q="HS2_WZ_2401-7" data-ok="0">C. An Art Movement Turning Trash into Cash</button><button class="opt" data-q="HS2_WZ_2401-7" data-ok="1">D. Indian Creatives Transforming E-waste into Art</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_R1ixbayo"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 8–11 题）</span></h3><div class="passage"><p>In 1921, Karel Čapek’s play R. U. R.: Rossum’s Universal Robots had its first public performance in Prague, and was translated into English the following year. He needed a name for the factory produced humanoid workers of the story, and was thinking of coining something based on the word “labour”. But his brother Josef suggested an old Czech word for “forced labour”, robota. And the word “robot” was born.<br>If the Čapeks had known English, they might have chosen one of the words with relevant senses that were already in the language. “Automaton” had been available since the 17th century and “android” since the 18th. But the clear sound of “robot” seemed to capture the public imagination, because within five years it was being used not only for intelligent artificial beings but for any machine capable of carrying out a complex set of movements.<br>In science fictions(小说), the word took on new life, with writers such as Isaac Asimov writing well-regarded novels in which robots played a central role. It was these writers who first shortened “robot”to“bot”, but none of them could have expected the explosion of usages which arrived in the 1990s, as the shortened word came to be adopted in computing. Today, a bot is any piece of software that runs an automated task, such as in searching the Internet or playing computer games. It has also become a suffix (后缀), with the function of the“bot”explained in the other part of the word, as in searchbot, infobot, spybot and warbot.<br>As early as 1923, George Bernard Shaw had applied the word “robot” to people who act automatically, without thinking or emotion, usually because of the repetitive work they have to do. Now anyone having automaton-like behaviour risks attracting the label. A movie star called Samantha who has taken on the same type of character too many times might have her roles described as “Samanthabots.” And in 2009 “Obamabots” arrived-people who support Barack Obama without really knowing anything about him.</p></div><div class="q"><div class="stem"><span class="no">8</span>What does the underlined word “coining” in paragraph 1 mean?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-8" data-ok="0">A. Delivering.</button><button class="opt" data-q="HS2_WZ_2401-8" data-ok="0">B. Predicting.</button><button class="opt" data-q="HS2_WZ_2401-8" data-ok="1">C. Inventing.</button><button class="opt" data-q="HS2_WZ_2401-8" data-ok="0">D. Recommending.</button></div></div><div class="q"><div class="stem"><span class="no">9</span>How did the word “robot” develop in the 1990s?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-9" data-ok="0">A. It was no longer linked with machines.</button><button class="opt" data-q="HS2_WZ_2401-9" data-ok="0">B. It was gradually replaced by “android”.</button><button class="opt" data-q="HS2_WZ_2401-9" data-ok="1">C. It was shortened and used in computing.</button><button class="opt" data-q="HS2_WZ_2401-9" data-ok="0">D. It was only adopted in well-regarded novels.</button></div></div><div class="q"><div class="stem"><span class="no">10</span>What is the last paragraph mainly about?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-10" data-ok="1">A. The usage of “robot” in different situations.</button><button class="opt" data-q="HS2_WZ_2401-10" data-ok="0">B. The impact of “robot” on people’s behaviour.</button><button class="opt" data-q="HS2_WZ_2401-10" data-ok="0">C. The popularity of “robot” among movie stars.</button><button class="opt" data-q="HS2_WZ_2401-10" data-ok="0">D. The connection of “robot” with public figures.</button></div></div><div class="q"><div class="stem"><span class="no">11</span>Where is the text probably taken from?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-11" data-ok="0">A. A writer’s biography.</button><button class="opt" data-q="HS2_WZ_2401-11" data-ok="0">B. A science fiction.</button><button class="opt" data-q="HS2_WZ_2401-11" data-ok="0">C. A technology newspaper.</button><button class="opt" data-q="HS2_WZ_2401-11" data-ok="1">D. A language encyclopedia.</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_R9t3bht"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 12–15 题）</span></h3><div class="passage"><p>The road to a Nobel Prize, the most respected scientific award in the world, is growing ever longer, with almost half of winners now waiting more than 20 years from making a Nobel-worthy discovery to receiving the prize.<br>One analysis shows that the average time between publishing the work and receiving one of the science prizes has nearly doubled in the past 60 years. Across the three science prizes, chemistry now has the longest “Nobel lag”- an average of 30 years over the past decade- and physiology or medicine has the shortest, at 26 years.<br>Alfred Nobel’s will stated that the prizes should be awarded “to those who, during the previous year, shall have given the greatest benefit to mankind.” In reality this has only happened a few times. But in the first half of the twentieth century, it was common for Nobel prize winners to be in their 30s and that is unheard of now, says Santo Fortunato, now a computational social scientist at Indiana University.<br>There are a number of possible reasons for this, says Yian Yin, a computational social scientist at Cornell University. It could be that the overall number of breakthroughs is increasing each year, so awards cannot keep up with the number of people who deserve to be recognized, he says. It is also the case that the importance of some works, which Yin describes as “sleeping beauties” are only realized years or decades later. Besides, the lengthening gap could be a sign that there has been a decrease in “disruptive” science -important studies or discoveries that change the paradigm (范式) of their field. This could be causing the Nobel committees to focus more on the past.<br>Fortunato points out that, if the gap continues to grow, outstanding scientists could miss out on the award owing to the Nobel Committee’s rule banning posthumous prizes (追授奖项). “It has to stop at some point,” he says, adding that a rethink of the posthumous-awarding ban would allow more people’s work to get the recognition that it deserves.</p></div><div class="q"><div class="stem"><span class="no">12</span>Why does the writer mention the numbers in the first two paragraphs?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-12" data-ok="0">A. To explain a rule.</button><button class="opt" data-q="HS2_WZ_2401-12" data-ok="1">B. To present a fact.</button><button class="opt" data-q="HS2_WZ_2401-12" data-ok="0">C. To give an opinion.</button><button class="opt" data-q="HS2_WZ_2401-12" data-ok="0">D. To make a prediction.</button></div></div><div class="q"><div class="stem"><span class="no">13</span>Who can receive the Nobel according to Alfred Nobel’s will?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-13" data-ok="0">A. Experts who are in their thirties.</button><button class="opt" data-q="HS2_WZ_2401-13" data-ok="0">B. Teachers who study computer science.</button><button class="opt" data-q="HS2_WZ_2401-13" data-ok="0">C. Researchers whose name has not been heard of.</button><button class="opt" data-q="HS2_WZ_2401-13" data-ok="1">D. Scientists whose discovery benefits humans most.</button></div></div><div class="q"><div class="stem"><span class="no">14</span>Why might be a cause of the Nobel lag?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-14" data-ok="0">A. The change in standards.</button><button class="opt" data-q="HS2_WZ_2401-14" data-ok="0">B. The requirement of the award.</button><button class="opt" data-q="HS2_WZ_2401-14" data-ok="1">C. The increase in breakthroughs.</button><button class="opt" data-q="HS2_WZ_2401-14" data-ok="0">D. The tradition of the committees.</button></div></div><div class="q"><div class="stem"><span class="no">15</span>What does Fortunato suggest in the last paragraph?</div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-15" data-ok="1">A. Reconsidering the current rule.</button><button class="opt" data-q="HS2_WZ_2401-15" data-ok="0">B. Establishing a better committee.</button><button class="opt" data-q="HS2_WZ_2401-15" data-ok="0">C. Stopping the award presentation.</button><button class="opt" data-q="HS2_WZ_2401-15" data-ok="0">D. Recognizing more people’s work.</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–35 题）</span></h3><div class="passage"><p>We’ve all had them: “It’s been one of those days” days. It starts out ____21____ moves to worse, and then gets horrible. That’s what I was having. As the day wore on, I started preparing dinner. Midway through the recipe, I ____22____ I was out of salt. I jumped into my car, and ____23____ to a neighborhood grocery store. Along with the salt, I ____24____ a few extra things and headed for the checkout stand. There, I wrote the ____25____ for the required $12.51, and the clerk bagged my ____26____.<br>Then I noticed the salt still in the shopping cart. I ____27____ it to the cashier. She ____28____, “Why not just pay for it with cash? It’s only 35 cents.” I ____29____ I’d run out of the house with only a single check and my driver’s license. Then the cashier ____30____ a dollar bill from her pocket and rang up the salt. She even ____31____ I take the change! She explained she ____32____ kept a few singles in her pocket for such emergencies. That ____33____ gesture turned my entire day from frowns to ____34____ . It’s little things like what she did for me that day that truly make this a brighter world, and I’ll always ____35____ her example.</p></div><div class="q"><div class="stem"><span class="no">21</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-21" data-ok="0">A. early</button><button class="opt" data-q="HS2_WZ_2401-21" data-ok="1">B. bad</button><button class="opt" data-q="HS2_WZ_2401-21" data-ok="0">C. new</button><button class="opt" data-q="HS2_WZ_2401-21" data-ok="0">D. gradual</button></div></div><div class="q"><div class="stem"><span class="no">22</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-22" data-ok="1">A. realized</button><button class="opt" data-q="HS2_WZ_2401-22" data-ok="0">B. understood</button><button class="opt" data-q="HS2_WZ_2401-22" data-ok="0">C. pretended</button><button class="opt" data-q="HS2_WZ_2401-22" data-ok="0">D. assessed</button></div></div><div class="q"><div class="stem"><span class="no">23</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-23" data-ok="0">A. walked</button><button class="opt" data-q="HS2_WZ_2401-23" data-ok="0">B. ran</button><button class="opt" data-q="HS2_WZ_2401-23" data-ok="1">C. drove</button><button class="opt" data-q="HS2_WZ_2401-23" data-ok="0">D. cycled</button></div></div><div class="q"><div class="stem"><span class="no">24</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-24" data-ok="1">A. picked up</button><button class="opt" data-q="HS2_WZ_2401-24" data-ok="0">B. handed in</button><button class="opt" data-q="HS2_WZ_2401-24" data-ok="0">C. put down</button><button class="opt" data-q="HS2_WZ_2401-24" data-ok="0">D. lived on</button></div></div><div class="q"><div class="stem"><span class="no">25</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-25" data-ok="0">A. recipe</button><button class="opt" data-q="HS2_WZ_2401-25" data-ok="0">B. card</button><button class="opt" data-q="HS2_WZ_2401-25" data-ok="0">C. cash</button><button class="opt" data-q="HS2_WZ_2401-25" data-ok="1">D. check</button></div></div><div class="q"><div class="stem"><span class="no">26</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-26" data-ok="0">A. money</button><button class="opt" data-q="HS2_WZ_2401-26" data-ok="0">B. salt</button><button class="opt" data-q="HS2_WZ_2401-26" data-ok="0">C. dinner</button><button class="opt" data-q="HS2_WZ_2401-26" data-ok="1">D. purchase</button></div></div><div class="q"><div class="stem"><span class="no">27</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-27" data-ok="0">A. took</button><button class="opt" data-q="HS2_WZ_2401-27" data-ok="0">B. carried</button><button class="opt" data-q="HS2_WZ_2401-27" data-ok="1">C. handed</button><button class="opt" data-q="HS2_WZ_2401-27" data-ok="0">D. poured</button></div></div><div class="q"><div class="stem"><span class="no">28</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-28" data-ok="0">A. argued</button><button class="opt" data-q="HS2_WZ_2401-28" data-ok="0">B. joked</button><button class="opt" data-q="HS2_WZ_2401-28" data-ok="1">C. suggested</button><button class="opt" data-q="HS2_WZ_2401-28" data-ok="0">D. blamed</button></div></div><div class="q"><div class="stem"><span class="no">29</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-29" data-ok="0">A. complained</button><button class="opt" data-q="HS2_WZ_2401-29" data-ok="1">B. explained</button><button class="opt" data-q="HS2_WZ_2401-29" data-ok="0">C. suspected</button><button class="opt" data-q="HS2_WZ_2401-29" data-ok="0">D. found</button></div></div><div class="q"><div class="stem"><span class="no">30</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-30" data-ok="1">A. pulled</button><button class="opt" data-q="HS2_WZ_2401-30" data-ok="0">B. paid</button><button class="opt" data-q="HS2_WZ_2401-30" data-ok="0">C. spotted</button><button class="opt" data-q="HS2_WZ_2401-30" data-ok="0">D. switched</button></div></div><div class="q"><div class="stem"><span class="no">31</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-31" data-ok="0">A. ordered</button><button class="opt" data-q="HS2_WZ_2401-31" data-ok="0">B. recommended</button><button class="opt" data-q="HS2_WZ_2401-31" data-ok="0">C. commanded</button><button class="opt" data-q="HS2_WZ_2401-31" data-ok="1">D. insisted</button></div></div><div class="q"><div class="stem"><span class="no">32</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-32" data-ok="0">A. never</button><button class="opt" data-q="HS2_WZ_2401-32" data-ok="0">B. seldom</button><button class="opt" data-q="HS2_WZ_2401-32" data-ok="1">C. always</button><button class="opt" data-q="HS2_WZ_2401-32" data-ok="0">D. already</button></div></div><div class="q"><div class="stem"><span class="no">33</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-33" data-ok="0">A. unique</button><button class="opt" data-q="HS2_WZ_2401-33" data-ok="0">B. abnormal</button><button class="opt" data-q="HS2_WZ_2401-33" data-ok="0">C. identical</button><button class="opt" data-q="HS2_WZ_2401-33" data-ok="1">D. kind</button></div></div><div class="q"><div class="stem"><span class="no">34</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-34" data-ok="0">A. bows</button><button class="opt" data-q="HS2_WZ_2401-34" data-ok="1">B. smiles</button><button class="opt" data-q="HS2_WZ_2401-34" data-ok="0">C. shouts</button><button class="opt" data-q="HS2_WZ_2401-34" data-ok="0">D. nods</button></div></div><div class="q"><div class="stem"><span class="no">35</span></div><div class="opts"><button class="opt" data-q="HS2_WZ_2401-35" data-ok="0">A. adopt</button><button class="opt" data-q="HS2_WZ_2401-35" data-ok="1">B. remember</button><button class="opt" data-q="HS2_WZ_2401-35" data-ok="0">C. evaluate</button><button class="opt" data-q="HS2_WZ_2401-35" data-ok="0">D. present</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 36–45 题）</span></h3><div class="passage"><p>For many young Chinese, being forced to take ____36____ (tradition) Chinese medicine (TCM) to treat a fever or a cough is a bitter childhood memory. But today, the same herbal drinks ____37____ (sell) in stylish cups at drugstores, some of which have installed trendy cafe counters (柜台) to appeal to youngsters who want ____38____ (keep) healthy after late nights in the office or on the dance floor.<br>No longer just connected with the healthy living habits of ____39____ elderly, herbal drinks like suanmeitang and goji berry tea are being welcomed by young ____40____  (consumer) .<br>Last year, a drink ____41____ contained an entire ginseng root in each bottle claimed to reduce the ill effects of ____42____ (stay) up late. It was reported to have received 10,000 orders a day when it hit the Chinese market. “At the height of the season, ____43____ (we) orders reached 800 a day,” said 36-year-oldJiang Xu, the co-founder of a TCM drink chain in Jiangsu province. Jiang used to sell milk tea but ____44____ (turn) to TCM drinks when she noticed that the youngsters were sounding the alarm about overweight. “Compared with milk tea, TCM drinks are _____45_____ (healthy) . It meets the health preservation demand of young people,” Jiang said.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_WZ_2401_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">36</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">37</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">38</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">39</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">40</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">41</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">42</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">43</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">44</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ_2401_GRAMMAR" data-ans="">
+        <span class="gno">45</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_WZ_2401_W46"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>贡献：contributions→ dedications 此外：What’s more→ Besides 修改：polish up→ modify 重新考虑：reconsider→ think twice 2.句式拓展 简单句变复合句</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

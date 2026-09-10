@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年2月 名校协作体 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年2月 名校协作体高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 41 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年2月 名校协作体</h1>
+  <p>2024 年真题 · 共 41 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 14</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_Rleuqic">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_Rsx5ywv">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_R1cw9nbo">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_Rgrapnc">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_MX_2402_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_MX_2402_Rleuqic"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Four new books to read<br>The books that are included in this list can meet your reading needs at any time of year.<br>Nobody Will Tell You This but Me<br>Bess Kalb<br>In this book, the author shares the advice her beloved grandmother Bobby left her. Bobby was a powerful woman who should never be underestimated, and she was very knowledgeable about the family’s traditions and secrets. The book proves that family bonds can endure through generations and beyond death.<br>We Came Here to Shine<br>Susie Orman Schnall<br>We Came Here to Shine focuses on the strong female friendship between an aspiring journalist and an unlucky actress at the 1939 New York World’s Fair. Leaning on each other, these two ambitious women struggled against adversity (困境) at a time when women had little say.<br>A Star Is Bored<br>Byron Lane<br>Favored by television star Jonathan Van Ness, this novel is partly based on the author’s experiences as the former personal assistant to Carrie Fisher, a legendary American actress. The book follows Charlie Besson, the new assistant to the Hollywood icon, Kathi Kannon. Their three-year journey together is an unforgettable adventure that is funny, heartbreaking, and hopeful.<br>Fast Girls<br>Elise Hooper<br>The story in Fast Girls took place during the 1936 Berlin Olympics, where Betty Robinson, Louise Stokes, and Helen Stephens overcame difficult pasts to attain Olympic glory as the world’s fastest female athletes. Beyond the athletic journey, they also aimed to challenge the social standards of what females can achieve.</p></div><div class="q"><div class="stem"><span class="no">21</span>Who is the character in Bess Kalb’s book?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-21" data-ok="1">A. Bobby.</button><button class="opt" data-q="HS2_MX_2402-21" data-ok="0">B. Susie Orman Schnall.</button><button class="opt" data-q="HS2_MX_2402-21" data-ok="0">C. Carrie Fisher.</button><button class="opt" data-q="HS2_MX_2402-21" data-ok="0">D. Betty Robinson.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What kind of book is A Star Is Bored?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-22" data-ok="0">A. A biography.</button><button class="opt" data-q="HS2_MX_2402-22" data-ok="0">B. An industry report.</button><button class="opt" data-q="HS2_MX_2402-22" data-ok="1">C. A real-life based novel.</button><button class="opt" data-q="HS2_MX_2402-22" data-ok="0">D. A fictional adventure story.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Which of the following books will you choose if you are interested in sports?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-23" data-ok="0">A. We Came Here to Shine</button><button class="opt" data-q="HS2_MX_2402-23" data-ok="0">B. Nobody Will Tell You This but Me</button><button class="opt" data-q="HS2_MX_2402-23" data-ok="0">C. A Star Is Bored</button><button class="opt" data-q="HS2_MX_2402-23" data-ok="1">D. Fast Girls</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_Rsx5ywv"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>“Anyone knows single parents who can’t afford to get their child’s hair done for school? I will braid (编辫子) it for free!”Brittany Starks wrote on a Facebook post.<br>She decided to offer her hair braiding services after a family friend delivered backpacks full of school supplies, clothing and shoes for Cayden and Ceniyah in early August. “At the time, I didn’t have anything for my kids to start school,” said Starks, who is in between homes and staying with her mother. “It meant so much to me.”<br>The unexpected gift made a big difference to Starks and her children, and it motivated her to pay it forward. Starks, who works two receptionist jobs, also braids hair part-time. “The hair-braiding process involves washing, blow-drying, and finally dividing the hair into small sections and braiding it. It also requires multiple supplies — including combs, brushes, hair jam and additional pieces of hair to weave in. It costs anywhere from $150 to $400 at a salon (美发厅), depending on the style,” Stacks explained. “But it can last for months and is a huge timesaver in the mornings.”<br>When she wrote the Facebook post, she assumed only a handful of people would reach out,but before she knew it, she had 35 appointments booked. Her Facebook inbox was suddenly full of messages from single parents, whose stories of hardship and financial challenges mirrored her own.<br>“There’s a huge need for this. I could really relate to a lot of the women who reached out, and it made me realize that what I was doing was really important,” said Stacks. “What got me the most was seeing the kids smile.” Given that there was less than two weeks before the start of school, Starks knew she needed to enlist help.</p></div><div class="q"><div class="stem"><span class="no">24</span>What got Brittany Starks to offer her hair braiding service?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-24" data-ok="0">A. A post on Facebook.</button><button class="opt" data-q="HS2_MX_2402-24" data-ok="1">B. Her friend’s timely help.</button><button class="opt" data-q="HS2_MX_2402-24" data-ok="0">C. Her mother’s advice.</button><button class="opt" data-q="HS2_MX_2402-24" data-ok="0">D. A trip to her kids’ school.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What does Starks say about hair braiding?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-25" data-ok="1">A. It’s a bit dear.</button><button class="opt" data-q="HS2_MX_2402-25" data-ok="0">B. It’s time-wasting.</button><button class="opt" data-q="HS2_MX_2402-25" data-ok="0">C. It’s an easy job.</button><button class="opt" data-q="HS2_MX_2402-25" data-ok="0">D. It’s a mother’s duty.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>How does Starks feel about the response to her Facebook post?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-26" data-ok="0">A. Rather disturbing.</button><button class="opt" data-q="HS2_MX_2402-26" data-ok="1">B. Beyond expectation.</button><button class="opt" data-q="HS2_MX_2402-26" data-ok="0">C. Far from satisfactory.</button><button class="opt" data-q="HS2_MX_2402-26" data-ok="0">D. Very disappointing.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What can we infer about Brittany Starks from the text?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-27" data-ok="0">A. She is single with one child.</button><button class="opt" data-q="HS2_MX_2402-27" data-ok="0">B. She is ambitious and arbitrary.</button><button class="opt" data-q="HS2_MX_2402-27" data-ok="1">C. She is in need of helping hands.</button><button class="opt" data-q="HS2_MX_2402-27" data-ok="0">D. She is free from financial worries.</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_R1cw9nbo"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–30 题）</span></h3><div class="passage"><p>In recent years, China has witnessed the growth of luxury (奢侈品) brands. In this market, Chinese consumers are now the largest spenders. It’s clear that a new generation of young, materialistic people is increasingly relying on luxury brands to improve its self-image. I am a fashionist too, at least in spirit — I love to look at clothes and shoes. But I don’t understand why people spend lots of money on designer labels. When a young woman buys a handbag that costs two months of her salary, that’s a scary thing.<br>What’s interesting is that scientists have found that having luxury things doesn’t lead to happiness. Study after study has shown that although we want material things, when we get them we don’t suddenly become “happy” people. In fact, a series of studies by Leaf Van Boven at the University of Colorado, US, has shown that individuals who spend money on travel and similar experiences get more pleasure than those who invest it in material things. That’s because experiences are more easily combined with a person’s identity. If I travel to Yunnan, that adventure affects how I think in the future. My memories become a part of me.<br>Moreover, as Van Boven has observed, young people who pursue happiness through “things” are liked less by their peers. People prefer those who pursue happiness through experiences.<br>It’s natural to want to express yourself through your appearance. So my advice is: create a look that isn’t tied to a designer label. Convey your own message. Take some lessons from the late Apple co-founder Steve Jobs. He was always in Levis jeans and a black turtleneck. Mark Zuckerberg, founder of Facebook, routinely appears in hoodies and sneakers. These people, successful people, have style. You don’t have to break the bank to send a message about who you are. Take a trip. Go out into the world. Then come back and confidently create your own signature look.</p></div><div class="q"><div class="stem"><span class="no">28</span>What can we infer from the first paragraph?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-28" data-ok="0">A. The author enjoys buying luxury brands herself.</button><button class="opt" data-q="HS2_MX_2402-28" data-ok="0">B. The author agrees to overspend money on material things.</button><button class="opt" data-q="HS2_MX_2402-28" data-ok="1">C. The author is critical of youths tying their looks to designer labels.</button><button class="opt" data-q="HS2_MX_2402-28" data-ok="0">D. The author finds it natural for fashionists to follow fashion trends.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>Leaf Van Boven’s studies showed that ______.</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-29" data-ok="0">A. people dislike those who love luxuries</button><button class="opt" data-q="HS2_MX_2402-29" data-ok="0">B. traveling changes a person’s identity greatly</button><button class="opt" data-q="HS2_MX_2402-29" data-ok="0">C. luxuries have a negative effect on people’s happiness</button><button class="opt" data-q="HS2_MX_2402-29" data-ok="1">D. experiences can bring people more happiness than luxuries</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What is the author’s advice on expressing oneself?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-30" data-ok="0">A. Be selective about designer labels.</button><button class="opt" data-q="HS2_MX_2402-30" data-ok="1">B. Create your own personal unique style.</button><button class="opt" data-q="HS2_MX_2402-30" data-ok="0">C. Choose simple and fashionable styles.</button><button class="opt" data-q="HS2_MX_2402-30" data-ok="0">D. Try styles like Mark Zuckerberg’s.</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_Rgrapnc"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>Quantum ( 量子 ) computers have been on my mind a lot lately. A friend has been sending me articles on how quantum computers might help solve some of the biggest challenges we face as humans. I’ve also had exchanges with two quantum-computing experts. One is computer scientist Chris Johnson who I see as someone who helps keep the field honest. The other is physicist Philip Taylor.<br>For decades, quantum computing has been little more than a laboratory curiosity. Now, big tech companies have invested in quantum computing, as have many smaller ones. According to Business Weekly, quantum machines could help us “cure cancer, and even take steps to turn climate change in the opposite direction.” This is the sort of hype ( 炒作 ) that annoys Johnson. He worries that researchers are making promises they can’t keep. “What’s new,” Johnson wrote, “is that millions of dollars are now potentially available to quantum computing researchers.”<br>As quantum computing attracts more attention and funding, researchers may mislead investors, journalists, the public and, worst of all, themselves about their work’s potential. If researchers can’t keep their promises, excitement might give way to doubt, disappointment and anger, Johnson warns. Lots of other technologies have gone through stages of excitement. But something about quantum computing makes it especially prone to hype, Johnson suggests, perhaps because “‘quantum’ stands for something cool you shouldn’t be able to understand.” And that brings me back to Taylor, who suggested that I read his book Q for Quantum.<br>After I read the book, Taylor patiently answered my questions about it. He also answered my questions about PyQuantum, the firm he co-founded in 2016. Taylor shares Johnson’s concerns about hype, but he says those concerns do not apply to PyQuantum.<br>The company, he says, is closer than any other firm “by a very large margin ( 幅度 )” to building a “useful” quantum computer, one that “solves an impactful problem that we would not have been able to solve otherwise.” He adds, “People will naturally discount my opinions, but I have spent a lot of time quantitatively comparing what we are doing with others.”<br>Could PyQuantum really be leading all the competition “by a wide margin”, as Taylor claims? I don’t know. I’m certainly not going to advise my friend or anyone else to invest in quantum computers. But I trust Taylor, just as I trust Johnson.</p></div><div class="q"><div class="stem"><span class="no">32</span>Regarding Johnson’s concerns, the author feels ________.</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-32" data-ok="1">A. sympathetic</button><button class="opt" data-q="HS2_MX_2402-32" data-ok="0">B. unconcerned</button><button class="opt" data-q="HS2_MX_2402-32" data-ok="0">C. doubtful</button><button class="opt" data-q="HS2_MX_2402-32" data-ok="0">D. excited</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What leads to Taylor’s optimism about quantum computing?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-33" data-ok="0">A. His dominance in physics.</button><button class="opt" data-q="HS2_MX_2402-33" data-ok="0">B. The competition in the field.</button><button class="opt" data-q="HS2_MX_2402-33" data-ok="1">C. His confidence in PyQuantum.</button><button class="opt" data-q="HS2_MX_2402-33" data-ok="0">D. The investment of tech companies.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What does the underlined word “prone” in Paragraph 3 most probably mean?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-34" data-ok="1">A. Open.</button><button class="opt" data-q="HS2_MX_2402-34" data-ok="0">B. Cool.</button><button class="opt" data-q="HS2_MX_2402-34" data-ok="0">C. Useful.</button><button class="opt" data-q="HS2_MX_2402-34" data-ok="0">D. Resistant.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>Which would be the best title for the passage?</div><div class="opts"><button class="opt" data-q="HS2_MX_2402-35" data-ok="0">A. Is Johnson More Competent Than Taylor?</button><button class="opt" data-q="HS2_MX_2402-35" data-ok="0">B. Is Quantum Computing Redefining Technology?</button><button class="opt" data-q="HS2_MX_2402-35" data-ok="0">C. Will Quantum Computers Ever Come into Being?</button><button class="opt" data-q="HS2_MX_2402-35" data-ok="1">D. Will Quantum Computing Ever Live Up to Its Hype?</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>Within two years of first showing signs of memory loss, Peter Marshall had to give up work as early onset Alzheimer’s began to take hold.<br>His wife Lisa started a blog called “Oh Hello Alzheimer’s” to help her cope with the progressive ____41____ of her husband's fading memory. “ I get ____42____ every day from people saying, ‘Thank you —now I don’t feel so alone’,” she said.<br>As the disease ____43____ , Peter’s memory ____44____ faded and he began to refer to Lisa as his &quot;favourite person”. Then, one day last year, they were watching a wedding ____45____ on television when Peter suddenly looked at his wife and said, “Let’s do it!” “Well, OK, we should get married then,” she told him.<br>The next day, ____46____ , Peter appeared to have forgotten all about it. Still, with the 20th____47____ of their wedding approaching this year, the idea seemed to make sense to Lisa in the face of her husband’s rapid ____48____ . Sarah, Lisa’s daughter from a marriage before she met Peter, helped organize the event.  “I knew that my stepdad, who I am very close with, was there through some of the ____49____ times of my life.”<br>When Lisa joined her husband to ____50____ vows for the second time, his delight was clear for all to see. “It was just magical — straight out of a ____51____ .” she said.<br>The music ____52____ the theme of the day: a saxophonist played Unforgettable as Lisa walked down the aisle.<br>“There wasn’t a dry eye, and I was ____53____ .” Lisa said. “I hadn’t seen Peter that happy in a long time.” As they danced while guests ____54____ . Lisa said her husband ____55____ a few words in her ear. “Thank you for staying,” he said.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-41" data-ok="0">A. dilemma</button><button class="opt" data-q="HS2_MX_2402-41" data-ok="0">B. problem</button><button class="opt" data-q="HS2_MX_2402-41" data-ok="1">C. challenge</button><button class="opt" data-q="HS2_MX_2402-41" data-ok="0">D. trouble</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-42" data-ok="1">A. messages</button><button class="opt" data-q="HS2_MX_2402-42" data-ok="0">B. letters</button><button class="opt" data-q="HS2_MX_2402-42" data-ok="0">C. mails</button><button class="opt" data-q="HS2_MX_2402-42" data-ok="0">D. comments</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-43" data-ok="0">A. appeared</button><button class="opt" data-q="HS2_MX_2402-43" data-ok="1">B. worsened</button><button class="opt" data-q="HS2_MX_2402-43" data-ok="0">C. emerged</button><button class="opt" data-q="HS2_MX_2402-43" data-ok="0">D. strengthened</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-44" data-ok="0">A. formally</button><button class="opt" data-q="HS2_MX_2402-44" data-ok="0">B. eventually</button><button class="opt" data-q="HS2_MX_2402-44" data-ok="1">C. desperately</button><button class="opt" data-q="HS2_MX_2402-44" data-ok="0">D. instantly</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-45" data-ok="1">A. scene</button><button class="opt" data-q="HS2_MX_2402-45" data-ok="0">B. event</button><button class="opt" data-q="HS2_MX_2402-45" data-ok="0">C. situation</button><button class="opt" data-q="HS2_MX_2402-45" data-ok="0">D. spot</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-46" data-ok="0">A. but</button><button class="opt" data-q="HS2_MX_2402-46" data-ok="0">B. instead</button><button class="opt" data-q="HS2_MX_2402-46" data-ok="1">C. however</button><button class="opt" data-q="HS2_MX_2402-46" data-ok="0">D. therefore</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-47" data-ok="0">A. year</button><button class="opt" data-q="HS2_MX_2402-47" data-ok="0">B. ceremony</button><button class="opt" data-q="HS2_MX_2402-47" data-ok="0">C. celebration</button><button class="opt" data-q="HS2_MX_2402-47" data-ok="1">D. anniversary</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-48" data-ok="1">A. decline</button><button class="opt" data-q="HS2_MX_2402-48" data-ok="0">B. reduction</button><button class="opt" data-q="HS2_MX_2402-48" data-ok="0">C. drop</button><button class="opt" data-q="HS2_MX_2402-48" data-ok="0">D. disappearance</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-49" data-ok="0">A. happiest</button><button class="opt" data-q="HS2_MX_2402-49" data-ok="0">B. saddest</button><button class="opt" data-q="HS2_MX_2402-49" data-ok="1">C. toughest</button><button class="opt" data-q="HS2_MX_2402-49" data-ok="0">D. brightest</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-50" data-ok="0">A. speak</button><button class="opt" data-q="HS2_MX_2402-50" data-ok="1">B. exchange</button><button class="opt" data-q="HS2_MX_2402-50" data-ok="0">C. swear</button><button class="opt" data-q="HS2_MX_2402-50" data-ok="0">D. express</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-51" data-ok="1">A. fairytale</button><button class="opt" data-q="HS2_MX_2402-51" data-ok="0">B. story</button><button class="opt" data-q="HS2_MX_2402-51" data-ok="0">C. drama</button><button class="opt" data-q="HS2_MX_2402-51" data-ok="0">D. show</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-52" data-ok="0">A. played</button><button class="opt" data-q="HS2_MX_2402-52" data-ok="0">B. reflected</button><button class="opt" data-q="HS2_MX_2402-52" data-ok="0">C. equaled</button><button class="opt" data-q="HS2_MX_2402-52" data-ok="1">D. matched</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-53" data-ok="0">A. in the sky</button><button class="opt" data-q="HS2_MX_2402-53" data-ok="1">B. over the moon</button><button class="opt" data-q="HS2_MX_2402-53" data-ok="0">C. over the sky</button><button class="opt" data-q="HS2_MX_2402-53" data-ok="0">D. in the air</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-54" data-ok="0">A. looked at</button><button class="opt" data-q="HS2_MX_2402-54" data-ok="0">B. moved around</button><button class="opt" data-q="HS2_MX_2402-54" data-ok="1">C. looked on</button><button class="opt" data-q="HS2_MX_2402-54" data-ok="0">D. cheered up</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_MX_2402-55" data-ok="0">A. told</button><button class="opt" data-q="HS2_MX_2402-55" data-ok="0">B. uttered</button><button class="opt" data-q="HS2_MX_2402-55" data-ok="0">C. conveyed</button><button class="opt" data-q="HS2_MX_2402-55" data-ok="1">D. whispered</button></div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>Like many other students, you may have various people, including family members and friends, ____56____ (give) input on your college decision.<br>While many of your trusted relatives and peers (同龄人)may have very____57____(value) advice that can help you to make the decision, finally the choice is yours and yours alone. Only you can fully realize which aspects of a college will make you truly happy and____58____(satisfy), so keep that at the front of your mind.<br>Moreover, fully consider each option. It can be easy____59____(let) a particular school become a front-runner early on____60____your decision-making process, and it may even become the winning choice — but be sure to carefully evaluate every school____61____has accepted you, since you had particular reasons for applying to each school.<br>Do keep____62____open mind. Students can change majors, but remember that there’s no re-living a certain semester(学期), and there’s no making up for lost time. Don’t go to a school____63____(specific)for a high school relationship____64____to make someone else happy. A_____65_____(student) college experience is his or her own, and the student must put his or her education first.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_MX_2402_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="giving">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：giving</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_MX_2402_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_MX_2402_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_MX_2402_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>66. 假定你是校心理社（psychology club）社长李华，你的英国朋友James发邮件询问你校心理社的相关情况。请你回复邮件，内容包括： 1. 心理社简介； 2. 近期开展的一次活动； 3. 该活动的影响。 2. 请按如下格式在答题纸的相应位置作答。 Dear James,</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_MX_2402_W67"><h3>📝 读后续写</h3><div class="passage"><p>I'm smaller than everyone else my age. When I walk in the halls at school, I have to squeeze in between the bigger kids to get by. At the playground, sometimes even little kids try to boss me around. Mia, my best friend, is so tall that when she walks, I have to jog to keep up with her.<br>I used to try to make myself taller whenever I could. My posture was perfect, straight as an arrow. I hung from the tree in our backyard to stretch out my arms and legs. I even ate all my vegetables. Every day I measured myself, but I was the same height every time. Frustrating!<br>&quot;Don't worry,&quot; Mom always said. &quot;Being small has its advantages.&quot; &quot;Really? I could never notice any.&quot;<br>One day, Mrs. Alvarez announced to the class that we'd be putting on a spring play. I practiced all the lines. But at the audition (试演), when I walked up to the stage, Mrs. Alvarez cried, &quot;You'll be perfect as the elf (小精灵)! You're just the right size for the costume.&quot; I even never got a chance to deliver the practiced lines. Back home I grumbled (咕哝) to mum that I was made an elf. But she bet I would be the best elf. To please her, I went to rehearsals (排练), though I only had two lines.<br>Mia got the lead role — a girl wandering through a magical fairy forest in search of her lost dog. In the last scene, she finds a box under a giant mushroom, and when she opens it, her dog jumps out. Mrs. Alvarez's dog, Prince, played the dog role. She brought him to all the rehearsals, and when he wasn't onstage, we got to play with him, but he seemed to like me best.<br>The night of the show, my first line came early, &quot;Let's ask the Fairy Queen!&quot; Since my only other line was toward the end, I waited offstage, playing with Prince.</p></div><div class="q"><div class="stem"><p>阅读下面短文，根据所给情节进行续写，使之构成一个完整的故事。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

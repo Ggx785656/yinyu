@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2023年11月 宁波五校联盟 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2023年11月 宁波五校联盟高考英语真题在线练习：阅读理解、完形填空、语法填空，共 38 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2023年11月 宁波五校联盟</h1>
+  <p>2023 年真题 · 共 38 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 13</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_R12pmluw">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_R174wpox">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_Rq7es2c">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_Rnc1ys">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_NB5_2311_GRAMMAR">🔤 语法填空</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_NB5_2311_R12pmluw"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Great Giant Panda Center<br>Join GoEco in a 7-day volunteer program in China to help wildlife at a giant panda center!<br>Your schedule<br>Day 1: Arrive at Chengdu Shuangliu International Airport. The local team will be waiting to pick you up and transfer you to the hotel in Chengdu.<br>Day 2: Walk around Chengdu and enjoy a delicious hot pot dinner.<br>Day 3-6: Transfer to the Chengdu Panda Base in the mountains and take part in rewarding volunteer work! Each day, volunteers will work for 4-6 hours and in the evenings, volunteers will take part in cultural activities ranging from making dumplings to learning the Chinese language.<br>Day 7: Take a bus to either the airport or the Chengdu city center if extending your stay.<br>Some of your tasks include<br>● Preparing food for the pandas<br>● Cutting down and carrying bamboos<br>● Cleaning panda enclosures<br>● Occasionally participating in observation and research<br>Requirements<br>● Ages 18-50 (This project may accept volunteers who are under 18 with a written consent of a parent.)<br>● Basic English and / or Chinese<br>● Motivation to work with animals<br>Total project cost: $1,200<br>● What’s included<br>Room: Shared hotel rooms<br>Food: Three meals a day<br>Airport transfers: Airport transfers upon arrival and departure<br>● What’s not included<br>Flights, travel insurance, personal expenses<br>Important note: Please apply for this program 1-2 months in advance. Families upgrading to private accommodations must pay an additional charge.</p></div><div class="q"><div class="stem"><span class="no">21</span>What might volunteers do on the sixth day?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-21" data-ok="0">A. Go to the Chengdu city center.</button><button class="opt" data-q="HS2_NB5_2311-21" data-ok="1">B. Clean panda enclosures.</button><button class="opt" data-q="HS2_NB5_2311-21" data-ok="0">C. Travel around Chengdu.</button><button class="opt" data-q="HS2_NB5_2311-21" data-ok="0">D. Depart for the Chengdu Panda Base.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What does the project cost include?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-22" data-ok="1">A. Accommodations.</button><button class="opt" data-q="HS2_NB5_2311-22" data-ok="0">B. Personal expenses.</button><button class="opt" data-q="HS2_NB5_2311-22" data-ok="0">C. Travel insurance.</button><button class="opt" data-q="HS2_NB5_2311-22" data-ok="0">D. The air ticket.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>What is required of applicants?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-23" data-ok="0">A. Being fluent in both English and Chinese.</button><button class="opt" data-q="HS2_NB5_2311-23" data-ok="0">B. Having experience of working with animals.</button><button class="opt" data-q="HS2_NB5_2311-23" data-ok="1">C. Applying for the program in advance.</button><button class="opt" data-q="HS2_NB5_2311-23" data-ok="0">D. Being at least 18 years old.</button></div></div></div>
+<div class="qsec" id="sec-HS2_NB5_2311_R174wpox"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>Wanda Smith always wanted to be a school teacher but sometimes meeting life’s demanding realities could mean a dream delayed. A mother of three, Smith also cared for her mom. While squarely shouldering her family responsibilities, she took jobs as bus monitor and custodian for Brenham Independent School District in Texas. The hours were tiring, but rather than let her dream die, at age 37, with the support and encouragement of her husband, she added night classes to her schedule. Nine years on, she finally graduated with a bachelor’s degree from Sam Houston State University. She was a certified teacher at last.<br>Smith’s story came full circle when she was hired as a first-grade teacher back at Brenham Elementary School. “When I stand in front of my classroom, I am living my dream.” Smith said during a TODAY show. During the pandemic, as some of her students struggled to meet the demands of distance learning, Smith stepped up to the challenge. Noting that many of the kids she teaches came from single-parent families, she began delivering packets of schoolwork to them at home. It’s no wonder Smith’s kids loved her. In a special surprise ceremony, they shouted their praise and held up big colorful signs declaring their devotion.<br>The feeling was repeated by Brenham’s mayor, Milton Tate Jr., who officially declared May 4, 2021 as “Be the Best You Can Be” Wanda Smith Day. The phrase was also carved on a schoolyard bench, and in addition, a scholarship for up-and-coming teachers at Sam Houston State has been established in her name.<br>Smith’s life is an example as well as an inspiration. By always trying to be the best she could be, with hard work and the strong will, she graduated from cleaning classrooms to leading classrooms.</p></div><div class="q"><div class="stem"><span class="no">24</span>What prevented Smith from achieving her dream at a younger age?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-24" data-ok="1">A. Her heavy family burden.</button><button class="opt" data-q="HS2_NB5_2311-24" data-ok="0">B. Her strong love for mother.</button><button class="opt" data-q="HS2_NB5_2311-24" data-ok="0">C. The lack of family support.</button><button class="opt" data-q="HS2_NB5_2311-24" data-ok="0">D. The demanding academic requirements.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What’s the students’ attitude towards Smith?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-25" data-ok="0">A. Concerned.</button><button class="opt" data-q="HS2_NB5_2311-25" data-ok="1">B. Respectful.</button><button class="opt" data-q="HS2_NB5_2311-25" data-ok="0">C. Critical.</button><button class="opt" data-q="HS2_NB5_2311-25" data-ok="0">D. Sympathetic.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What is the main purpose of the passage?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-27" data-ok="0">A. To stress the importance of setting up a dream.</button><button class="opt" data-q="HS2_NB5_2311-27" data-ok="0">B. To advocate lifelong learning by introducing Smith’s story,</button><button class="opt" data-q="HS2_NB5_2311-27" data-ok="1">C. To show how Smith achieved her best with heart and devotion.</button><button class="opt" data-q="HS2_NB5_2311-27" data-ok="0">D. To illustrate how Smith’s experience inspired the people around.</button></div></div></div>
+<div class="qsec" id="sec-HS2_NB5_2311_Rq7es2c"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–30 题）</span></h3><div class="passage"><p>Hudson River Travels the excellent resource for top-rated experiences in the historic Hudson Valley, has restarted sightseeing travels while following the Centers for Disease Control and Prevention (CDC) guidelines to provide a comfortable and safe environment for all crew and passengers. Hudson River Travels is currently offering its sightseeing travel at 2:30 pm Wednesday through Sunday, as well as an 11 am travel on Saturdays. Following CDC standards, masks are required on all travels. With public and private events restarting on the Rip Van Winkle II, customers are urged to reference the Hudson River Travels website for the most up-to-date traveling times.<br>The company has been closely monitoring state and local guidelines while being knowing of information published by the Passenger Travel Association (PTA). The passenger travel community has always been highly focused on making sure of the safety of its crew and guests, now more than ever. PTA’s Safety and Security Committee recently published a guidance document covering best practices for reopening and recommendations from the CDC on how to best limit the effects of the present diseases. This provided the necessary framework for strengthened operation standards moving forward.<br>More safety measures are currently in place that focus on the monitoring of employee and passenger health, proven health practices, social distancing, personal protective equipment, and thorough cleaning. Travel schedules will be updated weekly based on demand and as new information is provided, with increased travel capacities as restrictions lift.<br>“Nothing is more important than the health and well-being of our crew and passengers as we continue operations during this time,” said Hudson River Travels VP of Sales &amp; Marketing Drew Yochum. “We manage to continue assessing, and updating our standards to keep you safe. Thanks for supporting our small, family-owned business during these trying times. We can’t wait to see you.”</p></div><div class="q"><div class="stem"><span class="no">28</span>When is a passenger allowed for sightseeing travel?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-28" data-ok="0">A. 2:30 pm Tuesday.</button><button class="opt" data-q="HS2_NB5_2311-28" data-ok="0">B. 11:00 am Wednesday.</button><button class="opt" data-q="HS2_NB5_2311-28" data-ok="0">C. 2:30 pm Monday.</button><button class="opt" data-q="HS2_NB5_2311-28" data-ok="1">D. 11:00 am Saturday.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What has the passenger travel community been highly focused on?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-29" data-ok="0">A. A guidance document.</button><button class="opt" data-q="HS2_NB5_2311-29" data-ok="1">B. Safety of its crew and guests.</button><button class="opt" data-q="HS2_NB5_2311-29" data-ok="0">C. Up-to-date traveling times.</button><button class="opt" data-q="HS2_NB5_2311-29" data-ok="0">D. Personal protective equipment.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What is the VP’s attitude towards the passengers?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-30" data-ok="1">A. Welcoming.</button><button class="opt" data-q="HS2_NB5_2311-30" data-ok="0">B. Patient.</button><button class="opt" data-q="HS2_NB5_2311-30" data-ok="0">C. Anxious.</button><button class="opt" data-q="HS2_NB5_2311-30" data-ok="0">D. Worried.</button></div></div></div>
+<div class="qsec" id="sec-HS2_NB5_2311_Rnc1ys"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>Humans are not the animal kingdom’s only super fans of fashion. Tits (山雀) can be fashion-victims, too, apparently. A study, published in Behavioral Ecology and Sociobiology by Sonja Wild and Lucy Aplin, shows that, given the chance, they decorate their nests with this season’s must-have color.<br>Dr Wild and Dr Aplin were following up work published in 1934 by Henry Smith Williams, an American naturalist. He noticed that when he put various colored balls of wool out in his garden, almost always one and only one became popular that season, integrated into local birds’ nests. But which particular color was favored varied from season to season. This suggested that the color chosen by one of the early birds was spotted and copied by others.<br>Williams’s work was, however, forgotten until Dr Wild and Dr Aplin came across it while following up on a different study. The study noted that, during any given breeding (繁殖) season, the blue tits they were investigating tended to integrate the same herbal plants into their nests regardless of how abundant those herbs actually were. This, too, suggested fashion-following-and it likewise led Dr Wild and Dr Aplin to infer that birds were studying the nests of others and copying them. They therefore set out to rerun Williams’s experiment, but this time to collect some actual numbers.<br>The birds they followed were part of a well-monitored population of blue, great and marsh tits in a wood near the institute. Of the 68 tits ‘nests built that season in the experimental areas, 26 contained wool, including 18 of the color of wool chosen by the first nest builder.<br>Tits, then, do seem to be “on trend” when it comes to nest-building materials. Why that should happen remains unclear. Dr Wild and Dr Aplin suspect the trendsetters are older birds, and younger ones simply follow. Williams’s original work, though, suggests such initial choices are random. A bit like those of the leaders of human fashions.</p></div><div class="q"><div class="stem"><span class="no">32</span>What do we know about tits from the first two paragraphs?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-32" data-ok="0">A. Tits choose the same color all the time.</button><button class="opt" data-q="HS2_NB5_2311-32" data-ok="0">B. Tits suffer a lot from following fashion.</button><button class="opt" data-q="HS2_NB5_2311-32" data-ok="1">C. Tits tend to copy others in building their nests.</button><button class="opt" data-q="HS2_NB5_2311-32" data-ok="0">D. Tits like to follow fellow birds’ behavior in most cases.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>Why did Dr Wild and Dr Aplin rerun William’s experiment?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-33" data-ok="0">A. To offer guidance for William.</button><button class="opt" data-q="HS2_NB5_2311-33" data-ok="0">B. To study birds’ nests.</button><button class="opt" data-q="HS2_NB5_2311-33" data-ok="1">C. To prove birds’ modelling behavior.</button><button class="opt" data-q="HS2_NB5_2311-33" data-ok="0">D. To investigate bird breeding.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What can we learn about Dr Wild and Dr Aplin’s experiment?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-34" data-ok="0">A. They believed older tits chose colors at random.</button><button class="opt" data-q="HS2_NB5_2311-34" data-ok="0">B. They knew exactly why tits followed the first nest builder.</button><button class="opt" data-q="HS2_NB5_2311-34" data-ok="0">C. They discovered most tits used wool in building their nests.</button><button class="opt" data-q="HS2_NB5_2311-34" data-ok="1">D. They assumed older tits were the ones to lead the trend.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>Which of the following is the best title for the text?</div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-35" data-ok="1">A. Tits: Fashion Followers</button><button class="opt" data-q="HS2_NB5_2311-35" data-ok="0">B. Nest Building: Colors First</button><button class="opt" data-q="HS2_NB5_2311-35" data-ok="0">C. Birds: Human Followers</button></div></div></div>
+<div class="qsec" id="sec-HS2_NB5_2311_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>Alicia never thought her mother, Jiamin would operate a big business. Jiamin worked her whole life as a housewife and had never ___41___ a business before, but she wanted to do something ___42___. As the owner of the Oakland Fortune Factory, Jiamin delights in ___43___ how much people enjoy the unique flavors and designs of their cookies.<br>Jiamin moved with her family from Guangdong, China, to Oakland in 1999. She ___44___ Alicia in Chinatown, not far from the bakery, which they did not yet own. When the bakery was on the edge of shutting down in 2016, Jiamin decided to ___45___ it.<br>Running the bakery posed a number of ___46___. Much of the equipment had to be ___47___ and the facility needed improvement. Besides, Jiamin had no ___48___ of operating a business and couldn’t speak English ___49___. Working by herself, she kept calling her daughter day after day, asking her for help. With their intense efforts, the bakery ____50____. After Alicia graduated from college, she moved back to ____51____ her mom.<br>Today, the business is boosting and the fortune cookies are becoming culture carriers. For example, some cookies feature traditional Chinese culture, ____52____ how amazing the Chinese nation is. To ____53____ the Year of the Tiger—Jiamin’s birth-year animal—the bakery is making some of its cookies with the Chinese character for tiger.<br>“The tiger represents ____54____ and strength,” Alicia explained. “It really reminds me of my mom because she’s a ____55____ and fearless woman who is protective of her family.”</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-41" data-ok="1">A. run</button><button class="opt" data-q="HS2_NB5_2311-41" data-ok="0">B. sponsored</button><button class="opt" data-q="HS2_NB5_2311-41" data-ok="0">C. joined</button><button class="opt" data-q="HS2_NB5_2311-41" data-ok="0">D. won</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-42" data-ok="0">A. smart</button><button class="opt" data-q="HS2_NB5_2311-42" data-ok="0">B. magic</button><button class="opt" data-q="HS2_NB5_2311-42" data-ok="1">C. different</button><button class="opt" data-q="HS2_NB5_2311-42" data-ok="0">D. popular</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-43" data-ok="0">A. imagining</button><button class="opt" data-q="HS2_NB5_2311-43" data-ok="1">B. seeing</button><button class="opt" data-q="HS2_NB5_2311-43" data-ok="0">C. assessing</button><button class="opt" data-q="HS2_NB5_2311-43" data-ok="0">D. proving</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-44" data-ok="0">A. abandoned</button><button class="opt" data-q="HS2_NB5_2311-44" data-ok="0">B. visited</button><button class="opt" data-q="HS2_NB5_2311-44" data-ok="1">C. raised</button><button class="opt" data-q="HS2_NB5_2311-44" data-ok="0">D. trained</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-45" data-ok="1">A. buy</button><button class="opt" data-q="HS2_NB5_2311-45" data-ok="0">B. fund</button><button class="opt" data-q="HS2_NB5_2311-45" data-ok="0">C. expand</button><button class="opt" data-q="HS2_NB5_2311-45" data-ok="0">D. leave</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-46" data-ok="0">A. puzzles</button><button class="opt" data-q="HS2_NB5_2311-46" data-ok="0">B. conflicts</button><button class="opt" data-q="HS2_NB5_2311-46" data-ok="1">C. challenges</button><button class="opt" data-q="HS2_NB5_2311-46" data-ok="0">D. threats</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-47" data-ok="0">A. ordered</button><button class="opt" data-q="HS2_NB5_2311-47" data-ok="0">B. transported</button><button class="opt" data-q="HS2_NB5_2311-47" data-ok="0">C. invented</button><button class="opt" data-q="HS2_NB5_2311-47" data-ok="1">D. repaired</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-48" data-ok="1">A. experience</button><button class="opt" data-q="HS2_NB5_2311-48" data-ok="0">B. qualification</button><button class="opt" data-q="HS2_NB5_2311-48" data-ok="0">C. energy</button><button class="opt" data-q="HS2_NB5_2311-48" data-ok="0">D. licence</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-49" data-ok="0">A. loudly</button><button class="opt" data-q="HS2_NB5_2311-49" data-ok="0">B. efficiently</button><button class="opt" data-q="HS2_NB5_2311-49" data-ok="0">C. bravely</button><button class="opt" data-q="HS2_NB5_2311-49" data-ok="1">D. fluently</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-50" data-ok="0">A. broke up</button><button class="opt" data-q="HS2_NB5_2311-50" data-ok="0">B. faded away</button><button class="opt" data-q="HS2_NB5_2311-50" data-ok="1">C. pulled through</button><button class="opt" data-q="HS2_NB5_2311-50" data-ok="0">D. took over</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-51" data-ok="0">A. replace</button><button class="opt" data-q="HS2_NB5_2311-51" data-ok="0">B. comfort</button><button class="opt" data-q="HS2_NB5_2311-51" data-ok="0">C. reward</button><button class="opt" data-q="HS2_NB5_2311-51" data-ok="1">D. help</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-52" data-ok="1">A. showing</button><button class="opt" data-q="HS2_NB5_2311-52" data-ok="0">B. witnessing</button><button class="opt" data-q="HS2_NB5_2311-52" data-ok="0">C. predicting</button><button class="opt" data-q="HS2_NB5_2311-52" data-ok="0">D. testing</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-53" data-ok="0">A. describe</button><button class="opt" data-q="HS2_NB5_2311-53" data-ok="0">B. admire</button><button class="opt" data-q="HS2_NB5_2311-53" data-ok="0">C. advertise</button><button class="opt" data-q="HS2_NB5_2311-53" data-ok="1">D. honor</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-54" data-ok="0">A. justice</button><button class="opt" data-q="HS2_NB5_2311-54" data-ok="1">B. courage</button><button class="opt" data-q="HS2_NB5_2311-54" data-ok="0">C. intelligence</button><button class="opt" data-q="HS2_NB5_2311-54" data-ok="0">D. health</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_NB5_2311-55" data-ok="0">A. generous</button><button class="opt" data-q="HS2_NB5_2311-55" data-ok="0">B. learned</button><button class="opt" data-q="HS2_NB5_2311-55" data-ok="1">C. determined</button><button class="opt" data-q="HS2_NB5_2311-55" data-ok="0">D. curious</button></div></div></div>
+<div class="qsec" id="sec-HS2_NB5_2311_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>American popular music is played all over the world. People of all ages in all countries enjoy listening to it. The reasons ____56____ its popularity are the music’s fast pace and rhythmic beat.<br>The United States ____57____ (witness) many origins of popular music so far. Country music coming from the rural areas in the Southern United States is one source. Many people appreciate this music because of the emotions ____58____ (express) by country music songs.<br>A ____59____ (two) origin of American popular music is the blues. It describes ____60____ (most) sad feelings reflecting the difficult lives of American blacks. It is usually played and sung by black musicians, ___61___ it is popular with all Americans.<br>Rock music is a newer form of music. This music style was known as rock and roll in ____62____ 1950s, and since then there have been many forms of rock music: hard rock, soft rock, punk rock, disco music and others. Many ____63____ (perform) of popular rock music are ambitious young musicians.<br>People hear these songs sung in ____64____ (they) mother tongue or sometimes translated into other languages. The words may differ, but the enjoyment of the music is _____65_____ (benefit) and universal.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_NB5_2311_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_NB5_2311_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_NB5_2311_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

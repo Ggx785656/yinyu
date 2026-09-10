@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2023年7月 北京大兴期末 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2023年7月 北京大兴期末高考英语真题在线练习：阅读理解、七选五、完形填空、语法填空，共 39 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2023年7月 北京大兴期末</h1>
+  <p>2023 年真题 · 共 39 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 14</span><span class="chip">🧩 七选五 5</span><span class="chip">✏️ 完形填空 10</span><span class="chip">🔤 语法填空 10</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_Rjc3n0q">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_Rpk2fg0">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_Rgw7xln">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_R1y6rs55">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_GAPFILL">🧩 七选五</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_DX_2023_GRAMMAR">🔤 语法填空</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-BJ_DX_2023_Rjc3n0q"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>On September 7, 1930, Yuan Longping was born in Beijing. Fluent in English, his mother often read Friedrich Nietzsche's works to him. Influenced by his mother, Yuan Longping liked English, geography and chemistry at school. After graduating from university, he became a teacher in the countryside of Hunan in 1953.</p><p>With lots of crop failures, nationwide hunger hit China in the 1960s, making many people live a bad life. Yuan was sad and felt he must do something. Since the climate in Hunan was not friendly to growing wheat, he decided to devote himself to studying how to increase the production of rice, a basic food for over 60 percent of Chinese people. From then on, he began a lifelong connection with rice.</p><p>Yuan Longping succeeded in growing the world's first high production hybrid rice (杂交水稻) variety in 1973, which could reach a yield of over 500 kg per mu—more than 200 kg more than before. For the next four decades, he continued to work on the research of hybrid rice. In 2020, hybrid rice developed by his team achieved 1,500 kg per mu in two growing seasons, a new world record.</p><p>Nowadays, the hybrid rice is grown in almost half of China's rice fields and its production accounts for 60 percent of the total rice production in China. The hybrid rice production is 20 percent more than the common kinds, the yearly increase of which feeds up to nearly 100 million people.</p><p>In 2019, Yuan Longping, known as the &quot;Father of hybrid rice&quot;, was awarded Medal of the Republic, China's highest honor.</p><p>Yuan Longping's biggest dream in life was to develop more hybrid rice varieties, which could be grown all over the world to help solve the global food problem. So far, the hybrid varieties he developed have been grown in over 40 countries, including the USA, Brazil and India.</p></div><div class="q"><div class="stem"><span class="no">21</span>What do we know about Yuan Longping according to the text?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-21" data-ok="0">A. He began to study hybrid rice in 1973.</button><button class="opt" data-q="BJ_DX_2023-21" data-ok="0">B. He received the highest honor in China at 90.</button><button class="opt" data-q="BJ_DX_2023-21" data-ok="0">C. He ever taught math in the city after graduation.</button><button class="opt" data-q="BJ_DX_2023-21" data-ok="1">D. He ever hoped Chinese would be free from hunger.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>How does the author mainly show the achievements of Yuan Longping in hybrid rice?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-22" data-ok="1">A. By listing figures.</button><button class="opt" data-q="BJ_DX_2023-22" data-ok="0">B. By quoting reports.</button><button class="opt" data-q="BJ_DX_2023-22" data-ok="0">C. By imagining results.</button><button class="opt" data-q="BJ_DX_2023-22" data-ok="0">D. By explaining reasons.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Which of the following best describes Yuan Longping according to the text?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-23" data-ok="0">A. Patient and honest.</button><button class="opt" data-q="BJ_DX_2023-23" data-ok="0">B. Energetic and athletic.</button><button class="opt" data-q="BJ_DX_2023-23" data-ok="1">C. Capable and remarkable.</button><button class="opt" data-q="BJ_DX_2023-23" data-ok="0">D. Humorous and adventurous.</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_Rpk2fg0"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–26 题）</span></h3><div class="passage"><p>Traditional classroom teaching alone cannot motivate every student. Given that children love entertainment, inspirational movies are an effective and easy medium to motivate them. Here are four best inspirational movies of all time for students.</p><p>Good Will Hunting<br>Internet Movie Database rating: 8.3/10<br>Story: Matt Damon played the title role of a 20-year old young man. The hero is gifted with high potential in mathematics and chemistry but doesn't realize what his potential can offer. The film will inspire students to discover hidden talents they have.</p><p>The Paper Chase<br>Internet Movie Database rating: 7.2/10<br>Story: Sometimes study does not come easily. The Paper Chase focuses on the hardworking James T. Hart who faces many challenges during his first year at Harvard. The movie is perfect for anyone finding it difficult to keep the motivation alive.</p><p>The Social Network<br>Internet Movie Database rating: 7.7/10<br>Story: This inspirational Hollywood movie shows the journey of Mark Zuckerberg from a Harvard student to a multi-millionaire. It is really an inspiring one for everyone and it might inspire you to become an awesome genius like the man himself. The Social Network tells that every student can turn their dream into reality.</p><p>Stand and Deliver<br>Internet Movie Database rating: 7.9/10<br>Story: This movie is based on the real story of a high school mathematics teacher named Jaime Escalante. It shows how a maths teacher supports his &quot;no-hoper&quot; students to study by adopting unusual teaching methods. Stand and Deliver is really an inspirational movie for those who think they are hopeless in their studies.</p></div><div class="q"><div class="stem"><span class="no">24</span>Which of the following is the best rated film?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-24" data-ok="1">A. Good Will Hunting.</button><button class="opt" data-q="BJ_DX_2023-24" data-ok="0">B. The Paper Chase.</button><button class="opt" data-q="BJ_DX_2023-24" data-ok="0">C. The Social Network.</button><button class="opt" data-q="BJ_DX_2023-24" data-ok="0">D. Stand and Deliver.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>Who is The Paper Chase perfect for?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-25" data-ok="0">A. Students with undiscovered talents.</button><button class="opt" data-q="BJ_DX_2023-25" data-ok="0">B. Students with learning difficulties.</button><button class="opt" data-q="BJ_DX_2023-25" data-ok="1">C. Students having difficulty keeping motivated.</button><button class="opt" data-q="BJ_DX_2023-25" data-ok="0">D. Students hoping to become an awesome genius.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>What can we learn from Jaime's story?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-26" data-ok="0">A. Maths is a difficult subject for students.</button><button class="opt" data-q="BJ_DX_2023-26" data-ok="0">B. High techs contribute a lot to teaching efficiency.</button><button class="opt" data-q="BJ_DX_2023-26" data-ok="1">C. One teaching method may not apply to every student.</button><button class="opt" data-q="BJ_DX_2023-26" data-ok="0">D. An inspirational movie is an effective medium to inspire students.</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_Rgw7xln"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 27–30 题）</span></h3><div class="passage"><p>Pieter Bruegel's 1565 realistic painting The Harvesters hangs at the Metropolitan Museum of Art. &quot;The work describes farmers cutting wheat nearly as tall as they are,&quot; Ghent University biologist Ive De Smet says. &quot;Nowadays, if you walk through a wheat field, you basically see wheat is about knee-high, which is a consequence of selective breeding from the second half of the 20th century.&quot; De Smet says he's teaming up with art historian David Vergauwen of Amarant to look at things where they can spot differences in shape, in color, and in size. Wheat is just one example of how historical artwork can help track the transformation of food crops over time.</p><p>Friends since childhood, their interest in plants in artwork began with a visit to the Hermitage Museum in Russia—where they noticed an odd-looking watermelon in an early-17th-century painting by Flemish artist Frans Snyders.</p><p>&quot;So if you think of a watermelon, you cut it through, it should be dark red on the inside. But that one appeared to be pale and white.&quot; De Smet assumed the painter had done a poor job. But Vergauwen said, &quot;This is one of the best painters ever from that era. So if he paints it like that, that's the way it must have been.&quot; Other paintings showed that both red and white watermelons were raised during the 17th century.</p><p>The team hopes to set up an online research database of historical plant artwork. They create a social media hashtag (主题标签) for it. Anyone could send pictures of relevant artwork and details of plants when they visit a museum or exhibit through the hashtag. But, they add, the sources need to be realistic. &quot;If you're going to use, for example, Picasso to understand how a pear looked, you might be misled.&quot; </p></div><div class="q"><div class="stem"><span class="no">27</span>What can we learn from De Smet's words in paragraph 1?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-27" data-ok="0">A. Humans have mainly fed on wheat since 1565.</button><button class="opt" data-q="BJ_DX_2023-27" data-ok="0">B. Selective breeding affects agricultural structure.</button><button class="opt" data-q="BJ_DX_2023-27" data-ok="1">C. Wheat has gone through great changes in height.</button><button class="opt" data-q="BJ_DX_2023-27" data-ok="0">D. The scene in The Harvesters may be unbelievable.</button></div></div><div class="q"><div class="stem"><span class="no">28</span>What is Vergauwen's attitude to the watermelon painted by Frans Snyders?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-28" data-ok="0">A. Curious.</button><button class="opt" data-q="BJ_DX_2023-28" data-ok="0">B. Disapproving.</button><button class="opt" data-q="BJ_DX_2023-28" data-ok="1">C. Favorable.</button><button class="opt" data-q="BJ_DX_2023-28" data-ok="0">D. Doubtful.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>Why was the social media hashtag created?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-29" data-ok="1">A. To collect more source paintings.</button><button class="opt" data-q="BJ_DX_2023-29" data-ok="0">B. To encourage people to focus on art.</button><button class="opt" data-q="BJ_DX_2023-29" data-ok="0">C. To advertise their research database.</button><button class="opt" data-q="BJ_DX_2023-29" data-ok="0">D. To share some historical plant artwork.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What is the text mainly about?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-30" data-ok="0">A. Ancient paintings focus on food crops.</button><button class="opt" data-q="BJ_DX_2023-30" data-ok="1">B. Old art reveals agricultural information.</button><button class="opt" data-q="BJ_DX_2023-30" data-ok="0">C. Two men create a database of plant artwork.</button><button class="opt" data-q="BJ_DX_2023-30" data-ok="0">D. Plants today are different from their ancestors.</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_R1y6rs55"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 31–34 题）</span></h3><div class="passage"><p>From the Moon to Mars, scientists have been hunting for alien life in the solar system for decades. However, Venus was not regarded as an ideal place because of its hot temperature and dry atmosphere. But a recent discovery of traces of a gas in the clouds of Venus has excited astronomers, as it may serve as a potential sign of life.</p><p>On Sept. 14, the Royal Astronomical Society of Canada announced that scientists have detected phosphine (磷化氢) in the clouds of Venus. Phosphine is a colourless, toxic (有毒的) gas that has an odour of garlic (蒜). Though toxic, it is viewed as a possible sign of life because on the Earth the gas is made by microorganisms that live in oxygen-free environments.</p><p>&quot;I was very surprised—stunned, in fact,&quot; astronomer Jane Greaves of Cardiff University in Wales and lead author of the research said. &quot;There is a chance that we have detected some kind of living organism in the clouds of Venus.&quot;</p><p>This layer of clouds is about 48 kilometres above the Venus surface, with its temperature ranging from 30 to 200 degrees Fahrenheit. Scientists have speculated that if life exists on Venus, this cloud deck (云盖) is likely the only place where it would survive.</p><p>Scientists went through every possibility that could have led to the formation of phosphine gas in Venus's clouds, including volcanoes, lightning strikes, small meteorites (陨石) falling into the atmosphere. But they ruled all of them out. It was concluded that there is no explanation for the existence of this gas in Venus's clouds, other than the presence of life, USA Today reported.</p><p>Although the detection of phosphine is not hard evidence for life, this finding is great enough to change scientists' view on Venus, which is thought to be a completely inhospitable (不适合居住的) planet.</p></div><div class="q"><div class="stem"><span class="no">31</span>What is the text mainly about?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-31" data-ok="1">A. A newly detected gas may indicate possible existence of life on Venus.</button><button class="opt" data-q="BJ_DX_2023-31" data-ok="0">B. Scientists found the most hospitable place on Venus.</button><button class="opt" data-q="BJ_DX_2023-31" data-ok="0">C. The environment on Venus changed in favour of life.</button><button class="opt" data-q="BJ_DX_2023-31" data-ok="0">D. Phosphine formed on Venus means alien life is present.</button></div></div><div class="q"><div class="stem"><span class="no">32</span>What can we learn about phosphine from the text?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-32" data-ok="0">A. It has no smell at all.</button><button class="opt" data-q="BJ_DX_2023-32" data-ok="0">B. It only exists on Venus.</button><button class="opt" data-q="BJ_DX_2023-32" data-ok="1">C. It can be produced by microorganisms.</button><button class="opt" data-q="BJ_DX_2023-32" data-ok="0">D. It is a sign of the existence of oxygen.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What can we infer from paragraphs 3 and 4?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-33" data-ok="0">A. Various living organisms have been detected on Venus.</button><button class="opt" data-q="BJ_DX_2023-33" data-ok="0">B. The higher the cloud is above Venus, the warmer it is.</button><button class="opt" data-q="BJ_DX_2023-33" data-ok="0">C. The cloud deck is rich in phosphine.</button><button class="opt" data-q="BJ_DX_2023-33" data-ok="1">D. If life exists on Venus, it is likely in the cloud deck.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What did scientists conclude about the phosphine gas detected on Venus?</div><div class="opts"><button class="opt" data-q="BJ_DX_2023-34" data-ok="0">A. It could be formed as a result of the falling of meteorites.</button><button class="opt" data-q="BJ_DX_2023-34" data-ok="1">B. It could be a sign that there is life in Venus's clouds.</button><button class="opt" data-q="BJ_DX_2023-34" data-ok="0">C. It could be caused by volcanoes and lightning strikes.</button><button class="opt" data-q="BJ_DX_2023-34" data-ok="0">D. It proves that Venus is another hospitable planet.</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_GAPFILL"><h3>🧩 七选五 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 35–39 题）</span></h3><div class="passage"><p>Scientists visiting tiny Henderson Island in the South Pacific recently made an alarming discovery. ___35___ They calculated there were 38 million pieces of plastic. &quot;This is not an issue to ignore. We need to do something now to protect the sea,&quot; said one scientist.</p><p>Plastic waste in the sea has long been known about, but only now are we discovering the true extent of the problem. Plastic takes hundreds of years to decompose, so all the plastic ever produced still exists somewhere. Around 95% of plastics made are not recycled, and large amounts enter the sea. Currents (洋流) collect this waste in large circular systems called &quot;gyres&quot;. ___36___ The problem gets worse as plastic breaks down into very small pieces, or &quot;micro plastic&quot;. ___37___ Humans also eat these fish, and micro plastic has even been found in tap water around the world. The plastic on Henderson Island accounts for just 2 seconds' worth of global annual plastic production. That production will be three times by 2050.</p><p>___38___ While diving in Greece, young Boyan Slat noticed there was more plastic waste than fish. He decided right then to dedicate his life to solving this problem. Boyan thought, why move through the sea when the sea can move through you? So he started The Ocean Cleanup project, which places very long floating barriers in the Pacific. Currents then concentrate the waste naturally so it can be collected and recycled. He hopes to reduce the patch by 50% in just five years.</p><p>&quot;Sea plastic is a symbol of the negative effects of our lifestyle and technology,&quot; he says. &quot;___39___ Protecting the sea from plastic is a good place to start!&quot;</p><p>A. It goes unnoticed and finds its way to human bodies.<br>B. This is eaten by fish and leads to massive species loss.<br>C. To work with the currents would help collect the waste.<br>D. Our aim should be to create a new lifestyle for this century.<br>E. However, there are some young minds working to clean up the sea for future generations.<br>F. Although remote and previously untouched by humans, the island was covered in plastic waste.<br>G. One of the largest is in the Pacific Ocean, an area now known as the &quot;Great Pacific Garbage Patch&quot;.</p></div><div class="passage" style="border-left-color:#1a73e8"><strong>选项（其中两项为多余选项）：</strong><br>A. It goes unnoticed and finds its way to human bodies.<br>B. This is eaten by fish and leads to massive species loss.<br>C. To work with the currents would help collect the waste.<br>D. Our aim should be to create a new lifestyle for this century.<br>E. However, there are some young minds working to clean up the sea for future generations.<br>F. Although remote and previously untouched by humans, the island was covered in plastic waste.<br>G. One of the largest is in the Pacific Ocean, an area now known as the &quot;Great Pacific Garbage Patch&quot;.</div><div class="q"><div class="stem"><span class="no">35</span></div><div class="opts inline"><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">A</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">B</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">C</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">D</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">E</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="1">F</button><button class="opt" data-q="BJ_DX_2023-35" data-ok="0">G</button></div></div><div class="q"><div class="stem"><span class="no">36</span></div><div class="opts inline"><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">A</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">B</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">C</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">D</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">E</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="0">F</button><button class="opt" data-q="BJ_DX_2023-36" data-ok="1">G</button></div></div><div class="q"><div class="stem"><span class="no">37</span></div><div class="opts inline"><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">A</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="1">B</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">C</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">D</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">E</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">F</button><button class="opt" data-q="BJ_DX_2023-37" data-ok="0">G</button></div></div><div class="q"><div class="stem"><span class="no">38</span></div><div class="opts inline"><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">A</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">B</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">C</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">D</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="1">E</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">F</button><button class="opt" data-q="BJ_DX_2023-38" data-ok="0">G</button></div></div><div class="q"><div class="stem"><span class="no">39</span></div><div class="opts inline"><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">A</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">B</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">C</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="1">D</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">E</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">F</button><button class="opt" data-q="BJ_DX_2023-39" data-ok="0">G</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 1–10 题）</span></h3><div class="passage"><p>When I became an amputee (截肢患者) at age 29, I was forced to rethink the idea of physical perfection. My life became different, as I changed from an acceptably attractive woman to an object of pity and ___1___.</p><p>Too busy ___2___ physical pain and obvious mobility limitation, I was not aware of this change at first. But I was determined to ___3___ my work and life as well as before, feeling good about the progress I had made.</p><p>___4___, as I made my first trip outside the hospital, society had already assigned me a new status. Happy to be free of my limit in the hospital, I rolled through the shopping mall as a survivor. Unfortunately, I had a rude response as I discovered that others did not view me in the way I had come to view myself. All eyes were upon me, yet no one dared to make eye contact. Their efforts to ___5___ my eyes forced me to realize they saw only my missing legs.</p><p>While I sat thinking about what had happened, a small girl came up to me. She stared with unembarrassed ___6___ at the empty pants. Finding nothing there, she looked up at me with a puzzled look, she childishly asked, &quot;Lady, where did your legs go?&quot;</p><p>I explained that my legs had been sick. Since my legs hadn't been strong and healthy like hers, the doctors had to ___7___ them. With her head upwards, she asked, &quot;Did they go to 'Leg Heaven'?&quot;</p><p>That incident made me think about how ___8___ children and adults react to the unknown. To a child, an odd appearance is an interesting curiosity and ___9___ learning experience while adults often view the same thing with fear and horror.</p><p>To fulfill the wholeness of my mind and spirit, I now smile warmly, make eye contact, and speak in a confident manner. By using a ___10___ approach, I attempt to enlighten society about the fact that having a not-so-perfect body doesn't mean having a poor quality of life.</p></div><div class="q"><div class="stem"><span class="no">1</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-1" data-ok="0">A. comfort</button><button class="opt" data-q="BJ_DX_2023-1" data-ok="1">B. fear</button><button class="opt" data-q="BJ_DX_2023-1" data-ok="0">C. hatred</button><button class="opt" data-q="BJ_DX_2023-1" data-ok="0">D. sadness</button></div></div><div class="q"><div class="stem"><span class="no">2</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-2" data-ok="0">A. crying with</button><button class="opt" data-q="BJ_DX_2023-2" data-ok="0">B. figuring out</button><button class="opt" data-q="BJ_DX_2023-2" data-ok="0">C. holding back</button><button class="opt" data-q="BJ_DX_2023-2" data-ok="1">D. dealing with</button></div></div><div class="q"><div class="stem"><span class="no">3</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-3" data-ok="0">A. balance</button><button class="opt" data-q="BJ_DX_2023-3" data-ok="0">B. quit</button><button class="opt" data-q="BJ_DX_2023-3" data-ok="1">C. manage</button><button class="opt" data-q="BJ_DX_2023-3" data-ok="0">D. overcome</button></div></div><div class="q"><div class="stem"><span class="no">4</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-4" data-ok="0">A. Instead</button><button class="opt" data-q="BJ_DX_2023-4" data-ok="0">B. Moreover</button><button class="opt" data-q="BJ_DX_2023-4" data-ok="1">C. However</button><button class="opt" data-q="BJ_DX_2023-4" data-ok="0">D. Therefore</button></div></div><div class="q"><div class="stem"><span class="no">5</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-5" data-ok="0">A. turn</button><button class="opt" data-q="BJ_DX_2023-5" data-ok="0">B. hold</button><button class="opt" data-q="BJ_DX_2023-5" data-ok="0">C. catch</button><button class="opt" data-q="BJ_DX_2023-5" data-ok="1">D. avoid</button></div></div><div class="q"><div class="stem"><span class="no">6</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-6" data-ok="1">A. curiosity</button><button class="opt" data-q="BJ_DX_2023-6" data-ok="0">B. determination</button><button class="opt" data-q="BJ_DX_2023-6" data-ok="0">C. enthusiasm</button><button class="opt" data-q="BJ_DX_2023-6" data-ok="0">D. satisfaction</button></div></div><div class="q"><div class="stem"><span class="no">7</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-7" data-ok="0">A. lose</button><button class="opt" data-q="BJ_DX_2023-7" data-ok="0">B. adjust</button><button class="opt" data-q="BJ_DX_2023-7" data-ok="1">C. remove</button><button class="opt" data-q="BJ_DX_2023-7" data-ok="0">D. stretch</button></div></div><div class="q"><div class="stem"><span class="no">8</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-8" data-ok="1">A. differently</button><button class="opt" data-q="BJ_DX_2023-8" data-ok="0">B. positively</button><button class="opt" data-q="BJ_DX_2023-8" data-ok="0">C. strangely</button><button class="opt" data-q="BJ_DX_2023-8" data-ok="0">D. sympathetically</button></div></div><div class="q"><div class="stem"><span class="no">9</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-9" data-ok="0">A. painful</button><button class="opt" data-q="BJ_DX_2023-9" data-ok="1">B. potential</button><button class="opt" data-q="BJ_DX_2023-9" data-ok="0">C. similar</button><button class="opt" data-q="BJ_DX_2023-9" data-ok="0">D. common</button></div></div><div class="q"><div class="stem"><span class="no">10</span></div><div class="opts"><button class="opt" data-q="BJ_DX_2023-10" data-ok="0">A. creative</button><button class="opt" data-q="BJ_DX_2023-10" data-ok="0">B. flexible</button><button class="opt" data-q="BJ_DX_2023-10" data-ok="1">C. positive</button><button class="opt" data-q="BJ_DX_2023-10" data-ok="0">D. scientific</button></div></div></div>
+<div class="qsec" id="sec-BJ_DX_2023_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 11–20 题）</span></h3><div class="passage"><p>In daily life, body language plays an important part in communication. By watching body language, we can learn a lot about ___1___ people are thinking. Just like the words we use, body language also varies from culture to culture. The important thing is that body language should be ___2___ (appropriate) used. For example, making eye contact in some countries is a way ___3___ (display) interest. In other countries, by contrast, not all eye contact is approved of.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="BJ_DX_2023_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="what">
+        <span class="gno">11</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：what</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="appropriately">
+        <span class="gno">12</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：appropriately</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="to display">
+        <span class="gno">13</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：to display</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="is related">
+        <span class="gno">14</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：is related</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="makes">
+        <span class="gno">15</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：makes</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="for">
+        <span class="gno">16</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：for</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="coming">
+        <span class="gno">17</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：coming</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="Founded">
+        <span class="gno">18</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：Founded</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="various">
+        <span class="gno">19</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：various</span>
+      </div><div class="gap-row" data-gap="BJ_DX_2023_GRAMMAR" data-ans="which">
+        <span class="gno">20</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_DX_2023_GRAMMAR" style="display:none">参考答案：which</span>
+      </div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

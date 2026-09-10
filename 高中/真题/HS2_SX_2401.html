@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年1月 绍兴期末 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年1月 绍兴期末高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 42 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年1月 绍兴期末</h1>
+  <p>2024 年真题 · 共 42 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_R4h0u3z">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_Ry8zr3f">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_R1iogb3x">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_R17yfs10">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_SX_2401_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_SX_2401_R4h0u3z"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>‏A project called “I Am A Scientist” is giving middle and high school students the opportunity to interact with modem-day researchers. Below are stories from some of the scientists who are involved in the program.<br>‏Noor Al-Alusi, Epidemiologist（流行病学家）<br>‏“I have a black belt in Taekwondo（跆拳道）. I am driven by a deep desire to help others. I believe that all people have a fundamental right to health care.”<br>‏Her work: During the Zika epidemic, Al-Alusi met with the communities that had been hardest hit by the virus, using data and mathematical models to keep them safe and healthy.<br>‏Background: Al-Alusi was born in California but her parents emigrated from Iraq. This experience provided her with an understanding of the health needs of the immigrant community.<br>‏Ryoji Amamoto, Neurobiologist（神经生物学家）<br>‏“I’m a huge sports fan. I've traveled to more than 40 countries. I'm a licensed scuba diver but a terrible swimmer. I hated science in high school.”<br>‏His work: Amamoto studies the tiny but amazing brains of animals that have a superpower-the ability to regenerate. He learns what factors help these special brains regrow, so that we can try to treat diseases like Parkinson's.<br>‏Background: Amamoto lived in Japan until the age of eight, when his family moved to Chicago. He had to overcome major language barriers which saw him shift between speaking English at school and Japanese at home.<br>‏Yamicia Connor, Physician Scientist<br>‏“I once competed in a robot competition. I love Beyonce. I love cooking. I'm a doctor who studies ways to improve women's health.”<br>‏Her work: Connor is a doctor at a hospital in Boston where she studies cancer cells in a lab using microscopes and computers, but she also works directly with patients who are undergoing tests for new cancer treatments.<br>‏Background: Growing up in Florida, Connor was a serious kid who stressed about the little things. She was into her schoolwork and loved to put on plays with her friends in which she would organize the whole thing and assign everyone a role.</p></div><div class="q"><div class="stem"><span class="no">21</span>What can the students know about the scientists through the program?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-21" data-ok="0">A. Their education experience.</button><button class="opt" data-q="HS2_SX_2401-21" data-ok="0">B. Their gender and religion.</button><button class="opt" data-q="HS2_SX_2401-21" data-ok="1">C. Their personal interests.</button><button class="opt" data-q="HS2_SX_2401-21" data-ok="0">D. Their career planning</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What is Noor Al-Alusi's job?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-22" data-ok="0">A. Studying amazing brains which can regrow.</button><button class="opt" data-q="HS2_SX_2401-22" data-ok="1">B. Using data and mathematical models to fight against viruses.</button><button class="opt" data-q="HS2_SX_2401-22" data-ok="0">C. Understanding the health needs of the immigrant community.</button><button class="opt" data-q="HS2_SX_2401-22" data-ok="0">D. Working with patients who are undergoing tests for new cancer treatments.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Where is the passage probably from?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-23" data-ok="1">A. A magazine.</button><button class="opt" data-q="HS2_SX_2401-23" data-ok="0">B. Award words.</button><button class="opt" data-q="HS2_SX_2401-23" data-ok="0">C. A science paper.</button><button class="opt" data-q="HS2_SX_2401-23" data-ok="0">D. A health website.</button></div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_Ry8zr3f"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>‏It is difficult to name a female architect more iconic than Zaha Hadid, whose name can be translated from Arabic as glorious. She passed away five years ago at the age of 65, but the impact she has left on the world of architecture is profound.<br>‏Hadid was born into an upper-class Iraqi family in 1950. At the very beginning, she wanted to become a mathematician and studied science at the American University of Beirut, But at some point she realized that she preferred shapes to numbers. And she turned her concentration to architecture and went to London where she met the famous Dutch architect Rem Koolhaas.<br>‏“There are 360 degrees, so why stick to one?” Hadid once said. Despite her abundance of amazing ideas, before the beginning of the 90s, not a single building based on her blueprints had been built. Her highly expressive style, while initially criticized and believed to be crazy, is now regarded as pioneering work. Her striking contemporary architecture, inspired by natural landforms, has graced the skylines of major metropolitan cities.<br>‏“Women are always being told, ‘you're not going to make it; It's too difficult. You can't do that Don't enter this competition; You'll never win it’” Hadid said. &quot;They need confidence in themselves and people around them for support.&quot;<br>‏Never one to be boxed in by conventions, Hadid proved society wrong. She received her first prize, the “Gold Medal Architectural Design” for her British Architecture in 1982. From then on, the awards kept rolling in. But the true triumph for Hadid came in 2004. Her project for the London Olympics Aquatic Center won her the Pritzker Architecture Prize. She became the first woman and first Muslim to earn the award, making a name for herself and paving the way for female architects.<br>‏Hadid's genius lives on in the array of many other spectacular buildings she has left behind in the world. Among them are the Guangzhou Opera House, the Beijing Daxing International Airport, as well as the Al Wakrah Stadium in Qatar where the 2022 FIFA World Cup will be held.<br>‏Hadid may be gone, but her global influence on a new generation of female architects is here to stay.</p></div><div class="q"><div class="stem"><span class="no">24</span>What made Hadid quit science to learn architecture?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-24" data-ok="0">A. Her talent in architecture.</button><button class="opt" data-q="HS2_SX_2401-24" data-ok="1">B. Her interest in architecture.</button><button class="opt" data-q="HS2_SX_2401-24" data-ok="0">C. Her difficulty in learning science.</button><button class="opt" data-q="HS2_SX_2401-24" data-ok="0">D. Her encounter with Rem Koolhaas.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What can we learn about Hadid's works?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-25" data-ok="0">A. Her architecture was inspired by mathematics</button><button class="opt" data-q="HS2_SX_2401-25" data-ok="0">B. Her British Architecture won her the Pritzker Architecture Prize.</button><button class="opt" data-q="HS2_SX_2401-25" data-ok="1">C. Her architecture style was too bold to be accepted at the very beginning.</button><button class="opt" data-q="HS2_SX_2401-25" data-ok="0">D. Her works can only be found in European countries and the Middle East.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>What does paragraph 4 mainly about?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-26" data-ok="0">A. The talk between Hadid and her colleague.</button><button class="opt" data-q="HS2_SX_2401-26" data-ok="0">B. The reason why women fail to be architects.</button><button class="opt" data-q="HS2_SX_2401-26" data-ok="1">C. The prejudice from society against women.</button><button class="opt" data-q="HS2_SX_2401-26" data-ok="0">D. The difficulty Hadid faced being an architect.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What is the most profound impact Hadid has left on the world?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-27" data-ok="0">A. She formed a unique style.</button><button class="opt" data-q="HS2_SX_2401-27" data-ok="0">B. She broke away from the convention.</button><button class="opt" data-q="HS2_SX_2401-27" data-ok="0">C. She received various architecture awards</button><button class="opt" data-q="HS2_SX_2401-27" data-ok="1">D. She encouraged other women architects.</button></div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_R1iogb3x"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>‏The pandemic has affected nearly all aspects of modern life, from the clothes we wear to the food we eat There is one thing, however, that has remained almost unchanged: the emojis we send<br>‏According to data from the Unicode Consortium（统一码联盟）, nine of the 10 most-used emojis from 2019 also ranked among the top 10 this year. The tears of joy emoji ranked No.1, despite members of Gen Z deeming it uncool.<br>‏“It speaks to how many people use emojis. If emojis were a purely Gen Z thing, then you wouldn't see it so highly ranked,” said Alexander Robertson, an emoji researcher at Google. “Because of the large number of people using emojis, even if one group thinks something is lame, they have to be a really big group to affect these statistics.”<br>‏And it makes sense that Gen Z would think that certain emojis aren't fashionable. It's part of the “teenager experience of creating a sense of subculture where there's a right way and a wrong way of behaving.” Plus, there is a range of laughter that can be expressed: There's light chuckling. There's acknowledgement laughter, which is just a marker of empathy. Using emojis, such as the skull face （“I'm dead”） or crying face （ uncontrollable tears of laughter）, can help to illustrate that range.<br>‏“It basically indicates that we have what we need to communicate a broad range of expression, or even very specific concepts,” Mr Robertson said. “You don't necessarily need a Covid emoji.”<br>‏“We did see a rise in the use of the virus emoji. But it wasn't made remotely into the most-commonly used ones because we still had plenty to laugh about and plenty to cry about, whether it was because of the pandemic or not,” said Lauren Gawne, a senior lecturer in linguistic at La Trobe University in Melbourne, Australia.<br>‏“Even in the midst of this massive global pandemic that preoccupied so much of our time,” She added. “We still spent a lot of time wishing each other happy birthday or checking or laughing about some new and unexpected elements of this slow-burning weirdness.”</p></div><div class="q"><div class="stem"><span class="no">28</span>Why does the tears of joy emoji ranked No.1 despite the dislike from the Z generation?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-28" data-ok="0">A. The emoji is a purely Z generation thing.</button><button class="opt" data-q="HS2_SX_2401-28" data-ok="0">B. The Z generation are too young to influence the rank.</button><button class="opt" data-q="HS2_SX_2401-28" data-ok="0">C. Though they dislike it, the Z generation vote for it ultimately.</button><button class="opt" data-q="HS2_SX_2401-28" data-ok="1">D. The Z generation take up a very small portion in emoji users.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What does the underlined “it” in paragraph 6 refer to?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-29" data-ok="1">A. the virus emoji</button><button class="opt" data-q="HS2_SX_2401-29" data-ok="0">B. a Covid emoji</button><button class="opt" data-q="HS2_SX_2401-29" data-ok="0">C. the use of the virus emoji</button><button class="opt" data-q="HS2_SX_2401-29" data-ok="0">D. the rise in the use of the virus emoji</button></div></div><div class="q"><div class="stem"><span class="no">30</span>Why wasn't the virus emoji popular according to Lauren Gawne?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-30" data-ok="0">A. The massive global pandemic has come to an end.</button><button class="opt" data-q="HS2_SX_2401-30" data-ok="1">B. The pandemic has little influence on people's daily life.</button><button class="opt" data-q="HS2_SX_2401-30" data-ok="0">C. We have a broad range of expression for communication.</button><button class="opt" data-q="HS2_SX_2401-30" data-ok="0">D. Some new and useful emojis are created to replace the virus emoji.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>What is probably the best title for the passage?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-31" data-ok="0">A. The Pandemic and the Emoji.</button><button class="opt" data-q="HS2_SX_2401-31" data-ok="0">B. Gen Z, the Emoji Generation.</button><button class="opt" data-q="HS2_SX_2401-31" data-ok="1">C. The Emoji of the Year.</button><button class="opt" data-q="HS2_SX_2401-31" data-ok="0">D. The Rise of Virus Emoji</button></div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_R17yfs10"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>‏This question has fascinated behavioural scientists for decades: why do we give money to charity?<br>‏The explanations for charitable giving fall into three broad categories, from the purely altruisic （利他的）— I donate because I value the social good done by the charity. The “impurely” altruistic— I donate because I extract value from knowing I contribute to the social good for the charity. And the not-at-all altruistic— I donate because I want to show off to potential mates how rich I am<br>‏But are these motives strong enough to enable people to donate as much as they would want to? Most people support charities in one way or another, but often we struggle to make donations as often as we think we should. Although many people would like to leave a gift to charity in their will, they forget about it when the time comes<br>‏Many people are also aware that they should donate to the causes that have the highest impact, but facts and figures are less attractive than narratives. In a series of experiments, it was found that people are much more responsive to charitable pleas that feature a single, identifiable beneficiary（受益者）, than they are to statistical information about the scale of the problem being faced. When it comes to charitable giving, we are often ruled by our hearts and not our heads.<br>‏The good news is that charitable giving is contagious—seeing others give makes an individual more likely to give and gentle encouragement from an important person in your life can also make a big difference to your donation decisions— more than quadrupling them in our recent study. Habit also plays a part— in three recent experiments those who volunteered before were more likely to do donate their time than those who had not volunteered before.<br>‏In summary, behavioural science identifies a range of factors that influence our donations, and can help us to keep giving in the longer term. This is great news not just for charities, but also for donors.</p></div><div class="q"><div class="stem"><span class="no">32</span>What can we learn about people who do charitable giving?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-32" data-ok="0">A. Most people support charity as often as they think they should.</button><button class="opt" data-q="HS2_SX_2401-32" data-ok="0">B. Some people don't want to leave a gift to charity until the time comes.</button><button class="opt" data-q="HS2_SX_2401-32" data-ok="0">C. Those who donate because they can gain an advantage are purely altruistic.</button><button class="opt" data-q="HS2_SX_2401-32" data-ok="1">D. Some people send money to charity simply to tell others they are wealthy.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>In which way will people donate more willingly?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-33" data-ok="0">A. Not revealing the names of the donors.</button><button class="opt" data-q="HS2_SX_2401-33" data-ok="0">B. Showing figures about the seriousness of the problem.</button><button class="opt" data-q="HS2_SX_2401-33" data-ok="1">C. Telling stories that feature a single, recognizable beneficiary.</button><button class="opt" data-q="HS2_SX_2401-33" data-ok="0">D. Reminding people to write down what to donate in the will in advance.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What does the underlined sentence in paragraph 5 mean?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-34" data-ok="1">A. People will learn from others and follow the suit.</button><button class="opt" data-q="HS2_SX_2401-34" data-ok="0">B. Many people are familiar with charitable giving.</button><button class="opt" data-q="HS2_SX_2401-34" data-ok="0">C. Charitable giving helps the beneficiary in all aspects.</button><button class="opt" data-q="HS2_SX_2401-34" data-ok="0">D. Charitable giving can bring a lot of benefits to donors.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>What is the writing purpose of the passage?</div><div class="opts"><button class="opt" data-q="HS2_SX_2401-35" data-ok="0">A. To persuade more people to donate.</button><button class="opt" data-q="HS2_SX_2401-35" data-ok="1">B. To explain the science behind why people donate.</button><button class="opt" data-q="HS2_SX_2401-35" data-ok="0">C. To criticize some false charitable giving behaviours.</button><button class="opt" data-q="HS2_SX_2401-35" data-ok="0">D. To explore approaches to making people donate more.</button></div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>An Urban Farmer's Garden of Eden<br>‏Ivy Lawrence-Walls didn't set out to choose farming. But it chose her. She grew up on a five-acre farm in Houston and credits many 41______ life lessons to her childhood. She remembers observing a bird build a nest as an inquisitive seven-year-old. She learned 42______ as the nest gradually grew bigger overtime<br>‏She didn’t know then that many of those childhood lessons would be 43______ to her life now as a full-time farmer and enterpreneur. Now at 27, she has 44______ the farm into a farm and vegetable garden 45______ creating sustainable, healthy food access for neighborhood communities<br>‏The garden grows carrots, cabbage, pumpkin, peppers, and delivers for free to local residents. It also hosts various plant pop-up events at local schools to 46______ the next generation of farmers<br>‏“Starting the farm in the early stages of the pandemic was a leap of 47______,” said Lawrence-Walls. Now her daily 48______ is not working in the hospital but trading in her lab coat like a doctor to produce food full-time. 49______, she is still 50______ in public health. “Food is public health and we hope to 51______ some of the issues that we do face in the neighborhood through food and community wellness, green spaces, and mental health awareness.&quot; she stressed.<br>‏Lawrence-Walls said her biggest challenge 52______ from her nine-to-five to a full-time business owner was 53______ the news to her mom, who thought she was crazy to leave her corporate job to dig holes. Additionally, she had to mentally move past the 54______ by which success traditionally gets defined in society. “It took a lot for me to realize that, yes, I am digging holes. Yes, I am dirty 90 percent of the time, but I'm happy and realizing that this work is 55______” she said frankly.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-41" data-ok="0">A. distinct</button><button class="opt" data-q="HS2_SX_2401-41" data-ok="1">B. essential</button><button class="opt" data-q="HS2_SX_2401-41" data-ok="0">C. internal</button><button class="opt" data-q="HS2_SX_2401-41" data-ok="0">D. enormous</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-42" data-ok="1">A. patience</button><button class="opt" data-q="HS2_SX_2401-42" data-ok="0">B. obligation</button><button class="opt" data-q="HS2_SX_2401-42" data-ok="0">C. devotion</button><button class="opt" data-q="HS2_SX_2401-42" data-ok="0">D. passion</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-43" data-ok="0">A. committed</button><button class="opt" data-q="HS2_SX_2401-43" data-ok="0">B. exposed</button><button class="opt" data-q="HS2_SX_2401-43" data-ok="1">C. employed</button><button class="opt" data-q="HS2_SX_2401-43" data-ok="0">D. adapted</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-44" data-ok="0">A. linked</button><button class="opt" data-q="HS2_SX_2401-44" data-ok="0">B. persuaded</button><button class="opt" data-q="HS2_SX_2401-44" data-ok="0">C. integrated</button><button class="opt" data-q="HS2_SX_2401-44" data-ok="1">D. expanded</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-45" data-ok="1">A. engaged in</button><button class="opt" data-q="HS2_SX_2401-45" data-ok="0">B. comprised of</button><button class="opt" data-q="HS2_SX_2401-45" data-ok="0">C. gifted in</button><button class="opt" data-q="HS2_SX_2401-45" data-ok="0">D. combined with</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-46" data-ok="0">A. tailor</button><button class="opt" data-q="HS2_SX_2401-46" data-ok="1">B. motivate</button><button class="opt" data-q="HS2_SX_2401-46" data-ok="0">C. pursue</button><button class="opt" data-q="HS2_SX_2401-46" data-ok="0">D. encounter</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-47" data-ok="1">A. intention</button><button class="opt" data-q="HS2_SX_2401-47" data-ok="0">B. hesitation</button><button class="opt" data-q="HS2_SX_2401-47" data-ok="0">C. resistance</button><button class="opt" data-q="HS2_SX_2401-47" data-ok="0">D. security</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-48" data-ok="0">A. operation</button><button class="opt" data-q="HS2_SX_2401-48" data-ok="1">B. routine</button><button class="opt" data-q="HS2_SX_2401-48" data-ok="0">C. exercise</button><button class="opt" data-q="HS2_SX_2401-48" data-ok="0">D. supply</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-49" data-ok="0">A. Therefore</button><button class="opt" data-q="HS2_SX_2401-49" data-ok="0">B. Afterwards</button><button class="opt" data-q="HS2_SX_2401-49" data-ok="1">C. Nevertheless</button><button class="opt" data-q="HS2_SX_2401-49" data-ok="0">D. Otherwise</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-50" data-ok="0">A. occupied</button><button class="opt" data-q="HS2_SX_2401-50" data-ok="1">B. involved</button><button class="opt" data-q="HS2_SX_2401-50" data-ok="0">C. permitted</button><button class="opt" data-q="HS2_SX_2401-50" data-ok="0">D. stuck</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-51" data-ok="1">A. tackle</button><button class="opt" data-q="HS2_SX_2401-51" data-ok="0">B. detect</button><button class="opt" data-q="HS2_SX_2401-51" data-ok="0">C. clarify</button><button class="opt" data-q="HS2_SX_2401-51" data-ok="0">D. distinguish</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-52" data-ok="0">A. ceasing</button><button class="opt" data-q="HS2_SX_2401-52" data-ok="0">B. expanding</button><button class="opt" data-q="HS2_SX_2401-52" data-ok="0">C. fleeing</button><button class="opt" data-q="HS2_SX_2401-52" data-ok="1">D. switching</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-53" data-ok="0">A. distracting</button><button class="opt" data-q="HS2_SX_2401-53" data-ok="0">B. evaluating</button><button class="opt" data-q="HS2_SX_2401-53" data-ok="1">C. breaking</button><button class="opt" data-q="HS2_SX_2401-53" data-ok="0">D. citing</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-54" data-ok="0">A. assumption</button><button class="opt" data-q="HS2_SX_2401-54" data-ok="0">B. conclusion</button><button class="opt" data-q="HS2_SX_2401-54" data-ok="0">C. forecast</button><button class="opt" data-q="HS2_SX_2401-54" data-ok="1">D. assessment</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_SX_2401-55" data-ok="0">A. amusing</button><button class="opt" data-q="HS2_SX_2401-55" data-ok="0">B. secure</button><button class="opt" data-q="HS2_SX_2401-55" data-ok="1">C. rewarding</button><button class="opt" data-q="HS2_SX_2401-55" data-ok="0">D. intense</button></div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>China will establish a new batch of national parks this year amid its efforts of accelerating the construction of its national park and botanical garden systems. The new parks 56______ (include) Huanghekou, Qianjiangyuan-Baishanzu and Kalamayli will be built 57______ a steady and orderly manner. China's national parks are specific land or sea areas 58______ main purpose is to preserve the nationally representative natural ecosystems of the country and realize the 59______ (science) protection and rational use of natural resources.<br>In 2021, China established the first batch of national parks, with 60______ area of 230,000 square km protected land. These parks are home to nearly 30 percent of the key terrestrial wildlife species found in the country. Since the establishment of the first batch of national parks, more than 390 mining sites 61______ (close). The Sanjiangyuan park realized the full protection of the source of the Yangtze, Yellow and Lancang rivers and the Tibetan antelope population has 62______ (eventual) recovered to over 70,000. In the Giant Panda National Park, more than 70 percent of wild pandas are under good protection.<br>A National Park Law is being made and China 63______ (adopt) a more advanced park management system, increase the 64______ (apply) of new technologies, build a world-class research monitoring platform, and 65______ (strong) national park management capabilities in the near future.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_SX_2401_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_SX_2401_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_SX_2401_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_SX_2401_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>‏假如你是李华，与你校结对的美国布兰登中学（Brandon Hall School）将于下周到访你校进行为期两周的交流学习，你校正在招募能接待到访美国学生住家的学生志愿者。你有意申请，请给负责教师写一份申请书，内容包括： 1.家庭情况介绍； 2.申请理由； 3.希望选上。 1.词数80左右； 2.可适当增加细节，以使行文连贯。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_SX_2401_W67"><h3>📝 读后续写</h3><div class="passage"><p>Armed with two over-packed suitcases, we arrived at the airport just in time for my flight. &quot;Well, here we are, the airport,&quot; my sister said with a sigh. As I watched her unload my luggage, I could see the sadness in her eyes. This was not easy on her either. We had both been dreading（害怕）this moment for the past week. One last hug and a final good-bye and I would be on my way to a new life abroad, leaving my beloved sister behind.<br>All my life I had loved airports. To me they were some kind of magic gateway to the world, a place from which to start great holidays and adventures. But today it seemed like a cold and heartless place. I looked at my sister and even though her eyes were filled with tears, she was trying to keep a brave face. &quot;You'd better go or you'll miss your flight,&quot; she said.<br>&quot;I'll miss you,&quot; I replied, and with those last words I was off. As promised, I did not look back, but by the time I reached the customs office I was sobbing（啜泣）. &quot;Cheer up, love,&quot; the tall customs officer said with a smile. &quot;It's not the end of the world, you know.&quot; But to me it was the end of the world, as I had known it.<br>While boarding the plane I was still crying. I did not have the energy to put my bag in the overhead locker, so I stuffed it on the empty seat next to mine. As I settled into my chair, a feeling of sadness overwhelmed me. I felt like my best friend had just been taken away from me.<br>Growing up, my sister and I would do everything together. Born barely fifteen months apart we not only looked alike, we were alike. Whenever one of us needed something, the other one would come along. When the time came for us to go to college, we also went together. But now that our college days were over and I was off to a foreign country, all I had left were my memories.</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

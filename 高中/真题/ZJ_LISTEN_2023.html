@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2023年1月 浙江卷 · 听力真题 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2023年1月 浙江卷 · 听力真题高考英语真题在线练习：听力理解，共 20 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2023年1月 浙江卷 · 听力真题</h1>
+  <p>2023 年真题 · 共 20 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">🎧 听力理解 20</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-ZJ_LISTEN_2023_LISTEN">🎧 听力理解</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-ZJ_LISTEN_2023_LISTEN"><h3>🎧 听力理解 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 1–20 题）</span></h3><div class="tools"><button class="btn" data-toggle="p_ZJ_LISTEN_2023_LISTEN">显示听力原文</button></div><div class="essay" id="p_ZJ_LISTEN_2023_LISTEN">Text 1
+W: Excuse me, I ordered a chicken sandwich about twenty minutes ago. I haven't received it yet.
+M: I apologize for the delay. The kitchen is a bit backed up. Your order should be out within the next five minutes.
+
+Text 2
+M: Do you know if the post office is open on Sundays?
+W: I'm not sure. I think it opens at noon and closes at five.
+M: That's helpful. Thanks.
+
+Text 3
+M: Mom, I'm thinking of trying out for the school play. Do you think I should?
+W: Absolutely! You were great in the drama class last year. This could be an excellent opportunity for you to develop your confidence.
+M: You really think so? I'm a little nervous.
+W: I know you are, but try not to focus on the nerves. Think about how much fun it'll be to perform on stage.
+
+Text 4
+W: We just got the project deadline moved up by two weeks.
+M: That's stressful. Do you think we can make it?
+W: We'll have to work overtime and maybe bring in an extra team member. But yes, I think we can do it.
+
+Text 5
+M: The forecast says it might snow this weekend. Are you still planning to drive up to the cabin?
+W: Yes, but I'll check the road conditions first. If the roads are icy, I'll take the train instead.
+
+Text 6
+M: Hi, welcome back! I haven't seen you in a while.
+W: Yes, it's been a few months. I moved to a new neighbourhood and found a gym closer to home, but I missed the classes here, so I'm back.
+M: That's great to hear! Have there been any changes in your fitness goals since we last spoke?
+W: Actually, yes. I've been dealing with some lower back pain, so I need to focus on strengthening exercises rather than cardio for now.
+M: Got it. We have a new instructor who specializes in rehabilitation exercises. I'll make sure to introduce you.
+W: That would be wonderful, thank you.
+
+Text 7
+W: I just read that the city is launching a new bike-share program next month.
+M: I heard about that too. They're placing stations every half mile throughout the city.
+W: And the pricing is really reasonable – just one dollar an hour or five dollars for a full day.
+M: Great for tourists and commuters alike. Do you think you'll use it?
+W: Definitely for short trips. But for longer distances, I'd still prefer my own bike.
+M: Same here. But it's a great initiative for reducing traffic congestion.
+
+Text 8
+W: I can't believe the game last night. Did you watch it?
+M: Of course! I was on the edge of my seat in the final quarter.
+W: Me too. I thought our team was definitely going to lose when they were ten points behind with three minutes left.
+M: But then Johnson made that incredible three-pointer and the crowd went wild.
+W: And then Miller's game-winning shot with just two seconds left – I nearly screamed!
+M: It was definitely one of the best games this season. I hope they keep up this performance in the play-offs.
+
+Text 9
+M: I heard you were in an accident last week. Are you alright?
+W: Yes, I'm fine now, thanks. A car ran a red light and hit the side of my vehicle.
+M: That must have been frightening. Was anyone else hurt?
+W: No, thankfully. The other driver got out and immediately checked on me. He was very apologetic.
+M: What happened with the police?
+W: They came quickly and filed a report. My car had some damage, but nothing too serious. Insurance should cover most of it.
+M: That's a relief. Have you recovered from the shock?
+W: Mostly yes. I'm still a little nervous about driving, but my husband has been very supportive.
+
+Text 10
+W: Hello, I'm calling to enquire about the summer photography workshop you're offering.
+M: Hello! Yes, we have a wonderful program this year. It runs for two weeks in July.
+W: What level is it aimed at? I've been taking photos for about two years, but I'm self-taught.
+M: That's perfect. It's aimed at intermediate learners – people who know the basics but want to take their skills to the next level.
+W: Great. What does the program cover?
+M: The first week focuses on technical skills like lighting, composition, and editing software. The second week is more creative – we take field trips to interesting locations and you'll work on a personal project.
+W: That sounds wonderful. How many students are there in each session?
+M: We keep the groups small – just twelve students per session – so you get a lot of personal attention from the instructor.
+W: And how much does it cost?
+M: The full two-week course is eight hundred dollars, which includes all materials and a printed portfolio at the end.
+W: That seems reasonable. I'd like to sign up. What's the next step?
+M: I'll send you an email with the registration form. Can I have your email address?</div><div class="q"><div class="stem"><span class="no">1</span>Why hasn't the woman received her order?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-1" data-ok="0">A. The restaurant ran out of chicken</button><button class="opt" data-q="ZJ_LISTEN_2023-1" data-ok="0">B. She ordered the wrong item</button><button class="opt" data-q="ZJ_LISTEN_2023-1" data-ok="1">C. The kitchen is backed up</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 1 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">2</span>What does the woman say about the post office on Sundays?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-2" data-ok="0">A. It is closed all day</button><button class="opt" data-q="ZJ_LISTEN_2023-2" data-ok="1">B. It opens at noon and closes at five</button><button class="opt" data-q="ZJ_LISTEN_2023-2" data-ok="0">C. It opens at nine in the morning</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 2 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">3</span>What does the mother think about the boy trying out for the school play?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-3" data-ok="1">A. She fully supports the idea</button><button class="opt" data-q="ZJ_LISTEN_2023-3" data-ok="0">B. She thinks he should wait until next year</button><button class="opt" data-q="ZJ_LISTEN_2023-3" data-ok="0">C. She is worried he will be too nervous</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 3 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">4</span>How will the team meet the new project deadline?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-4" data-ok="0">A. By reducing the scope of work</button><button class="opt" data-q="ZJ_LISTEN_2023-4" data-ok="0">B. By using better software</button><button class="opt" data-q="ZJ_LISTEN_2023-4" data-ok="1">C. By working overtime and adding a team member</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 4 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">5</span>What will the woman do if the roads are icy?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-5" data-ok="0">A. Cancel the trip</button><button class="opt" data-q="ZJ_LISTEN_2023-5" data-ok="1">B. Take the train</button><button class="opt" data-q="ZJ_LISTEN_2023-5" data-ok="0">C. Drive carefully</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 5 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">6</span>Why did the woman return to this gym?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-6" data-ok="0">A. It is closer to her new home</button><button class="opt" data-q="ZJ_LISTEN_2023-6" data-ok="0">B. She didn't like the new gym</button><button class="opt" data-q="ZJ_LISTEN_2023-6" data-ok="1">C. She missed the classes here</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 6 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">7</span>What does the woman need to focus on now?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-7" data-ok="1">A. Strengthening exercises for her lower back</button><button class="opt" data-q="ZJ_LISTEN_2023-7" data-ok="0">B. Cardio training</button><button class="opt" data-q="ZJ_LISTEN_2023-7" data-ok="0">C. Weight loss exercises</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 7 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">8</span>How much does it cost to use the bike-share for a full day?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-8" data-ok="0">A. One dollar</button><button class="opt" data-q="ZJ_LISTEN_2023-8" data-ok="1">B. Five dollars</button><button class="opt" data-q="ZJ_LISTEN_2023-8" data-ok="0">C. Ten dollars</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 8 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">9</span>For what kind of trips will the woman use the bike-share program?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-9" data-ok="0">A. Long distance trips</button><button class="opt" data-q="ZJ_LISTEN_2023-9" data-ok="1">B. Short trips</button><button class="opt" data-q="ZJ_LISTEN_2023-9" data-ok="0">C. All her trips</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 9 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">10</span>When did the team make a comeback in the game?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-10" data-ok="1">A. When they were ten points behind with three minutes left</button><button class="opt" data-q="ZJ_LISTEN_2023-10" data-ok="0">B. In the first quarter</button><button class="opt" data-q="ZJ_LISTEN_2023-10" data-ok="0">C. At half time</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 10 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">11</span>How did the game end?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-11" data-ok="0">A. With a three-pointer by Johnson</button><button class="opt" data-q="ZJ_LISTEN_2023-11" data-ok="1">B. With Miller's shot with two seconds left</button><button class="opt" data-q="ZJ_LISTEN_2023-11" data-ok="0">C. With a free throw</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 11 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">12</span>What happened to the woman last week?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-12" data-ok="1">A. She was involved in a car accident</button><button class="opt" data-q="ZJ_LISTEN_2023-12" data-ok="0">B. She lost her driving licence</button><button class="opt" data-q="ZJ_LISTEN_2023-12" data-ok="0">C. Her car broke down</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 12 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">13</span>How did the other driver behave after the accident?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-13" data-ok="0">A. He drove away quickly</button><button class="opt" data-q="ZJ_LISTEN_2023-13" data-ok="0">B. He argued with the woman</button><button class="opt" data-q="ZJ_LISTEN_2023-13" data-ok="1">C. He was apologetic and checked on her</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 13 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">14</span>How does the woman feel about driving now?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-14" data-ok="0">A. She refuses to drive again</button><button class="opt" data-q="ZJ_LISTEN_2023-14" data-ok="1">B. She is still a little nervous</button><button class="opt" data-q="ZJ_LISTEN_2023-14" data-ok="0">C. She feels completely fine</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 14 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">15</span>What level is the photography workshop aimed at?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-15" data-ok="0">A. Complete beginners</button><button class="opt" data-q="ZJ_LISTEN_2023-15" data-ok="0">B. Advanced photographers</button><button class="opt" data-q="ZJ_LISTEN_2023-15" data-ok="1">C. Intermediate learners</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 15 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">16</span>What does the first week of the program focus on?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-16" data-ok="1">A. Technical skills like lighting and editing</button><button class="opt" data-q="ZJ_LISTEN_2023-16" data-ok="0">B. Creative projects</button><button class="opt" data-q="ZJ_LISTEN_2023-16" data-ok="0">C. Field trips to interesting locations</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 16 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">17</span>How many students are there per session?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-17" data-ok="0">A. Eight</button><button class="opt" data-q="ZJ_LISTEN_2023-17" data-ok="0">B. Ten</button><button class="opt" data-q="ZJ_LISTEN_2023-17" data-ok="1">C. Twelve</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 17 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">18</span>How much does the full two-week course cost?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-18" data-ok="0">A. Six hundred dollars</button><button class="opt" data-q="ZJ_LISTEN_2023-18" data-ok="1">B. Eight hundred dollars</button><button class="opt" data-q="ZJ_LISTEN_2023-18" data-ok="0">C. One thousand dollars</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 18 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">19</span>What is included in the course fee?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-19" data-ok="0">A. Accommodation and meals</button><button class="opt" data-q="ZJ_LISTEN_2023-19" data-ok="0">B. Flights to field trip locations</button><button class="opt" data-q="ZJ_LISTEN_2023-19" data-ok="1">C. All materials and a printed portfolio</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 19 题相关部分。</div></div><div class="q"><div class="stem"><span class="no">20</span>What is the next step for the woman to enrol?</div><div class="opts"><button class="opt" data-q="ZJ_LISTEN_2023-20" data-ok="0">A. Visit the studio in person</button><button class="opt" data-q="ZJ_LISTEN_2023-20" data-ok="1">B. Fill in a registration form sent by email</button><button class="opt" data-q="ZJ_LISTEN_2023-20" data-ok="0">C. Call back during business hours</button></div><div class="expl"><strong>解析：</strong>参见听力原文第 20 题相关部分。</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

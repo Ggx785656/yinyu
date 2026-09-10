@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025年11月 浙东北ZDB联盟 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2025年11月 浙东北ZDB联盟高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 42 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2025年11月 浙东北ZDB联盟</h1>
+  <p>2025 年真题 · 共 42 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_R1t2tazh">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_R1jeadff">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_R125gatx">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_R1ci5lcp">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_ZDB_2511_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_ZDB_2511_R1t2tazh"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>SINGAPORE ART BOOK FAIR 2025<br>EXHIBITOR APPLICATION INFO<br>The Singapore Art Book Fair (SGABF) is a yearly event celebrating contemporary art books and magazines. Founded in 2013, it is the first of its kind in Southeast Asia and has now become one of the leading art book fairs in Asia. Each year, it showcases creative works from Singaporean and international exhibitors, including artists, designers, printmakers, etc.<br>WHEN<br>·Setup Date: 29-30 October 2025 (Wed-Thu)<br>·Fair Date:31 October-2 November 2025(Fri-Sun)<br>·Application Deadline:20 June 2025(Fri), 11:59 pm<br>BOOTH OPTIONS &amp; PRICES<br>All prices in SGD.<br>Option 180 with Table = $492.00<br>·Floor space:180*150 cm<br>·Wall space:180(L)*200(H) cm<br>·Table size:180*60 cm<br>·1 Table+1 Chair<br>Option 180 without Table = $453.00<br>·Floor space:180*150 cm<br>·Wall space:180(L)*200(H)cm<br>·1 Chair<br>Option 240 with Table=$690.00<br>·Floor space:240*150cm<br>·Wall space:240(L)*200(H) cm<br>·Table size:120*60cm<br>·2 Tables+2 chairs<br>Option 240 without Table=$651.00<br>·Floor space:240*150cm<br>·Wall space:240(L)*200(H) cm<br>·2 chairs<br>Manpower must be arranged and provided at the exhibitors’ own cost. exhibitors may present &amp; sell items such as T-shirts, stickers, CDs, etc. However, SGABF requires at least 70% of items presented at each exhibitor’s table to be books/ publications. For more information, please visit our FAQ.</p></div><div class="q"><div class="stem"><span class="no">21</span>What is the main purpose of SGABF?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-21" data-ok="0">A. To celebrate traditional art forms.</button><button class="opt" data-q="HS2_ZDB_2511-21" data-ok="0">B. To host international art competitions.</button><button class="opt" data-q="HS2_ZDB_2511-21" data-ok="0">C. To provide workshops on art creation.</button><button class="opt" data-q="HS2_ZDB_2511-21" data-ok="1">D. To honor modern art books and magazines.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What should one pay for a booth with two tables and two chairs?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-22" data-ok="1">A. $690.00.</button><button class="opt" data-q="HS2_ZDB_2511-22" data-ok="0">B. $651.00.</button><button class="opt" data-q="HS2_ZDB_2511-22" data-ok="0">C. $492.00.</button><button class="opt" data-q="HS2_ZDB_2511-22" data-ok="0">D. $453.00.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>What should exhibitors be aware of when attending SGABF?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-23" data-ok="0">A. Most of their items must be priced cheaply.</button><button class="opt" data-q="HS2_ZDB_2511-23" data-ok="0">B. They need to apply on 29-30 October 2025.</button><button class="opt" data-q="HS2_ZDB_2511-23" data-ok="1">C. Most of their items should be books or publications.</button><button class="opt" data-q="HS2_ZDB_2511-23" data-ok="0">D. They can pay less if they attended the fair last year.</button></div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_R1jeadff"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>There was an old bookstore on the corner of my street. I discovered it one sunny afternoon when I was exploring the neighborhood. The moment I pushed open the door, a unique aroma (芳香) embraced me. The shelves were stuffed with books of every genre and age. I could see the spines of well-loved classics, rare first editions, and forgotten treasures. The owner, a middle-aged man with glasses and a warm smile, was busy tidying up. He greeted me and told me to feel free to look around. I started browsing and was immediately fascinated by a collection of old travelogues that seemed to hold the secrets of far-off lands.<br>Over the following weeks, I became a regular. I would spend hours there, losing myself in the pages of different books. Sometimes, the owner would recommend a particular book based on our conversations. His knowledge and passion for literature were truly inspiring.<br>However, change was on the horizon. The city was developing rapidly, and new, modern shops were replacing the old ones. One day, I noticed a sense of gloom in the bookstore. The owner informed me that due to the skyrocketing rent and the competition from online bookstores, he was struggling to keep the doors open. It seemed that this little shelter of literature might soon disappear.<br>I was determined not to let that happen. I reached out to my schoolmates and local community groups. We organized a book fair in front of the bookstore, inviting local authors and artists to participate. We also set up an online crowdfunding page to collect donations. People from all over the neighborhood came to show their support. They bought books,donated money, and shared their own memories of the bookstore.<br>Thanks to the collective efforts, we managed to raise enough funds to cover the rent for a while. The bookstore survived this crisis. A community’s love and support can preserve something truly valuable. The old bookstore was not just a place to buy books; it was a cornerstone of our community’s cultural and emotional heritage, and it was worth every bit of the fight to save it.</p></div><div class="q"><div class="stem"><span class="no">24</span>What caught the writer’s attention the most during his first visit to the bookstore?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-24" data-ok="0">A. The packed book shelves.</button><button class="opt" data-q="HS2_ZDB_2511-24" data-ok="1">B. The ancient travel accounts.</button><button class="opt" data-q="HS2_ZDB_2511-24" data-ok="0">C. The friendly and devoted shop owner.</button><button class="opt" data-q="HS2_ZDB_2511-24" data-ok="0">D. The rich collection of literature classics.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>Why did the bookstore face the risk of shutting down?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-25" data-ok="0">A. Poor management of the store.</button><button class="opt" data-q="HS2_ZDB_2511-25" data-ok="1">B. Rising rent and e-commerce pressure.</button><button class="opt" data-q="HS2_ZDB_2511-25" data-ok="0">C. A decrease in people’s interest in literature.</button><button class="opt" data-q="HS2_ZDB_2511-25" data-ok="0">D. The run-down condition and out-of-style decorations.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>Which of the following best describes the writer?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-26" data-ok="1">A. Warm-hearted and influential.</button><button class="opt" data-q="HS2_ZDB_2511-26" data-ok="0">B. Inspiring and economical.</button><button class="opt" data-q="HS2_ZDB_2511-26" data-ok="0">C. Reserved and passionate.</button><button class="opt" data-q="HS2_ZDB_2511-26" data-ok="0">D. Ambitious and knowledgeable.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What of the following does the writer mainly emphasize in the passage?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-27" data-ok="1">A. The crucial role of joint efforts in conserving cultural treasure.</button><button class="opt" data-q="HS2_ZDB_2511-27" data-ok="0">B. The negative impact of urban expansion on personal hobbies.</button><button class="opt" data-q="HS2_ZDB_2511-27" data-ok="0">C. The marked advantage of small local businesses over large ones.</button><button class="opt" data-q="HS2_ZDB_2511-27" data-ok="0">D. The unavoidable replacement of old traditions by modern trends.</button></div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_R125gatx"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>If you see an enormous, deadly funnel-web spider sitting on her egg sac (卵袋), your first instinct might be to run away.<br>But the Australian Reptile Park(ARP) in New South Wales is urging residents of nearby Sydney to suppress that fear, remain calm, and carefully collect both the spider and her eggs in a secure container so they can be used to make life-saving antivenom (抗毒血清).<br>Funnel-webs, whose most dangerous species lives in and around Sydney, are known for their deadly, fast-acting venom. Before the antivenom was introduced in 1981, 13 people died as a result of funnel-web bites. Since its introduction, there have been no fatalities.<br>The Australian Reptile Park issues this callout to the public every November when the spiders’ breeding season begins and stresses its importance in helping to save lives. The zoo is the sole supplier of funnel-web spider antivenom, which it produces by milking the spiders collected.<br>“With breeding season upon us and the weather creating ideal conditions, we rely on spider donations more than ever,” the zoo’s spider keeper, Emma Teni, said in a statement. “Male funnel-web spiders have short lifespans, and with approximately 150 spiders required to make just one small bottle of antivenom, we need the public’s help to ensure we have enough venom to meet demand.”<br>The spiders frequent cool, damp areas with dense leaves, though the zoo warned that they can also be found in homes — especially in places like piles of laundry, shoes left outside, swimming pools and debris in gardens.<br>People whose lives had been saved by the antivenom also urged the public to participate in the program. “ARP and your antivenom program saved my life in 1994,” Nicole Webber commented on the Australian Reptile Park’s Facebook post. “I can only thank you all. Please do support the program with safely captured spiders and finance.”</p></div><div class="q"><div class="stem"><span class="no">28</span>What is the ARP asking residents to do with funnel-web spiders?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-28" data-ok="0">A. Protect their endangered habitats.</button><button class="opt" data-q="HS2_ZDB_2511-28" data-ok="0">B. Display them in the park center.</button><button class="opt" data-q="HS2_ZDB_2511-28" data-ok="1">C. Collect them in a container.</button><button class="opt" data-q="HS2_ZDB_2511-28" data-ok="0">D. Run away from them.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>The underlined word “fatalities” in paragraph 3 most probably means ________.</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-29" data-ok="0">A. serious accidents</button><button class="opt" data-q="HS2_ZDB_2511-29" data-ok="0">B. permanent disabilities</button><button class="opt" data-q="HS2_ZDB_2511-29" data-ok="1">C. recorded deaths</button><button class="opt" data-q="HS2_ZDB_2511-29" data-ok="0">D. successful rescues</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What can we learn from Emma Teni’s words?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-30" data-ok="1">A. The zoo may lack antivenom without public help.</button><button class="opt" data-q="HS2_ZDB_2511-30" data-ok="0">B. The breeding season is the best time to study spiders.</button><button class="opt" data-q="HS2_ZDB_2511-30" data-ok="0">C. The public has shown less interest in donating spiders.</button><button class="opt" data-q="HS2_ZDB_2511-30" data-ok="0">D. The zoo has had enough spiders for antivenom production.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>Which can be the best title of the passage?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-31" data-ok="0">A. Funnel-Web Spiders: Most Dangerous Spider Species.</button><button class="opt" data-q="HS2_ZDB_2511-31" data-ok="0">B. Australian Reptile Park: A Call for Community Reflection.</button><button class="opt" data-q="HS2_ZDB_2511-31" data-ok="0">C. Saving Lives: Funnel-Web Spider Antivenom Production.</button><button class="opt" data-q="HS2_ZDB_2511-31" data-ok="1">D. From Fear to Rescue: The Urgent Spider Collection Drive.</button></div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_R1ci5lcp"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>Most people visit national parks expecting to see natural wonders like forests, waterfalls, and animals. What they don’t expect are piles of trash left by tourists who don’t think about how such waste hurts the environment. Now, there’s an app to not only track this waste but also get rid of it.<br>According to Travel + Leisure, the community group 5 Gyres Institute has developed an app called TrashBlitz that will record trash thrown away in national parks. By noting what kinds of trash are found, the goal is to encourage people to cut down on waste that pollutes the parks.<br>If you’re walking through Yellowstone and find a place with lots of empty bottles or wrappers, you can use the TrashBlitz app to write down where the trash is and any clean-up work you do. This data can then be used to create plans for policy changes, including possible laws and activities to tell visitors to clean up and use things that can be recycled or used again.<br>The group’s 2024 clean-up effort had 259 events at 58 sites, like Olympic National Park. The group collected information as well as reports from volunteers. Based on the data, they found the biggest problem is plastic, which makes up about 77% of all reported trash. Food wrappers are the most common type of plastic litter, but soda bottles, wet wipes, and bottle caps are also usual. Paper is the second most found trash, and metals and fabrics make up the rest.<br>“I found small colorful pieces of plastic in Biscayne National Park,” a volunteer said. “I also saw lots of bags, cups, and takeout boxes broken into tiny pieces along the roads to Everglades National Park. The smaller plastic gets, the more easily it can enter the food chain and the harder it is to remove from nature.”<br>TrashBlitz isn’t just for parks: It works for local clean-ups in communities too. Recent reports include surveys in Los Angeles, Denver, and Austin. Their work is supported by laws: In 2022, the U. S. Department of the Interior said it would not allow people to use single-use plastics in parks.</p></div><div class="q"><div class="stem"><span class="no">32</span>Why was the app invented?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-32" data-ok="0">A. To help reuse trash in national parks.</button><button class="opt" data-q="HS2_ZDB_2511-32" data-ok="1">B. To solve trash problems in national parks.</button><button class="opt" data-q="HS2_ZDB_2511-32" data-ok="0">C. To find volunteers to clean national parks.</button><button class="opt" data-q="HS2_ZDB_2511-32" data-ok="0">D. To punish those who litter in national parks.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What is the data collected by the app used for?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-33" data-ok="0">A. Educating the public.</button><button class="opt" data-q="HS2_ZDB_2511-33" data-ok="1">B. Helping make new rules.</button><button class="opt" data-q="HS2_ZDB_2511-33" data-ok="0">C. Creating plans for volunteers.</button><button class="opt" data-q="HS2_ZDB_2511-33" data-ok="0">D. Deciding where to put trash.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What does the data from the group’s 2024 clean-up effort show?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-34" data-ok="0">B. The increase of all kinds of trash.</button><button class="opt" data-q="HS2_ZDB_2511-34" data-ok="1">C. The types and percentages of trash.</button><button class="opt" data-q="HS2_ZDB_2511-34" data-ok="0">D. The challenges of cleaning up trash.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>What does the last paragraph say about the app?</div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-35" data-ok="1">A. It works well in many places.</button><button class="opt" data-q="HS2_ZDB_2511-35" data-ok="0">B. It often surveys user experiences.</button><button class="opt" data-q="HS2_ZDB_2511-35" data-ok="0">C. It has improved its system recently.</button><button class="opt" data-q="HS2_ZDB_2511-35" data-ok="0">D. It is waiting for laws to recognize it.</button></div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>I was at the grocery shop ____41____ last-minute items for Easter dinner when I ____42____ from the corner of my eye the most wonderful flower I had ever seen. It was, as I later learned, a peony (牡丹).<br>I was so ____43____ that I was going to buy myself flowers. I’d ____44____ done this before. On the way home, I wondered why I had never really been ____45____ to any flowers before. ____46____, I’d been on this earth for over half a century.<br>____47____ in England my immigrant family viewed flowers as ____48____ since survival was our priority. Dad worked on the railways, and Mom, before her ____49____, worked in a factory. Our small garden was filled with vegetables ____50____ flowers, as Mom and Dad often said, “These will keep us alive if we can’t get them from the ____51____ .”<br>We also built an underground oven, where Mom and Dad would make flatbread. The smell of this flatbread ____52____ us and anchored (使扎根) us to our lives in England. When Mother’s Day came, Mom would say, “Why waste money on flowers? They’ll just die. Buy shoes or coats instead.” So, we kids made food for her at home. My mother ____53____ years ago after a long illness. If she were still alive today, she’d probably ____54____ her head at me for buying flowers. ____55____, I still wish I’d had the chance to show her this beautiful flower and buy it for her on Mother’s Day.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-41" data-ok="0">A. holding up</button><button class="opt" data-q="HS2_ZDB_2511-41" data-ok="1">B. picking up</button><button class="opt" data-q="HS2_ZDB_2511-41" data-ok="0">C. turning up</button><button class="opt" data-q="HS2_ZDB_2511-41" data-ok="0">D. giving up</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-42" data-ok="1">A. spotted</button><button class="opt" data-q="HS2_ZDB_2511-42" data-ok="0">B. examined</button><button class="opt" data-q="HS2_ZDB_2511-42" data-ok="0">C. predicted</button><button class="opt" data-q="HS2_ZDB_2511-42" data-ok="0">D. expected</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-43" data-ok="0">A. annoyed</button><button class="opt" data-q="HS2_ZDB_2511-43" data-ok="1">B. pleased</button><button class="opt" data-q="HS2_ZDB_2511-43" data-ok="0">C. embarrassed</button><button class="opt" data-q="HS2_ZDB_2511-43" data-ok="0">D. confused</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-44" data-ok="0">A. always</button><button class="opt" data-q="HS2_ZDB_2511-44" data-ok="0">B. frequently</button><button class="opt" data-q="HS2_ZDB_2511-44" data-ok="1">C. never</button><button class="opt" data-q="HS2_ZDB_2511-44" data-ok="0">D. occasionally</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-45" data-ok="0">A. used</button><button class="opt" data-q="HS2_ZDB_2511-45" data-ok="0">B. adapted</button><button class="opt" data-q="HS2_ZDB_2511-45" data-ok="0">C. introduced</button><button class="opt" data-q="HS2_ZDB_2511-45" data-ok="1">D. drawn</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-46" data-ok="1">A. After all</button><button class="opt" data-q="HS2_ZDB_2511-46" data-ok="0">B. Above all</button><button class="opt" data-q="HS2_ZDB_2511-46" data-ok="0">C. In fact</button><button class="opt" data-q="HS2_ZDB_2511-46" data-ok="0">D. By contrast</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-47" data-ok="0">A. Breaking down</button><button class="opt" data-q="HS2_ZDB_2511-47" data-ok="0">B. Breaking away</button><button class="opt" data-q="HS2_ZDB_2511-47" data-ok="0">C. Moving up</button><button class="opt" data-q="HS2_ZDB_2511-47" data-ok="1">D. Growing up</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-48" data-ok="0">A. unaffordable</button><button class="opt" data-q="HS2_ZDB_2511-48" data-ok="0">B. uncommon</button><button class="opt" data-q="HS2_ZDB_2511-48" data-ok="1">C. unnecessary</button><button class="opt" data-q="HS2_ZDB_2511-48" data-ok="0">D. unattractive</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-49" data-ok="0">A. retirement</button><button class="opt" data-q="HS2_ZDB_2511-49" data-ok="1">B. illness</button><button class="opt" data-q="HS2_ZDB_2511-49" data-ok="0">C. promotion</button><button class="opt" data-q="HS2_ZDB_2511-49" data-ok="0">D. accident</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-50" data-ok="0">A. in favour of</button><button class="opt" data-q="HS2_ZDB_2511-50" data-ok="0">B. in contrast to</button><button class="opt" data-q="HS2_ZDB_2511-50" data-ok="0">C. along with</button><button class="opt" data-q="HS2_ZDB_2511-50" data-ok="1">D. instead of</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-51" data-ok="1">A. shop</button><button class="opt" data-q="HS2_ZDB_2511-51" data-ok="0">B. garden</button><button class="opt" data-q="HS2_ZDB_2511-51" data-ok="0">C. forest</button><button class="opt" data-q="HS2_ZDB_2511-51" data-ok="0">D. farm</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-52" data-ok="0">A. affected</button><button class="opt" data-q="HS2_ZDB_2511-52" data-ok="0">B. attracted</button><button class="opt" data-q="HS2_ZDB_2511-52" data-ok="1">C. comforted</button><button class="opt" data-q="HS2_ZDB_2511-52" data-ok="0">D. challenged</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-53" data-ok="0">A. pulled through</button><button class="opt" data-q="HS2_ZDB_2511-53" data-ok="1">B. passed away</button><button class="opt" data-q="HS2_ZDB_2511-53" data-ok="0">C. gave up</button><button class="opt" data-q="HS2_ZDB_2511-53" data-ok="0">D. stepped aside</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-54" data-ok="0">A. scratch</button><button class="opt" data-q="HS2_ZDB_2511-54" data-ok="0">B. nod</button><button class="opt" data-q="HS2_ZDB_2511-54" data-ok="1">C. shake</button><button class="opt" data-q="HS2_ZDB_2511-54" data-ok="0">D. raise</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_ZDB_2511-55" data-ok="1">A. However</button><button class="opt" data-q="HS2_ZDB_2511-55" data-ok="0">B. Therefore</button><button class="opt" data-q="HS2_ZDB_2511-55" data-ok="0">C. Moreover</button><button class="opt" data-q="HS2_ZDB_2511-55" data-ok="0">D. Meanwhile</button></div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>Jane Goodall, the world’s most famous primatologist (灵长类动物学家), is reported to have passed away at the age of 91. She earned her fame through her groundbreaking research on wild chimpanzees in East Africa in the 1960s, which ____56____(complete) changed our understanding of both chimpanzees and ____57____(we).<br>Her work revealed that chimpanzees can make and use tools, which was once believed to be a uniquely human skill. She also observed them ____58____(eat) meat and engaging in complex social behaviors. These discoveries were regarded as major scientific ____59____(achievement).<br>While not ____60____(travel) widely for lectures, she lived mainly in her childhood home in England. Her death was confirmed by the Jane Goodall Institute, ____61____headquarters are in Washington, D. C.<br>Through her life’s work, Goodall ____62____(highlight) the profound connection between humans ____63____ the animal kingdom. She proved that one person’s dedication can make ____64____ significant difference. Her story will continue to inspire future generations of scientists and conservationists. We should all remember her message of hope and do our part _____65_____(protect) nature.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_ZDB_2511_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="completely">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：completely</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_ZDB_2511_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_ZDB_2511_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>66. 假定你是李华，你校外教Alex就是否需要开展一次“交通安全进社区”的社会实践宣讲活动征求学生意见。请你给他写一封邮件，内容包括： 1.表示支持；2.陈述理由。 2.请按如下格式在答题卡的相应位置作答。 Dear Alex, ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ Yours,</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_ZDB_2511_W67"><h3>📝 读后续写</h3><div class="passage"><p>Everyone at school called her &quot;Mute Meher&quot;. Not because she couldn't speak, but because she chose not to. Since childhood, Meher had a terrible stutter (口吃). Whenever she tried to speak in class, her words always got stuck. Only in art class did Meher feel happy and relaxed, because she loved sketching (速写). For her, drawing was safer than speaking. Thus, her pencil became her voice, filling sketchbooks with worlds where no one made fun of her stutter. Unluckily, no one noticed her drawings.<br>Then came the school's talent show. Posters everywhere read: &quot;Find Your Voice&quot; Funny but sad, Meher thought. Her art teacher, Miss Sofia, walked to her. &quot;These are beautiful. Why don't you show your works at the talent show?&quot; Miss Sofia suggested.<br>Meher shook her head nervously. &quot;Me? On stage?&quot; Meher thought. &quot;With my stutter? impossible.&quot; But Miss Sofia smiled. &quot;What if you didn't have to speak... just show your story?&quot;<br>Miss Sofia's words kept Meher thinking long after class. That night, an idea flashed through Meher's mind. What if she told her story through animation (动画片)? Using her computer and a borrowed projector from Miss Sofia, Meher turned her sketches into a short animation — &quot;The Girl Behind the Curtain.&quot;<br>As the images came to life, Meher felt something she hadn't felt in years — hope. The girl in the film stuttered, too. When people laughed, a shadowy curtain grew around her like walls. But whenever someone was kind or when she felt brave, she made openings in the curtain. Little by little, light broke through.<br>The day of the show arrived before Meher knew it. The night of the show, Meher stood behind the curtain. She didn't go on stage. But her animation played on the big screen. At first, there was silence. Then quiet voices. Then tears.</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

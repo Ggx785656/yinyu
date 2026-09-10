@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年5月 温州十校联考 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年5月 温州十校联考高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 42 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年5月 温州十校联考</h1>
+  <p>2024 年真题 · 共 42 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_R1vf4vj1">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_R139s4b9">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_R1if2jg1">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_R1ooo1mt">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_WZ10_2405_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_WZ10_2405_R1vf4vj1"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Aurora Borealis（北极光）, the Northern Lights, showcases beautiful green, pink, blue and violet-colored lights dancing in the night sky. Here are some of the best places to see the northern lights around the world.<br>Tromso, Norway<br>Tromso is right in the center of the Norwegian Arctic aurora zone. This city has the best northern light views from September to April. Travelers can stay in Thon Hotel Tromso, a mid-range hotel that offers viewing spots on the roof deck.<br>Thon Hotel Tromso rate: Starts at $111 per night<br>Best activity besides viewing the northern lights: Husky Tours<br>Orkney, Scotland<br>Orkney is 10 miles from the remote northern coast of Scotland and is one of the best locations to view the Aurora Borealis in the UK. Travelers can witness the northern lights between September and March during cold and dark evenings.<br>The Kirkwall Hotel: Starts at $86 per room per night<br>Other popular places in Orkney: Wideford Hill and Inganess Bay<br>Lapland, Finland<br>Lapland is in Finland’s northernmost part. Travelers can expect to see the Northern Lights from late August to April. One of the best bucket list（愿望清单）experiences is watching the light show from Santa’s Hotel Aurora.<br>Kakslauttanen Artic Resort Glass Igloos: Starts at $484 per night<br>Santa’s Hotel Aurora: Starts at S121 per night<br>Yellowknife, Canada<br>Yellowknife sits at the center of the Aurora Oval, with the best views from mid-November to early April. Aurora Village tours are also available for viewing the northern lights, with free pick-up from hotels around the area.<br>Aurora Village tour: Starts at $100 per person<br>Aurora Village Hotel package: Rates differ during fall and winter.</p></div><div class="q"><div class="stem"><span class="no">21</span>Which place has the longest season of viewing the Northern Lights?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-21" data-ok="0">A. Tromso</button><button class="opt" data-q="HS2_WZ10_2405-21" data-ok="0">B. Orkney</button><button class="opt" data-q="HS2_WZ10_2405-21" data-ok="1">C. Lapland</button><button class="opt" data-q="HS2_WZ10_2405-21" data-ok="0">D. Yellowknife</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What can tourists do in both Tromso and Lapland?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-22" data-ok="0">A. Live in an ice house.</button><button class="opt" data-q="HS2_WZ10_2405-22" data-ok="0">B. Walk along the beach.</button><button class="opt" data-q="HS2_WZ10_2405-22" data-ok="1">C. View the Northern Lights from the hotel.</button><button class="opt" data-q="HS2_WZ10_2405-22" data-ok="0">D. Enjoy sightseeing tours around the area.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Where is this text probably taken from?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-23" data-ok="0">A. An encyclopedia</button><button class="opt" data-q="HS2_WZ10_2405-23" data-ok="1">B. A travel brochure</button><button class="opt" data-q="HS2_WZ10_2405-23" data-ok="0">C. A geographic textbook</button><button class="opt" data-q="HS2_WZ10_2405-23" data-ok="0">D. A journal</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_R139s4b9"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>The “Got Talent” crew is one of the pioneers in finding and publicizing music talent and has been giving the world some of its most favorite artists for almost two decades. In 2023, “Britain’s Got Talent”（BGT）uncovered a music al genius named Malakai Bayoh who impressed the audience with perfect high-note singing.<br>The London-based 13-year-old boy appeared for the show’s audition（海选）in April, 2023 and was accompanied by his mom and sister. “My big dream is to be an opera singer. I started singing at 7,” said Malakai to the BGT team. He then added jokingly, “My mom made me join the choir because she’s very bossy.” The teenager mentioned she was his biggest fan.<br>Malakai’s mom was worried as he was about to perform and said, “It scares me because, on his first show, somebody heckled（对……起哄）him. It was sad to see someone boo a child on stage because it might destroy his confidence completely.” Contrary to his mom’s fear, Malakai set the stage on fire singing a beautiful song and the entire crowd was impressed by his amazing voice. As he ended his song, the audience and the judges gave him a big round of applause. The performance won him Simon Cowell’s Golden Buzzer, sending him straight to the semi-finals of the show.<br>The other judges called Malakai’s performance “perfect” and “heavenly”. His angelic voice blew the audience away and the judges thanked the teen for coming to the show. Malakai went on to become one of the finalists of the show and signed a record deal with Universal Music.<br>Malakai’s audition at the BGT went viral on social media, “I’m a trained singer, and a music teacher by profession, and sang this song as a young performer myself. I can say with absolute certainty this is the best I’ve ever heard this song sung, with proper technique and proper breathing. This boy is a gifted singer,” @mayacorinne878 posted.</p></div><div class="q"><div class="stem"><span class="no">24</span>What made Malakai’s mom feel worried ?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-24" data-ok="0">A. The judge’s expression</button><button class="opt" data-q="HS2_WZ10_2405-24" data-ok="0">B. Her son’s performance on stage</button><button class="opt" data-q="HS2_WZ10_2405-24" data-ok="1">C. A bad experience</button><button class="opt" data-q="HS2_WZ10_2405-24" data-ok="0">D. Her son’s difficulty in singing in public</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What does the phrase “set the stage on fire” in paragraph 3 imply about Malakai’s performance?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-25" data-ok="0">A. He accidentally caused a literal fire during his performance.</button><button class="opt" data-q="HS2_WZ10_2405-25" data-ok="1">B. His performance was extremely passionate and energetic.</button><button class="opt" data-q="HS2_WZ10_2405-25" data-ok="0">C. His performance received the lowest rating possible.</button><button class="opt" data-q="HS2_WZ10_2405-25" data-ok="0">D. He refused to perform unless certain conditions were met.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>What can be inferred about Malakai’s talent?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-26" data-ok="0">A. He has average talent but is well-received due to his age.</button><button class="opt" data-q="HS2_WZ10_2405-26" data-ok="1">B. He has exceptional talent that is recognized by both professionals and the public.</button><button class="opt" data-q="HS2_WZ10_2405-26" data-ok="0">C. He has talent, but his performance was not enough to send him to the semi-finals.</button><button class="opt" data-q="HS2_WZ10_2405-26" data-ok="0">D. He lacks talent, but his story touched the hearts of the audience.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What is the text mainly about?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-27" data-ok="1">A. The rise of a young opera singer</button><button class="opt" data-q="HS2_WZ10_2405-27" data-ok="0">B. The impact of social media on music talent</button><button class="opt" data-q="HS2_WZ10_2405-27" data-ok="0">C. The history of “Got Talent” shows</button><button class="opt" data-q="HS2_WZ10_2405-27" data-ok="0">D. The challenges faced by young performers</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_R1if2jg1"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>For adults who have struggled with understanding new math homework or surprised at how quickly kids can learn a second language, there is new evidence that shows kids can really learn things much faster than adults.<br>A study published in Current Biology finds that children and adults have different concentrations of a key brain messenger called gamma-aminobutyric acid, or GABA．This messenger slows down the brain by blocking specific signals in the body’s central nervous system. It also produces a calming effect and is thought to play a major role in controlling the overactivity of nerve cells associated with anxiety, stress and fear. All these contribute to the learning of new things.<br>In the study, the researchers from Brown University used neuro-imaging techniques to examine visual perceptive（视觉感知的）learning in elementary school-aged children and adults. Participants were shown a number of different images and were later asked questions about them following the test.<br>Visual learning caused an increase of GABA in children’s visual cortex, the area of the brain that processes visual information. However, GABA levels didn’t change in the adults who took the same visual tests. In addition, children participants kept that GABA increase for hours after training ended, while the concentrations of GABA remained the same in the adults studied.<br>“In subsequent behavioral experiments, we found that children indeed learn more items within a given period of time than adults.” said Sebastian M. Frank, the co-author of the study. “Our results therefore point to GABA as a key player in making learning more efficient in children.”<br>These results, the authors argue, should encourage teachers and parents to keep giving children opportunities to learn anything from riding a bike to playing an instrument throughout their childhood.<br>The findings may also change neuro-scientists’ conception of brain maturity in children. “Although children’s brains are not yet fully mature and many of their behavioral and cognitive functions are not as efficient as in adults, children are not, in general, surpassed in their learning abilities by adults,” said study co-author Takeo Watanabe.</p></div><div class="q"><div class="stem"><span class="no">28</span>What’s the function of GABA?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-28" data-ok="0">A. Send specific messages to the brain.</button><button class="opt" data-q="HS2_WZ10_2405-28" data-ok="0">B. Deal with complex math problems.</button><button class="opt" data-q="HS2_WZ10_2405-28" data-ok="0">C. Make the nervous system more active.</button><button class="opt" data-q="HS2_WZ10_2405-28" data-ok="1">D. Increase efficiency in learning new things.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What do we know about the children taking the visual test?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-29" data-ok="1">A. Their GABA concentrations kept increasing after training.</button><button class="opt" data-q="HS2_WZ10_2405-29" data-ok="0">B. Their learning abilities still needed to be improved.</button><button class="opt" data-q="HS2_WZ10_2405-29" data-ok="0">C. They could remember more images than adults.</button><button class="opt" data-q="HS2_WZ10_2405-29" data-ok="0">D. They were surpassed by adults in learning abilities.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>How did the researchers do the research?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-30" data-ok="1">A. By comparing participants’ reaction.</button><button class="opt" data-q="HS2_WZ10_2405-30" data-ok="0">B. By analyzing statistics.</button><button class="opt" data-q="HS2_WZ10_2405-30" data-ok="0">C. By collecting relative evidence.</button><button class="opt" data-q="HS2_WZ10_2405-30" data-ok="0">D. By conducting online survey</button></div></div><div class="q"><div class="stem"><span class="no">31</span>What does Takeo Watanabe want to say in the last paragraph?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-31" data-ok="0">A. Neuro-scientists don’t fully understand brain maturity in children.</button><button class="opt" data-q="HS2_WZ10_2405-31" data-ok="0">B. Children are not mature in their behavior and cognition.</button><button class="opt" data-q="HS2_WZ10_2405-31" data-ok="0">C. It takes a long time for children’s brains to be fully mature.</button><button class="opt" data-q="HS2_WZ10_2405-31" data-ok="1">D. Children’s brain maturity does not affect their learning abilities.</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_R1ooo1mt"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>Artificial intelligence（AI）models have long surpassed just creating text responses and images. Now, with only one sentence, Open AI’s latest text-to-video model, Sora, can turn your words into video with good visual quality while faithfully following your content instructions.<br>Sora is said to be superior to many other existing models with similar functions. The AI model can create videos at suitable aspect ratios（屏幕高宽比）for different devices. It also lets users quickly test out content in lower quality before making the high-quality version, which helps speed up output according to the user’s requests.<br>Aside from this, its ability to present videos in a realistic and smooth manner is astonishing. Sora can create detailed scenes with several characters, specific types of motion, and accurate subject and background details. Beyond the user’s requests, it also understands how these elements exist in the real world. For example, reflections in the water change as a woman walks by.<br>Sora’s amazing performance wouldn’t be possible without its helpful assistant, ChatGPT, which transforms simple sentences into detailed descriptions, improving the accuracy of output.<br>However, the current model isn’t perfect. It may have trouble accurately showing how things move in a complicated scene and might not get how one action leads to another. For example, if someone eats part of a cookie in a Sora-made video, the cookie might not look like it’s been bitten into. The model might mix up directions and find it hard to describe events in the right order. One possible reason is that Sora learns each basic unit of a video, known as a spacetime patch（时空补丁）, independently.<br>Sora is still in the testing stage of development. OpenAI is now inviting network security professionals to make random attacks on Sora’s system, aiming to test the model’s possible weaknesses and risks. Sora has also been open to some visual artists, designers and filmmakers. Their feedback will assist OpenAI in enhancing the model to better serve creative professionals.</p></div><div class="q"><div class="stem"><span class="no">32</span>What is the main focus of paragraph 2 and 3?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-32" data-ok="0">A. Sora’s development.</button><button class="opt" data-q="HS2_WZ10_2405-32" data-ok="0">B. Sora’s diversity.</button><button class="opt" data-q="HS2_WZ10_2405-32" data-ok="1">C. Sora’s capabilities.</button><button class="opt" data-q="HS2_WZ10_2405-32" data-ok="0">D. Sora’s popularity.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>Why does the author provide the example in paragraph 5?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-33" data-ok="0">A. To highlight Sora’s potential safety risks.</button><button class="opt" data-q="HS2_WZ10_2405-33" data-ok="1">B. To illustrate Sora’s existing limitations.</button><button class="opt" data-q="HS2_WZ10_2405-33" data-ok="0">C. To showcase Sora’s perfect performance.</button><button class="opt" data-q="HS2_WZ10_2405-33" data-ok="0">D. To explain the concept of a spacetime patch.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What can we know about Sora up to now?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-34" data-ok="0">A. It has been made available to various industries.</button><button class="opt" data-q="HS2_WZ10_2405-34" data-ok="0">B. Its commercial release has been called off.</button><button class="opt" data-q="HS2_WZ10_2405-34" data-ok="0">C. It has exposed alarming security issues.</button><button class="opt" data-q="HS2_WZ10_2405-34" data-ok="1">D. It is undergoing testing and improvement.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>What’s the best title for the text?</div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-35" data-ok="1">A. Sora: Lead the way in creating videos</button><button class="opt" data-q="HS2_WZ10_2405-35" data-ok="0">B. Sora: Surpass existing ChatGPT</button><button class="opt" data-q="HS2_WZ10_2405-35" data-ok="0">C. Sora:Generate a rich variety of videos</button><button class="opt" data-q="HS2_WZ10_2405-35" data-ok="0">D. Sora:A perfect text-to-video AI model</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>As a child, I loved exploring the attic（阁楼）-a    41    wonderland filled with relics of the past. One day, I stumbled upon a wooden chest,    42    behind an old bookshelf. With    43    hands, I opened it and found my great-grandfather’s journal.<br>I read about his    44   : fighting in wars, discovering new lands, and meeting extraordinary people. His words jumped off the pages, lighting my    45   . I felt like I was    46    through time, living his stories.<br>Years passed, and I grew up, but the    47    remained a cherished memory. It wasn’t until I faced my own challenges that I understood its    48    value. My great-grandfather’s perseverance and courage inspired me to    49    fears and pursue my dreams.<br>Today, when I hold the worn journal, I realize it’s not just a forgotten treasure, but a    50    legacy（遗产）-a source of strength and    51    passed down through generations. And I vow to    52    it for future generations, so they too can find    53    in its pages.<br>In this    54    age, where memories are stored on the internet and words are fleeting, the journal serves as a physical sign of our history.    55    I prepare to pass it on to the next generation, I do so with the hope that they will find the same unwavering spirit that has guided me.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-41" data-ok="1">A. dusty</button><button class="opt" data-q="HS2_WZ10_2405-41" data-ok="0">B. dark</button><button class="opt" data-q="HS2_WZ10_2405-41" data-ok="0">C. bright</button><button class="opt" data-q="HS2_WZ10_2405-41" data-ok="0">D. clear</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-42" data-ok="0">A. visible</button><button class="opt" data-q="HS2_WZ10_2405-42" data-ok="0">B. open</button><button class="opt" data-q="HS2_WZ10_2405-42" data-ok="0">C. locked</button><button class="opt" data-q="HS2_WZ10_2405-42" data-ok="1">D. hidden</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-43" data-ok="1">A. shaky</button><button class="opt" data-q="HS2_WZ10_2405-43" data-ok="0">B. steady</button><button class="opt" data-q="HS2_WZ10_2405-43" data-ok="0">C. warm</button><button class="opt" data-q="HS2_WZ10_2405-43" data-ok="0">D. cold</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-44" data-ok="0">A. failures</button><button class="opt" data-q="HS2_WZ10_2405-44" data-ok="0">B. successes</button><button class="opt" data-q="HS2_WZ10_2405-44" data-ok="1">C. adventures</button><button class="opt" data-q="HS2_WZ10_2405-44" data-ok="0">D. achievements</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-45" data-ok="0">A. satisfaction</button><button class="opt" data-q="HS2_WZ10_2405-45" data-ok="1">B. imagination</button><button class="opt" data-q="HS2_WZ10_2405-45" data-ok="0">C. description</button><button class="opt" data-q="HS2_WZ10_2405-45" data-ok="0">D. assumption</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-46" data-ok="1">A. traveling</button><button class="opt" data-q="HS2_WZ10_2405-46" data-ok="0">B. sleeping</button><button class="opt" data-q="HS2_WZ10_2405-46" data-ok="0">C. dreaming</button><button class="opt" data-q="HS2_WZ10_2405-46" data-ok="0">D. waiting</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-47" data-ok="0">A. bookshelf</button><button class="opt" data-q="HS2_WZ10_2405-47" data-ok="0">B. attic</button><button class="opt" data-q="HS2_WZ10_2405-47" data-ok="1">C. journal</button><button class="opt" data-q="HS2_WZ10_2405-47" data-ok="0">D. box</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-48" data-ok="1">A. true</button><button class="opt" data-q="HS2_WZ10_2405-48" data-ok="0">B. fake</button><button class="opt" data-q="HS2_WZ10_2405-48" data-ok="0">C. temporary</button><button class="opt" data-q="HS2_WZ10_2405-48" data-ok="0">D. present</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-49" data-ok="0">A. get in</button><button class="opt" data-q="HS2_WZ10_2405-49" data-ok="1">B. get over</button><button class="opt" data-q="HS2_WZ10_2405-49" data-ok="0">C. get through</button><button class="opt" data-q="HS2_WZ10_2405-49" data-ok="0">D. get back</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-50" data-ok="0">A. relative</button><button class="opt" data-q="HS2_WZ10_2405-50" data-ok="1">B. family</button><button class="opt" data-q="HS2_WZ10_2405-50" data-ok="0">C. national</button><button class="opt" data-q="HS2_WZ10_2405-50" data-ok="0">D. personal</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-51" data-ok="0">A. wealth</button><button class="opt" data-q="HS2_WZ10_2405-51" data-ok="0">B. health</button><button class="opt" data-q="HS2_WZ10_2405-51" data-ok="0">C. freedom</button><button class="opt" data-q="HS2_WZ10_2405-51" data-ok="1">D. wisdom</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-52" data-ok="0">A. destroy</button><button class="opt" data-q="HS2_WZ10_2405-52" data-ok="0">B. forget</button><button class="opt" data-q="HS2_WZ10_2405-52" data-ok="1">C. preserve</button><button class="opt" data-q="HS2_WZ10_2405-52" data-ok="0">D. ignore</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-53" data-ok="0">A. frustration</button><button class="opt" data-q="HS2_WZ10_2405-53" data-ok="1">B. inspiration</button><button class="opt" data-q="HS2_WZ10_2405-53" data-ok="0">C. boredom</button><button class="opt" data-q="HS2_WZ10_2405-53" data-ok="0">D. confusion</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-54" data-ok="0">A. lonely</button><button class="opt" data-q="HS2_WZ10_2405-54" data-ok="0">B. lively</button><button class="opt" data-q="HS2_WZ10_2405-54" data-ok="0">C. industrial</button><button class="opt" data-q="HS2_WZ10_2405-54" data-ok="1">D. digital</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_WZ10_2405-55" data-ok="0">A. Unless</button><button class="opt" data-q="HS2_WZ10_2405-55" data-ok="1">B. As</button><button class="opt" data-q="HS2_WZ10_2405-55" data-ok="0">C. If</button><button class="opt" data-q="HS2_WZ10_2405-55" data-ok="0">D. Though</button></div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>Li Shichuan, a young Chinese artist, has gained 56______ (recognize) for his wonderful paintings of the lion dance created with marker pens. At the beginning of 2020, Li began sharing his artworks on social media platforms 57______ started gaining popularity. Having a fondness for traditional Chinese culture, he decided 58______ (use) it as the theme for his artworks. His first traditional cultural-themed piece Awakened Lion gained millions of 59______ (view) upon release, providing him 60______ the confidence to continue creating new paintings. Over time, Li's collection of lion-themed artworks has grown, 61______ (attract) more attention and exhibition opportunities.<br>Using strikingly bright colors like blue, red and white, Li makes the traditional lion with its pair of round eyes look 62______ (power), lively and mysterious. Li's paintings are detailed to the point 63______ the lion's fur is clearly shown.<br>Today, the lion dance not only 64______ (serve) as a form of entertainment but also connects Chinese people worldwide. Wherever there are Chinese communities, there will be the lion dance, symbolizing 65______ spirit of self-reliance and perseverance.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_WZ10_2405_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_WZ10_2405_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_WZ10_2405_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>1．描述你所观察到的现象。 2．分析人们分享生活的原因。 3．你个人对这种现象的看法。 ____________________________________________________________________________________________ ____________________________________________________________________________________________ ____________________________________________________________________________________________</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_WZ10_2405_W67"><h3>📝 读后续写</h3><div class="passage"><p>When I was in Grade 10, my family had a tough time. My parents lost their jobs during the Depression. Dad was too ill to work outside, while mum had a hard time raising us kids on her own in our small community. We relied on our community assistance to keep us clothed, and although our clothes were second-hand, we thought they were beautiful.<br>Looking back, I realize what Mum went through for sending us kids to school. Every morning she would put a new piece of cardboard in our shoes, because our shoes were worn out. Constant moving was typical for my family in these times. Rent was twenty-five dollars a month, but Mum couldn't pay it. These were hard and sad years, but we never complained.<br>New Year was approaching, and we were entitled to a twenty-five-dollar fund for social services. Mum said that instead of buying food, she would use the money to pay back rent, assuring us all of a roof over our heads for a little while longer. She told us then there would be nothing for New Year.<br>Unknown to Mum, I had been shoveling snow and doing odd jobs to earn enough money to buy a new pair of gloves. I knew exactly which gloves I wanted. They were made of genuine leather and they had a price of twenty-three dollars. Well, the big day came on the last day of that year. I was very excited, as I hurried to catch the bus. It was only a half-a-mile walk, but on the way, I noticed a house with lights and decorations. It was then that I realized at our house, we had no lights, no decorations, nor any money for goodies. I knew then that we would have no delicious food for New Year, and I felt sad.<br>As I continued walking, I began to feel confused. I was sixteen years old, and I was feeling a strange sense of guilt. Here I was going to buy a new pair of gloves while Mum was home in tears. She would be trying to explain to us why there were no presents.</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

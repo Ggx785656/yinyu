@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022年7月 北京海淀期末 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2022年7月 北京海淀期末高考英语真题在线练习：阅读理解、完形填空、语法填空，共 30 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2022年7月 北京海淀期末</h1>
+  <p>2022 年真题 · 共 30 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 10</span><span class="chip">✏️ 完形填空 10</span><span class="chip">🔤 语法填空 10</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_HD_2022_R1xvtk9w">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_HD_2022_R1j7onif">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_HD_2022_R1pton5j">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_HD_2022_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_HD_2022_GRAMMAR">🔤 语法填空</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-BJ_HD_2022_R1xvtk9w"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Vincent van Gogh: His Life in Art, March 10-June 27, 2022</p><p>The MFAH (The Museum of Fine Arts, Houston) is the only place for the exhibition Vincent van Gogh: His Life in Art. It brings together more than 50 masterworks by Van Gogh and follows him through four key stages of his career, from early sketches (草图) to final paintings.</p><p>Few artists leave behind as complete a diary of life and work as Van Gogh. The exhibition highlights the artist's early years in the Netherlands; his impressive period in Paris; his search for light and color and his exploration of nature in the South of France.</p><p>The exhibition displays portraits and landscapes mainly from the collections of the Van Gogh Museum in Amsterdam.</p><p>Frequently Asked Questions</p><p>• How can I buy tickets?<br>Visitors can buy tickets in advance online or on the day of your visit. Tickets are available for purchase at any admissions desk on a first-come, first-served basis and may sell out quickly.</p><p>• How can I find out if tickets are still available?<br>Follow @MFAH on Twitter for updates about ticket sales. Signs are also posted on-site at the Museum.</p><p>• I am an MFAH member. Do I get tickets?<br>Yes, members still receive free tickets, plus shop and parking discounts, based on level of membership, on a first-come, first-served basis. Not a member? Join today!</p><p>• What should I expect if I get tickets?<br>While you're here, the MFAH offers many things to see and do. Pick up a daily schedule of programs and events and explore all the other decorations and exhibitions for free.</p><p>Audio tour<br>The optional audio tour provides a deeper exploration of selected works of art with the service in both English and Spanish. Included in the ticket price, based on availability.</p><p>MFAH Gallery Experience: Van Gogh Up Close<br>Tickets include Museum general admission and entry to Van Gogh Up Close. It is an immersive, family-friendly experience filled with art-making activities, photo-ops, and interactive fun.</p></div><div class="q"><div class="stem"><span class="no">21</span>According to the first three paragraphs, the exhibition ________.</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-21" data-ok="1">A. displays more than 50 works of Vincent van Gogh</button><button class="opt" data-q="BJ_HD_2022-21" data-ok="0">B. is the first to display Van Gogh's diary of life and work</button><button class="opt" data-q="BJ_HD_2022-21" data-ok="0">C. gives more attention to Van Gogh's late years in Netherlands</button><button class="opt" data-q="BJ_HD_2022-21" data-ok="0">D. shows the works mainly from the Van Gogh Museum in Paris</button></div></div><div class="q"><div class="stem"><span class="no">22</span>To make sure of getting a ticket, visitors had better ________.</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-22" data-ok="0">A. reserve it on Twitter</button><button class="opt" data-q="BJ_HD_2022-22" data-ok="1">B. buy it online in advance</button><button class="opt" data-q="BJ_HD_2022-22" data-ok="0">C. purchase it at the entrance</button><button class="opt" data-q="BJ_HD_2022-22" data-ok="0">D. book it at the admission desk</button></div></div><div class="q"><div class="stem"><span class="no">23</span>The main purpose of this passage is to ________.</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-23" data-ok="0">A. attract more people for membership</button><button class="opt" data-q="BJ_HD_2022-23" data-ok="0">B. introduce a newly-opened museum</button><button class="opt" data-q="BJ_HD_2022-23" data-ok="0">C. display Van Gogh's paintings</button><button class="opt" data-q="BJ_HD_2022-23" data-ok="1">D. promote an art exhibition</button></div></div></div>
+<div class="qsec" id="sec-BJ_HD_2022_R1j7onif"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–26 题）</span></h3><div class="passage"><p>In December 2004, as a new professional photographer, I began to work on a project about communities who live on the sea in southeast Asia.</p><p>I went out to sea with them regularly. On the morning of 26 December, I was due to set out with a group of six fishermen in a small boat. It was about 8 am, and the sea looked different. The water was totally still. I could tell from the way the fishermen were behaving that something wasn't right. They seemed to be discussing whether or not we should set off, but the eldest, who operated the boat, gave the go-ahead order.</p><p>About 20 minutes later, one of the fishermen pointed to a small white spot far in the distance. It looked like a football. It was getting bigger and bigger very quickly. We had no idea that this was a tsunami wave speeding through the ocean like a tornado (龙卷风).</p><p>With a big wave, you would usually try to get as far out as possible into the open sea. The deeper the water, the weaker the wave. But we weren't far enough out to be safe, nor close enough to the shore to make it back before the wave would hit the land. We were trapped.</p><p>When I realized that the fishermen, who were born on the sea, were afraid, I began to feel really scared. At some point the elder took control. No one panicked or screamed. The captain told the six of us where to sit, so we would balance out the boat.</p><p>I was sitting on one of the benches in the middle, with my back facing the five-to-seven-meter-high wave. I took hold of my seat firmly, closed my eyes and said goodbye to the world, my family and friends, in my mind.</p><p>Suddenly there was a huge noise and a sudden movement. The wave had hit the boat, but in the very second of impact, the incredibly skilled captain got it right. He managed to sail up and on to the wave. Then the boat glided (滑动) from the tip of the wave down behind it, into safe waters. He had saved us all.</p><p>Surviving gave me a deep understanding of how short life can be. I've been going back to southeast Asia almost every year to thank the people who saved my life.</p></div><div class="q"><div class="stem"><span class="no">24</span>Before setting out to the sea, the author and the fishermen ________.</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-24" data-ok="0">A. talked about the route</button><button class="opt" data-q="BJ_HD_2022-24" data-ok="1">B. felt something unusual</button><button class="opt" data-q="BJ_HD_2022-24" data-ok="0">C. predicted a coming tsunami</button><button class="opt" data-q="BJ_HD_2022-24" data-ok="0">D. made insufficient preparations</button></div></div><div class="q"><div class="stem"><span class="no">26</span>Which of the following words can best describe the captain?</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-26" data-ok="0">A. Kind and determined.</button><button class="opt" data-q="BJ_HD_2022-26" data-ok="0">B. Smart and generous.</button><button class="opt" data-q="BJ_HD_2022-26" data-ok="1">C. Calm and skillful.</button><button class="opt" data-q="BJ_HD_2022-26" data-ok="0">D. Brave and honest.</button></div></div></div>
+<div class="qsec" id="sec-BJ_HD_2022_R1pton5j"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 25–30 题）</span></h3><div class="passage"><p>The Mozart in the Machine</p><p>Sometime in the coming decades, an external system that collects and analyzes biometric data (生物特征数据) will probably be able to understand what's going on in my body and in my brain much better than me. What will it do to art? Will art remain humanity's last line of defense against the rise of the all-knowing algorithms (算法)?</p><p>In the modern world art is usually associated with human emotions. We tend to think that artists are controlling internal psychological forces, and that the whole purpose of art is to connect us with our emotions or to inspire in us some new feeling. Consequently, when we come to evaluate art, we tend to judge it by its emotional impact and to believe that beauty is in the eye of the beholder.</p><p>In 1952, the composer John Cage composed a musical piece 4'33''. This piece consists of 4 minutes and 33 seconds during which no instrument plays anything. The piece encourages the audience to observe their inner experiences in order to examine what music is and what we expect of it. The message is that it is our own expectations and emotions that define music.</p><p>If art is defined by human emotions, what might happen once external algorithms are able to understand and manipulate human emotions better than Shakespeare, Picasso or Lennon? After all, emotions are not some mysterious forces — they are a biochemical process. Therefore, given enough biometric data and enough computing power, it might be possible to hack (入侵) love, hate, boredom and joy.</p><p>Of all forms of art music is probably the most sensitive to Big Data analysis, because the inputs are the mathematical patterns of soundwaves, and the outputs are the electrochemical signals. Allow a learning machine to go over millions of musical experiences, and it will learn how particular inputs result in particular outputs.</p><p>Therefore, in the long run, algorithms may learn how to compose entire tunes, playing on human emotions as if they were a piano keyboard. Using your personal biometric data, the algorithms could even produce personalized melodies, which you alone in the entire world would appreciate.</p><p>Will this result in great art? That depends on the definition of art. If beauty is indeed in the ears of their listener, then biometric algorithms stand a chance of producing the best art in history. If art is about something deeper than human emotions, biometric algorithms might not make very good artists. But nor would most humans. In order to enter the art market, algorithms won't have to begin by straight away beating Beethoven. It is enough if they outperform Justin Bieber.</p></div><div class="q"><div class="stem"><span class="no">25</span>What can we learn about the author from the story?</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-25" data-ok="0">A. It was his first time to explore the sea.</button><button class="opt" data-q="BJ_HD_2022-25" data-ok="0">B. He felt scared because of his inexperience.</button><button class="opt" data-q="BJ_HD_2022-25" data-ok="1">C. He thought he would die from the tsunami.</button><button class="opt" data-q="BJ_HD_2022-25" data-ok="0">D. He was confident that all on board would survive.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>The author mentions the musical piece 4'33&quot; to ________.</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-27" data-ok="0">A. discuss the effect of silence in a musical piece</button><button class="opt" data-q="BJ_HD_2022-27" data-ok="0">B. emphasize its emotional impact on the audience</button><button class="opt" data-q="BJ_HD_2022-27" data-ok="1">C. show the significance of emotions in defining music</button><button class="opt" data-q="BJ_HD_2022-27" data-ok="0">D. encourage the audience to observe their inner experiences</button></div></div><div class="q"><div class="stem"><span class="no">28</span>What does the underlined word &quot;manipulate&quot; in Paragraph 4 mean?</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-28" data-ok="1">A. Influence.</button><button class="opt" data-q="BJ_HD_2022-28" data-ok="0">B. Cover.</button><button class="opt" data-q="BJ_HD_2022-28" data-ok="0">C. Present.</button><button class="opt" data-q="BJ_HD_2022-28" data-ok="0">D. Appreciate.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What can we learn from this passage?</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-29" data-ok="0">A. Computers will take the place of artists one day.</button><button class="opt" data-q="BJ_HD_2022-29" data-ok="0">B. Human emotions are much more than biochemical signals.</button><button class="opt" data-q="BJ_HD_2022-29" data-ok="0">C. Art is the final wall of humanity against the all-knowing algorithms.</button><button class="opt" data-q="BJ_HD_2022-29" data-ok="1">D. Personalized music may be available for people to enjoy in the future.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What is the author's attitude towards the future of algorithms music?</div><div class="opts"><button class="opt" data-q="BJ_HD_2022-30" data-ok="1">A. Uncertain.</button><button class="opt" data-q="BJ_HD_2022-30" data-ok="0">B. Pessimistic.</button><button class="opt" data-q="BJ_HD_2022-30" data-ok="0">C. Confused.</button><button class="opt" data-q="BJ_HD_2022-30" data-ok="0">D. Positive.</button></div></div></div>
+<div class="qsec" id="sec-BJ_HD_2022_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 1–10 题）</span></h3><div class="passage"><p>A Good-luck Dumpling</p><p>When I was in my middle age, something terrible happened to me. As I was away from ___1___ for almost a year, my wife and children were extremely worried. And my mother, already in her eighties, was on the edge of a nervous breakdown.</p><p>On the eve of the Spring Festival, I was finally allowed to return home. Mother looked at me, her eyes filled with ___2___. But soon she said, &quot;Let's start making dumplings for the Festival.&quot; And then an idea ___3___ her, &quot;Let's put in a coin and make a good-luck dumpling. Whoever eats it will be blessed (有福的).&quot;</p><p>While making the good-luck dumpling, my mother secretly made a(n) ___4___ on it. She pretended nothing had happened, but the trick didn't escape my ___5___.</p><p>After Mother boiled the dumplings all by herself, she put the good-luck dumpling on top of the others in a bowl on purpose and pushed the bowl to me. Feeling loved, I stared at her in ___6___ eyes.</p><p>I had thought it would give her a lovely surprise if she ate the good-luck dumpling. Taking the opportunity when she went to the kitchen, I put the dumpling into her bowl. Obviously, when Mother returned, she didn't ___7___ it and went on eating with her eyes on me all the time. &quot;Ouch!&quot; suddenly she cried out. The coin had hurt her teeth.</p><p>&quot;Oh, Granny is blessed&quot;, my wife ___8___.</p><p>&quot;I... how come?&quot; Mother was ___9___. Just at that moment, the coin fell out of her mouth.</p><p>So I joined my wife and children, &quot;Granny is blessed! Mother is blessed!&quot;</p><p>Mother burst into laughter, and then tears, as my wife and I ___10___ with her all her sadness and joy.</p></div><div class="q"><div class="stem"><span class="no">1</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-1" data-ok="0">A. market</button><button class="opt" data-q="BJ_HD_2022-1" data-ok="0">B. office</button><button class="opt" data-q="BJ_HD_2022-1" data-ok="0">C. factory</button><button class="opt" data-q="BJ_HD_2022-1" data-ok="1">D. home</button></div></div><div class="q"><div class="stem"><span class="no">2</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-2" data-ok="1">A. disbelief</button><button class="opt" data-q="BJ_HD_2022-2" data-ok="0">B. curiosity</button><button class="opt" data-q="BJ_HD_2022-2" data-ok="0">C. horror</button><button class="opt" data-q="BJ_HD_2022-2" data-ok="0">D. calm</button></div></div><div class="q"><div class="stem"><span class="no">3</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-3" data-ok="0">A. interested</button><button class="opt" data-q="BJ_HD_2022-3" data-ok="0">B. impressed</button><button class="opt" data-q="BJ_HD_2022-3" data-ok="1">C. struck</button><button class="opt" data-q="BJ_HD_2022-3" data-ok="0">D. changed</button></div></div><div class="q"><div class="stem"><span class="no">4</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-4" data-ok="1">A. mark</button><button class="opt" data-q="BJ_HD_2022-4" data-ok="0">B. decision</button><button class="opt" data-q="BJ_HD_2022-4" data-ok="0">C. try</button><button class="opt" data-q="BJ_HD_2022-4" data-ok="0">D. note</button></div></div><div class="q"><div class="stem"><span class="no">5</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-5" data-ok="0">A. hands</button><button class="opt" data-q="BJ_HD_2022-5" data-ok="0">B. mind</button><button class="opt" data-q="BJ_HD_2022-5" data-ok="0">C. lips</button><button class="opt" data-q="BJ_HD_2022-5" data-ok="1">D. eyes</button></div></div><div class="q"><div class="stem"><span class="no">6</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-6" data-ok="0">A. anxious</button><button class="opt" data-q="BJ_HD_2022-6" data-ok="0">B. sorrowful</button><button class="opt" data-q="BJ_HD_2022-6" data-ok="1">C. grateful</button><button class="opt" data-q="BJ_HD_2022-6" data-ok="0">D. sincere</button></div></div><div class="q"><div class="stem"><span class="no">7</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-7" data-ok="0">A. take</button><button class="opt" data-q="BJ_HD_2022-7" data-ok="1">B. notice</button><button class="opt" data-q="BJ_HD_2022-7" data-ok="0">C. accept</button><button class="opt" data-q="BJ_HD_2022-7" data-ok="0">D. permit</button></div></div><div class="q"><div class="stem"><span class="no">8</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-8" data-ok="0">A. argued</button><button class="opt" data-q="BJ_HD_2022-8" data-ok="1">B. cheered</button><button class="opt" data-q="BJ_HD_2022-8" data-ok="0">C. warned</button><button class="opt" data-q="BJ_HD_2022-8" data-ok="0">D. suggested</button></div></div><div class="q"><div class="stem"><span class="no">9</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-9" data-ok="0">A. touched</button><button class="opt" data-q="BJ_HD_2022-9" data-ok="0">B. inspired</button><button class="opt" data-q="BJ_HD_2022-9" data-ok="1">C. confused</button><button class="opt" data-q="BJ_HD_2022-9" data-ok="0">D. attracted</button></div></div><div class="q"><div class="stem"><span class="no">10</span></div><div class="opts"><button class="opt" data-q="BJ_HD_2022-10" data-ok="1">A. shared</button><button class="opt" data-q="BJ_HD_2022-10" data-ok="0">B. discussed</button><button class="opt" data-q="BJ_HD_2022-10" data-ok="0">C. remembered</button><button class="opt" data-q="BJ_HD_2022-10" data-ok="0">D. found</button></div></div></div>
+<div class="qsec" id="sec-BJ_HD_2022_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 11–20 题）</span></h3><div class="passage"><p>Not everyone will enjoy every sport. It will take time to find a sport that plays to your strengths. However, if enough time ___11___(spend), you'll be able to find what fits your individual needs sooner or later. And once you find ___12___, there are many benefits. You'll be a part of a supportive community, you'll be building your ___13___(confident), you'll be exercising your body, and you'll be helping your mind, not to mention having fun.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="BJ_HD_2022_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="is spent">
+        <span class="gno">11</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：is spent</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="it">
+        <span class="gno">12</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：it</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="confidence">
+        <span class="gno">13</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：confidence</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="which">
+        <span class="gno">14</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：which</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="the">
+        <span class="gno">15</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：the</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="after">
+        <span class="gno">16</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：after</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="to make">
+        <span class="gno">17</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：to make</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="painted">
+        <span class="gno">18</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：painted</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="tracking">
+        <span class="gno">19</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：tracking</span>
+      </div><div class="gap-row" data-gap="BJ_HD_2022_GRAMMAR" data-ans="themselves">
+        <span class="gno">20</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_HD_2022_GRAMMAR" style="display:none">参考答案：themselves</span>
+      </div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

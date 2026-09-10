@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2018年7月 北京西城期末 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2018年7月 北京西城期末高考英语真题在线练习：阅读理解、完形填空、语法填空，共 40 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2018年7月 北京西城期末</h1>
+  <p>2018 年真题 · 共 40 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_R345hh0">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_R1qr7zzg">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_R12v0mxz">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_R1ujbbyx">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-BJ_XC_2018_GRAMMAR">🔤 语法填空</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-BJ_XC_2018_R345hh0"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 26–29 题）</span></h3><div class="passage"><p>Anti-Sleep Alarm</p><p>Price: US $5<br>EXTRA 5% OFF WHEN YOU BUY 2 OR MORE</p><p>Anti-Sleep Alarm is a new lifesaving anti-tiredness alarm. You just wear it behind the right ear. It works on the theory of electronic balance.</p><p>Working Theory<br>It is worn over the ear and has an electronic position sensor. When your head nods forward, it sounds a loud alarm to immediately wake you and warn your passengers.</p><p>Features<br>The Anti-Sleep Alarm features a driver safety alarm to help prevent accidents caused by falling asleep at the wheel. It is especially suitable for long-distance driving and night driving. The Anti-Sleep Alarm is also perfect for anyone who needs to stay awake on duty—guards, machine operators, and even students. It's easy to use and can be comfortably worn for a long time.<br>● Alarm mode: sound di, di..<br>● Dimensions: 80×22×15mm<br>● Battery: button cell battery (included)<br>● Life time: 30,000 nods</p><p>Payment<br>We accept PayPal only, with all major credit cards accepted through PayPal. Payment must be received within 7 business days after ordering.</p><p>Shipping<br>We ship to your eBay or PayPal address. Please make sure your eBay and PayPal address is correct before you pay. Goods will be shipped within 1-3 business days when we receive payment. Delivery (递送) time depends on destination. International buyers please note: Import duties (进口税) and taxes are not included in the price or shipping costs. Please check with your country's customs office to determine what these extra costs will be before buying.</p></div><div class="q"><div class="stem"><span class="no">26</span>How much should be paid for 2 Anti-Sleep Alarms?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-26" data-ok="0">A. US $10.</button><button class="opt" data-q="BJ_XC_2018-26" data-ok="1">B. US $9.5.</button><button class="opt" data-q="BJ_XC_2018-26" data-ok="0">C. US $10.5.</button><button class="opt" data-q="BJ_XC_2018-26" data-ok="0">D. US $9.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>Anti-Sleep Alarms work on the theory of ________.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-27" data-ok="1">A. electronic balance</button><button class="opt" data-q="BJ_XC_2018-27" data-ok="0">B. human body movement</button><button class="opt" data-q="BJ_XC_2018-27" data-ok="0">C. anti-tiredness alarm</button><button class="opt" data-q="BJ_XC_2018-27" data-ok="0">D. electronic position sensors</button></div></div><div class="q"><div class="stem"><span class="no">28</span>What is a feature of the Anti-Sleep Alarm?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-28" data-ok="1">A. It is comfortable to wear.</button><button class="opt" data-q="BJ_XC_2018-28" data-ok="0">B. It is big and easy to use.</button><button class="opt" data-q="BJ_XC_2018-28" data-ok="0">C. It can work for 30,000 minutes.</button><button class="opt" data-q="BJ_XC_2018-28" data-ok="0">D. It can be powered by any kind of battery.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What can we learn about shipping?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-29" data-ok="0">A. The company will pay the extra costs.</button><button class="opt" data-q="BJ_XC_2018-29" data-ok="0">B. Import duties and taxes are included in the price.</button><button class="opt" data-q="BJ_XC_2018-29" data-ok="0">C. You will receive the goods within 1-3 business days.</button><button class="opt" data-q="BJ_XC_2018-29" data-ok="1">D. The goods will be shipped to your eBay or PayPal address.</button></div></div></div>
+<div class="qsec" id="sec-BJ_XC_2018_R1qr7zzg"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 30–32 题）</span></h3><div class="passage"><p>Should Schoolchildren Have Jobs?</p><p>When you were in school, the last thing you probably wanted to do was spend your weekends going to work. There was homework to do, sports to play and fun to have. But our parents probably persuaded us to find a job to earn some money and get some life experience. When I was a teenager I had a paper round. I then progressed to a Saturday job in a supermarket.</p><p>Today in the UK children are allowed to take part-time jobs from the age of 13. It's one of those things that is seen almost as a rite of passage (成人仪式). It's a taste of independence. Teenagers agree that it teaches valuable lessons about working with adults and also about managing your money.</p><p>Some research has shown that not taking on a Saturday or holiday job could be harmful to a person later on. According to a 2017 study in the UK, employers' organizations believed that not participating in part-time work at school age caused young adults to be ill-prepared for full-time employment. But despite this, recent numbers have shown that the number of schoolchildren in the UK with a part-time job has fallen by a fifth in the past five years.</p><p>So, does this mean that British teenagers are now more afraid of hard work? Probably not. Some experts think that young people feel going out to work will affect their performance at school, and they are under more pressure now to study hard and get good exam results—and a good job in the long term. However, Geoff Barton, general secretary of the Association of School and College Leaders, told BBC News that &quot;Properly controlled part-time work is a good way of helping young people learn skills that they will need in their working lives.&quot; In reality, it's all about getting the right balance between doing part-time work and having enough time to study and rest.</p><p>Many young people actually want to work because it gives them a sense of freedom. One 13-year-old girl, who has a Saturday job in a shop, told the BBC that &quot;I enjoy my job because I'm earning money and it helps my confidence speaking to people and socializing with people.&quot; </p></div><div class="q"><div class="stem"><span class="no">30</span>Employers believe if young adults don't participate in part-time work at school age, ________.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-30" data-ok="0">A. they can't work on their own</button><button class="opt" data-q="BJ_XC_2018-30" data-ok="0">B. they can't manage their money wisely</button><button class="opt" data-q="BJ_XC_2018-30" data-ok="1">C. they won't be well-prepared for the job</button><button class="opt" data-q="BJ_XC_2018-30" data-ok="0">D. they won't know how to work with others</button></div></div><div class="q"><div class="stem"><span class="no">31</span>According to some experts, ________ has caused fewer schoolchildren to do a part-time job in the past years.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-31" data-ok="0">A. more time to rest</button><button class="opt" data-q="BJ_XC_2018-31" data-ok="0">B. having enough money</button><button class="opt" data-q="BJ_XC_2018-31" data-ok="0">C. being afraid of hard work</button><button class="opt" data-q="BJ_XC_2018-31" data-ok="1">D. more pressure from school</button></div></div><div class="q"><div class="stem"><span class="no">32</span>According to the passage, taking on a part-time job can help young people ________.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-32" data-ok="0">A. have a chance to see the world and meet more friends</button><button class="opt" data-q="BJ_XC_2018-32" data-ok="0">B. understand their parents and grow up more quickly</button><button class="opt" data-q="BJ_XC_2018-32" data-ok="1">C. learn skills and be confident to talk to people</button><button class="opt" data-q="BJ_XC_2018-32" data-ok="0">D. get better grades and perform well in school</button></div></div></div>
+<div class="qsec" id="sec-BJ_XC_2018_R12v0mxz"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 33–36 题）</span></h3><div class="passage"><p>Mark DeMatteis had just paid money to walk past angry clowns, and a screaming madman with a knife, and he was loving every minute of it. &quot;I love to be scared. ...I love the art of it,&quot; said the 38-year-old lover of haunted houses (鬼屋) and horror films. He's never experienced a fright he didn't like.</p><p>There's no doubt that real life can be frightening sometimes, or even dangerous to one's health. That is part of the reason people love a good fright in a haunted house or movie theater, which they can manage with little actual risk involved.</p><p>&quot;It's a big thing for people to do something they're really afraid of, and come out on the other side knowing, 'I did it, I controlled it, I didn't fall apart.'&quot; said Glenn Sparks, a Purdue University professor who has studied how people handle fear from media images.</p><p>He said that in modern society, a young male's ability to face a scary image or amusement park ride could be the thing that could help him prove himself.</p><p>Sparks has observed how haunted houses and horror films are common dating experiences for young couples. He believes that males and females have expectations of how the other should act. &quot;If a male goes into one of those situations and shows control, females tend to find him more attractive and he is admired more,&quot; he said. &quot;Similarly, for a female, the normal reaction is to show fear. If a female doesn't show that, the female becomes less attractive.&quot;</p><p>It's unusual for fright alone to actually harm anyone, although DeMatteis remembered working at a haunted house a few years ago where a man fainted (昏厥) inside. Dr. Cyril Wecht is unaware of any cases in which people reacted to frightening images so strongly that they were actually scared to death. However, he doesn't say it's impossible. It depends on the strength of the person's heart at the time he experiences fear. Wecht and others say that a real-life fear is more likely to affect one's health.</p><p>Recently, Theresa Streshenkoff, 16, was on her third trip to the haunted house even though she said she was often scared. Her first time this year, the high school student ran screaming from a frightening figure in costume. She still felt excitement going through again days later, even after she knew what to expect. &quot;It isn't supposed to be fun to be scared, but if it's frightening and you know it's not going to hurt you, it's fun,&quot; she explained.</p></div><div class="q"><div class="stem"><span class="no">33</span>Why do people love to be scared in haunted houses or movie theaters?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-33" data-ok="0">A. Because being frightened is good for their health.</button><button class="opt" data-q="BJ_XC_2018-33" data-ok="1">B. Because they know they aren't taking real risks.</button><button class="opt" data-q="BJ_XC_2018-33" data-ok="0">C. Because these places are considered dangerous.</button><button class="opt" data-q="BJ_XC_2018-33" data-ok="0">D. Because screaming makes them feel good.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What does the underlined part in Paragraph 3 mean?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-34" data-ok="1">A. complete a challenge</button><button class="opt" data-q="BJ_XC_2018-34" data-ok="0">B. realize a mistake</button><button class="opt" data-q="BJ_XC_2018-34" data-ok="0">C. win an award</button><button class="opt" data-q="BJ_XC_2018-34" data-ok="0">D. accept a fact</button></div></div><div class="q"><div class="stem"><span class="no">35</span>According to the passage, which experience would damage your health most?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-35" data-ok="0">A. Watching a frightening movie with a classmate.</button><button class="opt" data-q="BJ_XC_2018-35" data-ok="0">B. Being scared by your friends on Halloween.</button><button class="opt" data-q="BJ_XC_2018-35" data-ok="1">C. Experiencing a terrible earthquake.</button><button class="opt" data-q="BJ_XC_2018-35" data-ok="0">D. Going to an amusement park.</button></div></div><div class="q"><div class="stem"><span class="no">36</span>What is the best title for the passage?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-36" data-ok="0">A. Fear Is a Lot Fun</button><button class="opt" data-q="BJ_XC_2018-36" data-ok="0">B. People Love Being Scared</button><button class="opt" data-q="BJ_XC_2018-36" data-ok="0">C. Fright Doesn't Lead to Death</button><button class="opt" data-q="BJ_XC_2018-36" data-ok="1">D. Haunted Houses Attract Couples</button></div></div></div>
+<div class="qsec" id="sec-BJ_XC_2018_R1ujbbyx"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–44 题）</span></h3><div class="passage"><p>These days, it seems, the sports pages have come to read like the police news. The fan looking for game scores must first read news stories about drug use among athletes and reports of other serious crimes. &quot;What's going on here?&quot; sports fans ask. What's happening to our heroes?</p><p>It is not difficult to understand our desire for athletes to be heroes. On the surface, at least, athletes show many of the classical qualities of heroes. And sports allow us to see acts that can truly be described as courageous, exciting, beautiful, and even noble. In an ever-changing world, sports is still an area in which we can regularly experience a certain kind of greatness.</p><p>Yet there's something strange here. The qualities a society looks for in its heroes—selflessness and social awareness—are exactly the opposite of those needed to become a successful athlete. Becoming a star athlete requires extreme self-absorption, extraordinary physical skills, and a very competitive personality. These qualities may make a great athlete, but they don't necessarily make a great person. Moreover, our society strengthens these qualities with the system it has created to produce athletes—a system that gives athletes the sense they are stars who can do whatever they want.</p><p>Young athletes learn that success, rather than hard work and honest play, is what brings rewards. And for those successful enough to rise to big-time college sports, the &quot;reward&quot; is often an artificially controlled social environment that frees them from many of the responsibilities other students face. Coaches—whose own jobs depend on maintaining winning sports programs—watch over their athletes to make sure that nothing affects their ability to compete. If an athlete gets into trouble with the police, for instance, the coach will probably try to take care of things. In some schools, athletes don't even choose their own classes or buy their own books; the coach does it all.</p><p>Given this situation, it's not too surprising that many young American athletes seem to think of themselves as special or even privileged (有特权的) people, and it grows worse the longer they participate in athletics.</p><p>Needless to say, not all athletes are like this. There are plenty of athletes who want to help others. After retiring from football, Alan Page became a successful lawyer and built the Page Education Foundation, which helps young people around the country pay for college. Thankfully, there will always be some true heroes to be found among professional athletes.</p><p>Still, it's probably ________ for society to look to athletes for its heroes—any more than to look to actors or lawyers. The social role played by athletes is indeed important, but it's different from that of heroes.</p></div><div class="q"><div class="stem"><span class="no">41</span>What is discussed in Paragraph 2?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-41" data-ok="0">A. The great pleasure that sports give to fans.</button><button class="opt" data-q="BJ_XC_2018-41" data-ok="0">B. The different roles that athletes play in life.</button><button class="opt" data-q="BJ_XC_2018-41" data-ok="0">C. The change that sports bring to the whole world.</button><button class="opt" data-q="BJ_XC_2018-41" data-ok="1">D. The qualities that athletes show during competition.</button></div></div><div class="q"><div class="stem"><span class="no">42</span>It can be learned from the passage that ________.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-42" data-ok="0">A. the qualities that make a great athlete can also make a hero</button><button class="opt" data-q="BJ_XC_2018-42" data-ok="1">B. young athletes believe they deserve to be paid a lot of money</button><button class="opt" data-q="BJ_XC_2018-42" data-ok="0">C. few athletes see it as their social responsibility to help others</button><button class="opt" data-q="BJ_XC_2018-42" data-ok="0">D. the public believes successful athletes should have special rights</button></div></div><div class="q"><div class="stem"><span class="no">43</span>Which of the following words best fills in the blank in the last paragraph?</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-43" data-ok="1">A. wrong</button><button class="opt" data-q="BJ_XC_2018-43" data-ok="0">B. reasonable</button><button class="opt" data-q="BJ_XC_2018-43" data-ok="0">C. unusual</button><button class="opt" data-q="BJ_XC_2018-43" data-ok="0">D. necessary</button></div></div><div class="q"><div class="stem"><span class="no">44</span>The main purpose of the passage is to ________.</div><div class="opts"><button class="opt" data-q="BJ_XC_2018-44" data-ok="0">A. encourage more young athletes to achieve success</button><button class="opt" data-q="BJ_XC_2018-44" data-ok="0">B. warn athletes not to get involved in serious crimes</button><button class="opt" data-q="BJ_XC_2018-44" data-ok="1">C. persuade people not to depend on athletes as heroes</button><button class="opt" data-q="BJ_XC_2018-44" data-ok="0">D. advise coaches to develop athletes' ability to compete</button></div></div></div>
+<div class="qsec" id="sec-BJ_XC_2018_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 11–25 题）</span></h3><div class="passage"><p>I recently gave up driving. I passed my test last year, but I stopped ___11___ when I turned 90. I thought that it was finally the right time.</p><p>Needless to say, my family was relieved (放心的)—they didn't have to have &quot;that talk&quot; with me. My doctor was relieved too. ___12___ diagnosing (诊断) a serious illness, taking away a senior's driving license is probably one of the hardest things to do. I knew I couldn't move as well as I used to, ___13___ my vision was getting worse. It hurt to ___14___ my head when backing up the car, and, after lengthy shopping trips, I was very ___15___.</p><p>As I handed over the keys of the car to my son, I thought of all the cars my wife and I had owned over the years. A ___16___ is freedom, independence, and an extension of your personality. ___17___ one, you feel like less of a person.</p><p>I have a son who lives close by and we shop together at least once a week. My neighbors also offer me ___18___, but the idea of being dependent on other people after a lifetime of independence is hard to ___19___.</p><p>I've learned to ___20___. With my own car, I could go anywhere at a moment's notice. But now, my life is different and I must ___21___ ahead for everything. No more going out for milk or bread or last-minute afternoon drives.</p><p>However, I found a solution to some of those ___22___. Last year, I decided to buy a nice new four-wheel electric scooter. At a top speed of 12 km/h, it takes 20 minutes to get from my house to the store. But now, my route is ___23___ from traffic and noise, with trees and greenery ___24___ cars and street signs.</p><p>Giving up driving is hard, and some of us never ___25___ the loss. For me, however, it was just the end result of a long and lucky life. Life in the slow lane (车道) turned out to be so much fun.</p></div><div class="q"><div class="stem"><span class="no">11</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-11" data-ok="1">A. voluntarily</button><button class="opt" data-q="BJ_XC_2018-11" data-ok="0">B. quickly</button><button class="opt" data-q="BJ_XC_2018-11" data-ok="0">C. suddenly</button><button class="opt" data-q="BJ_XC_2018-11" data-ok="0">D. seriously</button></div></div><div class="q"><div class="stem"><span class="no">12</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-12" data-ok="0">A. Thanks to</button><button class="opt" data-q="BJ_XC_2018-12" data-ok="1">B. Next to</button><button class="opt" data-q="BJ_XC_2018-12" data-ok="0">C. According to</button><button class="opt" data-q="BJ_XC_2018-12" data-ok="0">D. As to</button></div></div><div class="q"><div class="stem"><span class="no">13</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-13" data-ok="0">A. so</button><button class="opt" data-q="BJ_XC_2018-13" data-ok="0">B. but</button><button class="opt" data-q="BJ_XC_2018-13" data-ok="0">C. yet</button><button class="opt" data-q="BJ_XC_2018-13" data-ok="1">D. and</button></div></div><div class="q"><div class="stem"><span class="no">14</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-14" data-ok="0">A. hide</button><button class="opt" data-q="BJ_XC_2018-14" data-ok="0">B. raise</button><button class="opt" data-q="BJ_XC_2018-14" data-ok="0">C. shake</button><button class="opt" data-q="BJ_XC_2018-14" data-ok="1">D. turn</button></div></div><div class="q"><div class="stem"><span class="no">15</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-15" data-ok="1">A. tired</button><button class="opt" data-q="BJ_XC_2018-15" data-ok="0">B. pleased</button><button class="opt" data-q="BJ_XC_2018-15" data-ok="0">C. ashamed</button><button class="opt" data-q="BJ_XC_2018-15" data-ok="0">D. amused</button></div></div><div class="q"><div class="stem"><span class="no">16</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-16" data-ok="0">A. job</button><button class="opt" data-q="BJ_XC_2018-16" data-ok="0">B. house</button><button class="opt" data-q="BJ_XC_2018-16" data-ok="0">C. child</button><button class="opt" data-q="BJ_XC_2018-16" data-ok="1">D. car</button></div></div><div class="q"><div class="stem"><span class="no">17</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-17" data-ok="0">A. Besides</button><button class="opt" data-q="BJ_XC_2018-17" data-ok="0">B. From</button><button class="opt" data-q="BJ_XC_2018-17" data-ok="1">C. Without</button><button class="opt" data-q="BJ_XC_2018-17" data-ok="0">D. Beyond</button></div></div><div class="q"><div class="stem"><span class="no">18</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-18" data-ok="1">A. rides</button><button class="opt" data-q="BJ_XC_2018-18" data-ok="0">B. advice</button><button class="opt" data-q="BJ_XC_2018-18" data-ok="0">C. drinks</button><button class="opt" data-q="BJ_XC_2018-18" data-ok="0">D. chance</button></div></div><div class="q"><div class="stem"><span class="no">19</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-19" data-ok="0">A. pick up</button><button class="opt" data-q="BJ_XC_2018-19" data-ok="1">B. get used to</button><button class="opt" data-q="BJ_XC_2018-19" data-ok="0">C. give up</button><button class="opt" data-q="BJ_XC_2018-19" data-ok="0">D. rely on</button></div></div><div class="q"><div class="stem"><span class="no">20</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-20" data-ok="0">A. recover</button><button class="opt" data-q="BJ_XC_2018-20" data-ok="0">B. agree</button><button class="opt" data-q="BJ_XC_2018-20" data-ok="1">C. change</button><button class="opt" data-q="BJ_XC_2018-20" data-ok="0">D. ignore</button></div></div><div class="q"><div class="stem"><span class="no">21</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-21" data-ok="0">A. keep</button><button class="opt" data-q="BJ_XC_2018-21" data-ok="0">B. get</button><button class="opt" data-q="BJ_XC_2018-21" data-ok="1">C. plan</button><button class="opt" data-q="BJ_XC_2018-21" data-ok="0">D. stay</button></div></div><div class="q"><div class="stem"><span class="no">22</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-22" data-ok="0">A. risks</button><button class="opt" data-q="BJ_XC_2018-22" data-ok="1">B. problems</button><button class="opt" data-q="BJ_XC_2018-22" data-ok="0">C. routes</button><button class="opt" data-q="BJ_XC_2018-22" data-ok="0">D. drives</button></div></div><div class="q"><div class="stem"><span class="no">23</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-23" data-ok="1">A. free</button><button class="opt" data-q="BJ_XC_2018-23" data-ok="0">B. different</button><button class="opt" data-q="BJ_XC_2018-23" data-ok="0">C. removed</button><button class="opt" data-q="BJ_XC_2018-23" data-ok="0">D. made</button></div></div><div class="q"><div class="stem"><span class="no">24</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-24" data-ok="0">A. leaving</button><button class="opt" data-q="BJ_XC_2018-24" data-ok="0">B. stopping</button><button class="opt" data-q="BJ_XC_2018-24" data-ok="1">C. replacing</button><button class="opt" data-q="BJ_XC_2018-24" data-ok="0">D. admiring</button></div></div><div class="q"><div class="stem"><span class="no">25</span></div><div class="opts"><button class="opt" data-q="BJ_XC_2018-25" data-ok="0">A. suffer</button><button class="opt" data-q="BJ_XC_2018-25" data-ok="1">B. accept</button><button class="opt" data-q="BJ_XC_2018-25" data-ok="0">C. cover</button><button class="opt" data-q="BJ_XC_2018-25" data-ok="0">D. report</button></div></div></div>
+<div class="qsec" id="sec-BJ_XC_2018_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 51–60 题）</span></h3><div class="passage"><p>语法填空（独立句）</p><p>1. George ________ (go) out half an hour ago. Can I have him call you back?<br>2. The talk was given by a man ________ has a background in zoology.<br>3. ________ the car is old, it still runs well.<br>4. It is reported that a space station ________ (build) on the moon in years to come.<br>5. ________ (keep) your bike in good condition, follow this simple advice.<br>6. The weather turned out to be very good, ________ was more than we expected.<br>7. It's a very select club. I ________ (try) to join it for years.<br>8. At first I was very nervous, but ________ a while I began to feel more confident.<br>9. Some pre-school children go to a daycare center, ________ they learn simple games and songs.<br>10. I really appreciate ________ (have) time to relax with you on this nice island.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="BJ_XC_2018_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="went">
+        <span class="gno">51</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：went</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="who">
+        <span class="gno">52</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：who</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="Although">
+        <span class="gno">53</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：Although</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="will be built">
+        <span class="gno">54</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：will be built</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="To keep">
+        <span class="gno">55</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：To keep</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="which">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：which</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="have been trying">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：have been trying</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="after">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：after</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="where">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：where</span>
+      </div><div class="gap-row" data-gap="BJ_XC_2018_GRAMMAR" data-ans="having">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="BJ_XC_2018_GRAMMAR" style="display:none">参考答案：having</span>
+      </div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

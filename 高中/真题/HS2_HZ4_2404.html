@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024年4月 杭州四校联考 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2024年4月 杭州四校联考高考英语真题在线练习：阅读理解、完形填空、语法填空、应用文写作、读后续写，共 42 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2024年4月 杭州四校联考</h1>
+  <p>2024 年真题 · 共 42 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span><span class="chip">✉️ 应用文写作 1</span><span class="chip">📝 读后续写 1</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_R3a5wy5">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_Rbn0n4a">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_R40e89r">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_R1l1jzp5">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_GRAMMAR">🔤 语法填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_W66">✉️ 应用文写作</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_HZ4_2404_W67">📝 读后续写</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_HZ4_2404_R3a5wy5"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Small Business Saturday is a relatively new shopping holiday in Rochester University. This small and local business is home to more unique gifts than you may find at a national retail chain — and we have an abundance of Rochester craftsmen to shop from this holiday season.<br>The Op Shop<br>The Op Shop features 32 different handmade vendor （小贩）, making it a great spot to find some truly unique gifts. They will be hosting their annual holiday market, Secondhand Wonderland, on Saturday Dec. 3, at the Nazareth College Field House. I went last year and found two great winter sweaters and some fun ornaments.<br>Parkleigh<br>Parkleigh is a gift-shopping place in Rochester located on Park Ave. They feature a wide variety of items from skin care, novelty socks to Rochester-themed items, and my personal favorite: Jellycat food dolls. The store features a mix of large and small businesses and is always a fun place to check out on Saturdays.<br>The Lucky Flea Market<br>I can’t write an article about shopping local and small without mentioning The Lucky Flea. This year they are hosting indoor markets throughout the colder months, featuring dozens of local vendors. Many of the vendors sell second-hand clothing but there are also jewelry makers and specialty foods. Check out their first indoor market of the season on Saturday, Nov. 20!<br>Central Rock Gym<br>Looking for an experience gift on Saturdays? Buy a gift card from Central Rock Gym for a day pass with all climbing equipment included. My friends and I went last year and it was a lot of fun learning how to rock climb and bouldering. This can also be an option for any fitness class at a local gym or specialty fitness center.</p></div><div class="q"><div class="stem"><span class="no">21</span>Where can you buy a unique handmade gift for your friend?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-21" data-ok="1">A. The Op Shop.</button><button class="opt" data-q="HS2_HZ4_2404-21" data-ok="0">B. Parkleigh.</button><button class="opt" data-q="HS2_HZ4_2404-21" data-ok="0">C. The Lucky Flea Market.</button><button class="opt" data-q="HS2_HZ4_2404-21" data-ok="0">D. Central Rock Gym.</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What is special about The Lucky Flea Market?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-22" data-ok="1">A. It sells food.</button><button class="opt" data-q="HS2_HZ4_2404-22" data-ok="0">B. It offers clothing.</button><button class="opt" data-q="HS2_HZ4_2404-22" data-ok="0">C. It opens on Saturdays.</button><button class="opt" data-q="HS2_HZ4_2404-22" data-ok="0">D. It features experience gift.</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Where is the text probably taken from?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-23" data-ok="0">A. A travel brochure.</button><button class="opt" data-q="HS2_HZ4_2404-23" data-ok="1">B. A campus website.</button><button class="opt" data-q="HS2_HZ4_2404-23" data-ok="0">C. An official document.</button><button class="opt" data-q="HS2_HZ4_2404-23" data-ok="0">D. A market research report.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_Rbn0n4a"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>Zhang Xiqing is an outlier in Chinese society. At 33, she is happily unmarried, has no plans to have children with her boyfriend, and left her job at Tencent for a start-up because she wanted to “try something new”. But Zhang faces immense pressure from her family. She does her best to deal with the pressure to break convention but it can be a lonely path to follow. Now, however, she is drawing inspiration from a reality show that has become a hit on Chinese television.<br>Instead of giving young girls a shot at fame, Sisters Who Make Waves, produced by Hunan Television, has invited established actresses and performers over 30, and some in their 50s, to compete for a spot in a five-member band. The show has been a hit, especially among women, since it started airing in June. For women like Zhang, the attraction is that it shows more experienced women using their confidence and expertise—rather than youth—to get what they need.<br>“Seeing them on stage, I am no longer anxious about my age,” one viewer, who is attracted by the show commented on Weibo. A blogger who goes by the pen name Shaoxi said the overwhelming popularity of the show reflected the desperate need for women in China to see themselves pictured in a different light. Other viewers resonated （共鸣） with the setbacks of some of the stars, who battled personal and professional difficulties with the images of sparkling versions of themselves.<br>But some critics say the show falls short of its ideals. Wu Changchang, an associate professor of journalism at East China Normal University, wrote that the show was “hollow feminism （空洞的女权主义）”. However, Shaoxi said, “judging an entertainment show on what degree of feminism it contained was missing the point.” It’s popularity said something about the female audience. “It means that compared with the past, more are favoring strong, independent women. I hope I can be more like them”, she said.</p></div><div class="q"><div class="stem"><span class="no">24</span>Why does the author mention Zhang Xiqing in paragraph 1?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-24" data-ok="0">A. To express a view.</button><button class="opt" data-q="HS2_HZ4_2404-24" data-ok="0">B. To make an argument.</button><button class="opt" data-q="HS2_HZ4_2404-24" data-ok="1">C. To introduce the topic.</button><button class="opt" data-q="HS2_HZ4_2404-24" data-ok="0">D. To provide the evidence.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What can we learn about the show?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-25" data-ok="1">A. Its winners would form a band.</button><button class="opt" data-q="HS2_HZ4_2404-25" data-ok="0">B. It was produced in Hunan TV in June.</button><button class="opt" data-q="HS2_HZ4_2404-25" data-ok="0">C. It invited famous actresses in the country.</button><button class="opt" data-q="HS2_HZ4_2404-25" data-ok="0">D. It attracted little attention at the beginning.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>What does paragraph 3 focus on?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-26" data-ok="0">A. The various suggestions for the show.</button><button class="opt" data-q="HS2_HZ4_2404-26" data-ok="1">B. The positive comments from viewers.</button><button class="opt" data-q="HS2_HZ4_2404-26" data-ok="0">C. The negative influence of the show on the society.</button><button class="opt" data-q="HS2_HZ4_2404-26" data-ok="0">D. The close connection between the show and the reality.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>Why did the show become so popular among women?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-27" data-ok="0">A. It spoke highly of feminism and self-discipline.</button><button class="opt" data-q="HS2_HZ4_2404-27" data-ok="0">B. It highlighted the importance of beauty and experience.</button><button class="opt" data-q="HS2_HZ4_2404-27" data-ok="1">C. It inspired women to be themselves and pursue their dreams.</button><button class="opt" data-q="HS2_HZ4_2404-27" data-ok="0">D. It stressed the courage to fight against professional difficulties.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_R40e89r"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>The standard public health threats are all-too familiar: smoking, high blood pressure, cancer. But a new government advisory made headlines in 2023 by adding an unexpected major to that list. Loneliness, stated the report from Surgeon General Vivek Murthy, is a widely under recognized U.S. health crisis. In recent years, about 50 percent of Americans have experienced loneliness, which results in adverse effects. Lonely people, as Murthy’s report warns, run the same mortality （死亡） risk as people who smoke 15 cigarettes a day.<br>On its face, Murthy’s warning sounds awfully alarmist. It’s hard to understand how a lack of companionship could be as threatening as an addiction or global pandemic. But humans are so biologically wired to be social that isolation damages our systems. People who lack social support have a 29 percent higher risk of heart disease, a 32 percent higher risk of stroke, and a 26 to 29 percent higher risk of premature death, according to the report. What’s more, such health effects in isolated older adults have led to about $6.7 billion in Medicare spending each year.<br>Scientists now know that loneliness can cause lots of health problems. That may be because our ancestors thrived （繁荣） in supportive communities. “Our brains function more efficiently when we are with others.” Says Julianne Holt Lunstad, a professor of psychology and neuroscience at Brigham Young University.<br>Since loneliness can feel so much like personal failure, it’s easy to assume people should just try to handle it on their own. But in reality, many of the factors that promote social isolation are structural ones. “It could be workplace policies that don’t allow flexibility to support personal relationships.” Holt Lunstad says. “It might be busy or unsafe streets that are barriers to getting to know your neighbors.”</p></div><div class="q"><div class="stem"><span class="no">28</span>What does the underlined word “adverse” in paragraph 1 probably mean?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-28" data-ok="0">A. Slight.</button><button class="opt" data-q="HS2_HZ4_2404-28" data-ok="1">B. Negative.</button><button class="opt" data-q="HS2_HZ4_2404-28" data-ok="0">C. Indirect.</button><button class="opt" data-q="HS2_HZ4_2404-28" data-ok="0">D. Immediate.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>Which is true about loneliness according to passage?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-29" data-ok="1">A. Loneliness is a great health threat to people.</button><button class="opt" data-q="HS2_HZ4_2404-29" data-ok="0">B. Loneliness does more harm than a pandemic.</button><button class="opt" data-q="HS2_HZ4_2404-29" data-ok="0">C. Lonely people run the same risk as the smokers.</button><button class="opt" data-q="HS2_HZ4_2404-29" data-ok="0">D. Loneliness is a well-recognized health problem.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What can be inferred from Holt Lunstad’s words?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-30" data-ok="0">A. Social isolation can be solved on one’s own.</button><button class="opt" data-q="HS2_HZ4_2404-30" data-ok="0">B. Social anxiety holds back personal interactions.</button><button class="opt" data-q="HS2_HZ4_2404-30" data-ok="1">C. The absence of social support worsens loneliness.</button><button class="opt" data-q="HS2_HZ4_2404-30" data-ok="0">D. Tight working schedules lead to tense relationships.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>What might be written in the following paragraph?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-31" data-ok="0">A. The causes of loneliness.</button><button class="opt" data-q="HS2_HZ4_2404-31" data-ok="0">B. The effects of loneliness.</button><button class="opt" data-q="HS2_HZ4_2404-31" data-ok="0">C. The definition of loneliness.</button><button class="opt" data-q="HS2_HZ4_2404-31" data-ok="1">D. The solutions to the loneliness.</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_R1l1jzp5"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>They are so small that you need a microscope to see them, but so powerful that experts predict they could kill ten million people per year worldwide by the year 2050．They are superbugs—drug-resistant bacteria that have emerged since antibiotics （抗生素） revolutionized medicine. Indeed, the rise of these superbugs and the use of antibiotics are closely connected.<br>All organisms change over time. Smaller organisms, such as bacteria, are able to evolve more quickly, adapting as circumstances require. Facing antibiotics, bacteria have adapted with deadly efficiency. When a patient takes antibiotics to fight off a bacterial infection, the goal is to kill the bacteria causing the infection. However, although most of the bacteria are killed, a few of the strongest bacteria survive. Thus, only these drug-resistant bacteria are able to reproduce. This sets up a cycle and eventually results in the development of superbugs-bacteria able to resist even the most powerful drugs.<br>Scientists believe that a large part of this cycle is preventable. One recent study suggested that almost 50% of all antibiotic use is inappropriate or unnecessary. Some patients are prescribed （开处方） antibiotics for illness that would eventually clear up on their own. In addition, some patients don’t finish their course of medication, allowing bacteria to bounce back, but stronger. All of these factors contribute to the rise and spread of superbugs.<br>Another major factor that promotes the spread of drug resistance is the use of antibiotics for livestock （家畜）. In the United States, 80% of antibiotic use is for animals. Partially, the drugs are used to prevent the spread of infection among animals. However, farmers also use antibiotics to help animals to gain weight quickly. Unfortunately, such use is problematic because it kills off the beneficial bacteria, leaving drug-resistant strains of bacteria to thrive.<br>What can be done to preserve antibiotics for future generations? Scientists maintain that as individuals, we can make a difference with simple steps, such as regular hand washing. It is also important that patients understand that antibiotics aren’t always the right course of treatment. Finally, it is crucial to take antibiotics out of the food chain. Fortunately, consumers are pushing for this, so we are likely to see changes in the near future.</p></div><div class="q"><div class="stem"><span class="no">32</span>According to the passage, what are superbugs?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-32" data-ok="0">A. Effective and revolutionary antibiotics.</button><button class="opt" data-q="HS2_HZ4_2404-32" data-ok="1">B. Small but powerful drug-resistant bacteria.</button><button class="opt" data-q="HS2_HZ4_2404-32" data-ok="0">C. Tiny organisms found under a microscope.</button><button class="opt" data-q="HS2_HZ4_2404-32" data-ok="0">D. Bacteria that could harm animals and humans.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What probably contribute(s) to the rise and spread of superbugs?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-33" data-ok="0">A. The antibiotics for illness.</button><button class="opt" data-q="HS2_HZ4_2404-33" data-ok="0">B. Some infected animals.</button><button class="opt" data-q="HS2_HZ4_2404-33" data-ok="0">C. Patients’ awareness of treatment course.</button><button class="opt" data-q="HS2_HZ4_2404-33" data-ok="1">D. The misuse of antibiotics.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What’s the author’s attitude towards the future of stopping superbugs?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-34" data-ok="0">A. Indifferent.</button><button class="opt" data-q="HS2_HZ4_2404-34" data-ok="0">B. Neutral.</button><button class="opt" data-q="HS2_HZ4_2404-34" data-ok="0">C. Pessimistic.</button><button class="opt" data-q="HS2_HZ4_2404-34" data-ok="1">D. Optimistic.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>Which of the following is the best title for the text?</div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-35" data-ok="1">A. Superbugs—Preventable or not?</button><button class="opt" data-q="HS2_HZ4_2404-35" data-ok="0">B. Antibiotics—Beneficial or not?</button><button class="opt" data-q="HS2_HZ4_2404-35" data-ok="0">C. Superbugs—Deadly Drug-resistant Bacteria</button><button class="opt" data-q="HS2_HZ4_2404-35" data-ok="0">D. Antibiotics—Major Threats to Human Beings</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>Bryan was driving home one evening. It was starting to get dark and cold. Ever since the factory closed, he’d been unemployed. Suddenly, he saw an old lady    41    standing beside a car on the side of the road. So he    42    in front of her and said, “I’m here to help you ma’am. Why don’t you wait in the car where it’s    43   ? By the way, my name is Bryan.”<br>All she had was a    44    tire, but for an old lady, that was bad enough. Bryan crawled under the car and soon he changed it. The lady asked him how much she    45    him. Bryan never thought twice about the    46    and told her that if she really wanted to pay him back, the next time she saw someone who needed help, she could give the    47   , and Bryan added “... and think of me”. She started her car and drove off.<br>A few miles down the road, the lady saw a small cafe and went in. She    48    that the waitress was nearly eight months pregnant, but never let the strain and aches change her attitude. Then she remembered Bryan. As the waitress went to get the    49    for her hundred-dollar bill, the lady slipped right out the door.    50   , the waitress noticed something written on the napkin under which were four more $100 bills. There were    51    in her eyes when she read what the lady wrote. It    52    : “Somebody once helped me out the way I’m helping you. If you really want to pay me back, do not let this chain of love    53    with you.”<br>That night when she got home from work, she was thinking about the lady. With the baby due next month, it was going to be hard. She knew how    54    her husband was, and as he lay sleeping next to her, she gave him a soft kiss and    55   , “Everything’s gonna be all right; I love you, Bryan.”</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-41" data-ok="0">A. confusedly</button><button class="opt" data-q="HS2_HZ4_2404-41" data-ok="1">B. anxiously</button><button class="opt" data-q="HS2_HZ4_2404-41" data-ok="0">C. frightenedly</button><button class="opt" data-q="HS2_HZ4_2404-41" data-ok="0">D. crazily</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-42" data-ok="1">A. pulled up</button><button class="opt" data-q="HS2_HZ4_2404-42" data-ok="0">B. broke down</button><button class="opt" data-q="HS2_HZ4_2404-42" data-ok="0">C. dressed up</button><button class="opt" data-q="HS2_HZ4_2404-42" data-ok="0">D. calmed down</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-43" data-ok="0">A. crowded</button><button class="opt" data-q="HS2_HZ4_2404-43" data-ok="0">B. spacious</button><button class="opt" data-q="HS2_HZ4_2404-43" data-ok="1">C. warm</button><button class="opt" data-q="HS2_HZ4_2404-43" data-ok="0">D. cold</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-44" data-ok="1">A. flat</button><button class="opt" data-q="HS2_HZ4_2404-44" data-ok="0">B. spare</button><button class="opt" data-q="HS2_HZ4_2404-44" data-ok="0">C. new</button><button class="opt" data-q="HS2_HZ4_2404-44" data-ok="0">D. swollen</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-45" data-ok="0">A. charged</button><button class="opt" data-q="HS2_HZ4_2404-45" data-ok="0">B. admired</button><button class="opt" data-q="HS2_HZ4_2404-45" data-ok="0">C. appreciated</button><button class="opt" data-q="HS2_HZ4_2404-45" data-ok="1">D. owed</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-46" data-ok="0">A. price</button><button class="opt" data-q="HS2_HZ4_2404-46" data-ok="1">B. money</button><button class="opt" data-q="HS2_HZ4_2404-46" data-ok="0">C. cost</button><button class="opt" data-q="HS2_HZ4_2404-46" data-ok="0">D. salary</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-47" data-ok="1">A. assistance</button><button class="opt" data-q="HS2_HZ4_2404-47" data-ok="0">B. guidance</button><button class="opt" data-q="HS2_HZ4_2404-47" data-ok="0">C. opportunity</button><button class="opt" data-q="HS2_HZ4_2404-47" data-ok="0">D. reward</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-48" data-ok="0">A. discovered</button><button class="opt" data-q="HS2_HZ4_2404-48" data-ok="0">B. recalled</button><button class="opt" data-q="HS2_HZ4_2404-48" data-ok="0">C. hoped</button><button class="opt" data-q="HS2_HZ4_2404-48" data-ok="1">D. noticed</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-49" data-ok="0">A. menu</button><button class="opt" data-q="HS2_HZ4_2404-49" data-ok="0">B. lunch</button><button class="opt" data-q="HS2_HZ4_2404-49" data-ok="1">C. change</button><button class="opt" data-q="HS2_HZ4_2404-49" data-ok="0">D. tip</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-50" data-ok="0">A. Unwillingly</button><button class="opt" data-q="HS2_HZ4_2404-50" data-ok="1">B. Unexpectedly</button><button class="opt" data-q="HS2_HZ4_2404-50" data-ok="0">C. Unfortunately</button><button class="opt" data-q="HS2_HZ4_2404-50" data-ok="0">D. Unlikely</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-51" data-ok="0">A. sorrows</button><button class="opt" data-q="HS2_HZ4_2404-51" data-ok="0">B. joys</button><button class="opt" data-q="HS2_HZ4_2404-51" data-ok="0">C. regrets</button><button class="opt" data-q="HS2_HZ4_2404-51" data-ok="1">D. tears</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-52" data-ok="0">A. wrote</button><button class="opt" data-q="HS2_HZ4_2404-52" data-ok="1">B. said</button><button class="opt" data-q="HS2_HZ4_2404-52" data-ok="0">C. printed</button><button class="opt" data-q="HS2_HZ4_2404-52" data-ok="0">D. showed</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-53" data-ok="0">A. continue</button><button class="opt" data-q="HS2_HZ4_2404-53" data-ok="0">B. begin</button><button class="opt" data-q="HS2_HZ4_2404-53" data-ok="1">C. end</button><button class="opt" data-q="HS2_HZ4_2404-53" data-ok="0">D. develop</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-54" data-ok="0">A. terrified</button><button class="opt" data-q="HS2_HZ4_2404-54" data-ok="0">B. relieved</button><button class="opt" data-q="HS2_HZ4_2404-54" data-ok="0">C. excited</button><button class="opt" data-q="HS2_HZ4_2404-54" data-ok="1">D. worried</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_HZ4_2404-55" data-ok="1">A. whispered</button><button class="opt" data-q="HS2_HZ4_2404-55" data-ok="0">B. screamed</button><button class="opt" data-q="HS2_HZ4_2404-55" data-ok="0">C. laughed</button><button class="opt" data-q="HS2_HZ4_2404-55" data-ok="0">D. shouted</button></div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>Most people have the creativity to come up with a new idea. It could be anything: a smartphone app, a concept to improve education, 56______ an invention to help people in need. This creativity is the driving force needed to produce something and become a successful entrepreneur（企业家）. Education levels do not matter in this case. From people with little education 57______ those with advanced degrees, their hearts and minds must 58______ (fill) with imagination in order to succeed. In fact, this essential element of imagination often thrives among people who have few resources. These people tend to look at things in a different way from those 59______ have everything given to them. It may be easier to &quot;think outside the box&quot; when resources are not easily available. When there is a real need, the motivation to create and devise solutions is even 60______ (strong).<br>61______ (commit), not cash, is what leads to success. It is dedication 62______ turns ideas into realities. Thomas Edison, 63______ inventor of the light bulb, is the perfect example of someone who was committed to success. According to Forbes magazine, Edison tried over 1,000 times 64______ (invent) a working light bulb. When he was asked how he felt about 65______ (fail) so many times, Edison responded, &quot;I didn't fail 1,000 times. The light bulb was an invention with 1,000 steps.&quot; Even if resources are not easily accessible, a committed entrepreneur will find a way to succeed.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_HZ4_2404_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_HZ4_2404_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_HZ4_2404_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_W66"><h3>✉️ 应用文写作</h3><div class="q"><div class="stem"><p>假定你是李华，在校网络论坛上看到国际部的交换生Chris发帖寻找假期一起旅游的伙伴。你对此很感兴趣，请写一封邮件向他自荐。内容包括：1．你的优势；2．表达期待。 参考词汇：论坛forum 2．请按如下格式在答题卡的相应位置作答。 Dear Chris, Yours, Li Hua</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 15 分</div></div></div>
+<div class="qsec" id="sec-HS2_HZ4_2404_W67"><h3>📝 读后续写</h3><div class="passage"><p>I used to hate running. It seemed too hard, and pushing outside my comfort zone was not something I was raised to do.<br>In fact, I wouldn't have become a runner if it weren't for my husband, Charles. He had been a serious competitive runner for many years. After our marriage, he wouldn't stop talking about how much he missed it.<br>&quot;So start running again, why don't you?&quot; I was getting tired of hearing about it.<br>So he picked it up again, and after about a year, I started to join him at the track. Every morning, Charles would take me for a jog around our neighborhood. Sometimes we greeted our neighbors; sometimes we felt the cool breeze kiss our faces. I began to get the joy of running. Just a few weeks later, Charles signed us both up for a five-kilometer race. I hesitated about doing it. It was too soon.<br>But on the race day, there I was.<br>The gun went off. Thousands of runners pushed forward.<br>The first kilometer was tough.<br>&quot;I don't think I'm gonna make it.&quot; I was already breathing heavily and painfully aware of the group of runners pounding past me.<br>&quot;No, you're doing great&quot;, said Charles. He was trying to encourage me, to get me focused on something other than my discomfort.<br>&quot;I can't,&quot; I said, barely in an unnoticeable voice.<br>He tried a different way to persuade me. &quot;Just make it to that house and let's see how you feel.&quot;<br>After another minute I saw the three-kilometer mark. All I could think of was that I was dying and that my husband was torturing（折磨）me. Miserable didn't even begin to describe how I felt. And there was pain, so much pain.<br>&quot;You'll be fine. You've got less than a kilometer to go.&quot;</p></div><div class="q"><div class="stem"><p>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。</p></div><div class="meta" style="font-size:12.5px;color:#5f6368;margin-bottom:8px">满分 25 分</div></div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

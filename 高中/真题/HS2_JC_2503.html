@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025年3月 精诚联盟 英语真题在线练习 · 高中英语</title>
+<meta name="description" content="2025年3月 精诚联盟高考英语真题在线练习：阅读理解、完形填空、语法填空，共 40 题，含参考答案与解析。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html" class="back-btn">← 高中首页</a>
+  <a href="../历年考题.html">🎯 历年考题</a>
+  <a href="../高级语法.html">📖 高级语法</a>
+  <a href="../词汇进阶.html">💬 词汇进阶</a>
+  <a href="../阅读理解.html">📖 阅读训练</a>
+  <a href="../听力训练.html">🎧 听力训练</a>
+  <a href="../写作表达.html">✍️ 写作表达</a>
+  <a href="../../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>2025年3月 精诚联盟</h1>
+  <p>2025 年真题 · 共 40 题 · 点击选项即时判分，写作题看范文，语法填空可自动核对</p>
+</div>
+
+<div class="score"><span id="scoreText">已作答 0 / 0　·　答对 0　·　正确率 0%</span><span style="font-weight:400;color:#5f6368">点选项即判分</span></div>
+
+<div class="container">
+  <h2>📋 本卷结构</h2>
+  <div class="chips"><span class="chip">📖 阅读理解 15</span><span class="chip">✏️ 完形填空 15</span><span class="chip">🔤 语法填空 10</span></div>
+  <div class="note" style="margin-top:12px">卷内快速跳转：<a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_R10v0uoz">📖 Text A</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_Rv9yukc">📖 Text B</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_R10hjm4k">📖 Text C</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_R1xqkeix">📖 Text D</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_CLOZE">✏️ 完形填空</a> <a class="chip" style="text-decoration:none;cursor:pointer" href="#sec-HS2_JC_2503_GRAMMAR">🔤 语法填空</a></div>
+</div>
+
+<div class="container">
+  <h2>🎯 真题演练</h2>
+  <div class="qsec" id="sec-HS2_JC_2503_R10v0uoz"><h3>📖 阅读理解 · Text A <span style="font-weight:400;color:#5f6368;font-size:13px">（第 21–23 题）</span></h3><div class="passage"><p>Undergraduate Academic Recognition<br>●Honor Roll for Undergraduates<br>An Honor’s List for undergraduates will be calculated and generated twice a year. Undergraduate students with a grade point average（GPA）of 3.75 or higher in each quarter will be recognized as follows:<br>Honor’s list:3.75-4.00<br>A minimum of 10 GPA quarter credits must be taken at Walden in each of the two quarters.<br>●Undergraduate Honor Society<br>Undergraduate students have the opportunity to join Walden’s chapter of Alpha Sigma Lambda, a national honor society for adult learners. Honor society invitations are extended to eligible（符合条件的）students twice a year. Students are not required to join. Once students join the chapter, no further academic reviews are required to maintain their membership.<br>To qualify for an invitation, undergraduate students must meet the following requirements:<br>◇A minimum of 45 institutional quarter credits earned at Walden<br>◇A minimum GPA of 3.75<br>●Undergraduate Latin Honors<br>Latin Honors are awarded to graduating seniors with a GPA of 3.5 or higher:<br>◇Cum laude:3.500-3.749<br>◇Magna cum laude:3.750-3.899<br>◇Summa cum laude:3.900 and above<br>The Latin Honors type will appear on a student’s Walden transcripts（成绩单）. Undergraduate students must complete a minimum of 45 credit hours at Walden University to qualify.<br>●Presidential Commendation for Undergraduate Academic Achievement<br>Walden University recognizes the significant accomplishment of undergraduate students who achieve a perfect grade point average in their undergraduate work. Students with a perfect（4.0）GPA at the time of graduation will receive a Presidential Commendation for Academic Achievement.</p></div><div class="q"><div class="stem"><span class="no">21</span>Which academic recognition can an undergraduate with a GPA of 3.65 get?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-21" data-ok="1">A. Undergraduate Latin Honors</button><button class="opt" data-q="HS2_JC_2503-21" data-ok="0">B. Undergraduate Honor Society</button><button class="opt" data-q="HS2_JC_2503-21" data-ok="0">C. Honor Roll for Undergraduates</button><button class="opt" data-q="HS2_JC_2503-21" data-ok="0">D. Presidential Commendation for Academic Achievement</button></div></div><div class="q"><div class="stem"><span class="no">22</span>What do we know about Walden’s chapter of Alpha Sigma Lambda?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-22" data-ok="0">A. It has members of all ages.</button><button class="opt" data-q="HS2_JC_2503-22" data-ok="1">B. It accepts new members twice a year.</button><button class="opt" data-q="HS2_JC_2503-22" data-ok="0">C. It invites all undergraduates at Walden to join it.</button><button class="opt" data-q="HS2_JC_2503-22" data-ok="0">D. It requires its members to maintain a minimum GPA of 3.75．</button></div></div><div class="q"><div class="stem"><span class="no">23</span>Where is this text probably taken from?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-23" data-ok="0">A. A textbook.</button><button class="opt" data-q="HS2_JC_2503-23" data-ok="0">B. An exam paper.</button><button class="opt" data-q="HS2_JC_2503-23" data-ok="1">C. A student handbook.</button><button class="opt" data-q="HS2_JC_2503-23" data-ok="0">D. An admission brochure.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2503_Rv9yukc"><h3>📖 阅读理解 · Text B <span style="font-weight:400;color:#5f6368;font-size:13px">（第 24–27 题）</span></h3><div class="passage"><p>I was a volunteer with the city of Milpitas, and was studying at mission college. One night after going to class, I was heading home and decided to stop off at a burrito（墨西哥卷饼）restaurant. I got my burrito and started to head for my car when I was approached by a homeless man. He was very dirty and obviously very hungry. He asked me for some change to buy a little food. As I was pulling some change out, I had an idea.<br>I asked him to follow me back into the burrito restaurant to order. He was ashamed of the way he looked and said he did not want to go in there. But I insisted. When he finally followed me in, the people behind the counter refused to let him in, but I told them that I was buying him dinner and he had a right to be there. After we argued over it for a while, they finally gave in. It seemed like he was relieved a bit to be sitting at a table. I asked him to order whatever he wanted. But he only ordered a burrito.<br>For someone who has been on the fringes（边缘）of society, he was very surprised at my generosity. But to me, it was what any “human being” should do or at least offer. You had to be there to see the look in his face. It reminded me when I was young and my mom brought out a big birthday cake for me on my birthday, with all the candy, chocolate and goodies that we were about to eat. I think he felt special, like he was getting attention, something that I could see he hadn’t experienced in a long time.<br>I often think about this story because, to me, it’s not just about helping someone out by feeding them. It’s more about giving them the respect and dignity（尊严）of being a human being and allowing them to feel good about themselves.</p></div><div class="q"><div class="stem"><span class="no">24</span>Why did the homeless man approach the author?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-24" data-ok="0">A. To ask for a lift.</button><button class="opt" data-q="HS2_JC_2503-24" data-ok="1">B. To beg for money.</button><button class="opt" data-q="HS2_JC_2503-24" data-ok="0">C. To request a burrito.</button><button class="opt" data-q="HS2_JC_2503-24" data-ok="0">D. To seek company.</button></div></div><div class="q"><div class="stem"><span class="no">25</span>What does the underlined word “it” in paragraph 2 refer to?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-25" data-ok="0">A. Where to sit in the restaurant.</button><button class="opt" data-q="HS2_JC_2503-25" data-ok="0">B. What to order for the homeless man.</button><button class="opt" data-q="HS2_JC_2503-25" data-ok="0">C. Whether to buy dinner for the homeless man.</button><button class="opt" data-q="HS2_JC_2503-25" data-ok="1">D. Whether to allow the homeless man to enter the restaurant.</button></div></div><div class="q"><div class="stem"><span class="no">26</span>Why does the author mention his birthday in paragraph 3?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-26" data-ok="0">A. To demonstrate his wonderful childhood.</button><button class="opt" data-q="HS2_JC_2503-26" data-ok="0">B. To stress the importance of enjoying a feast.</button><button class="opt" data-q="HS2_JC_2503-26" data-ok="0">C. To contrast his life with that of the homeless man.</button><button class="opt" data-q="HS2_JC_2503-26" data-ok="1">D. To describe the happy feelings of the homeless man.</button></div></div><div class="q"><div class="stem"><span class="no">27</span>What is the thing really worth doing according to the author?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-27" data-ok="1">A. Treating others with respect.</button><button class="opt" data-q="HS2_JC_2503-27" data-ok="0">B. Ridding the world of hunger.</button><button class="opt" data-q="HS2_JC_2503-27" data-ok="0">C. Encouraging acts of kindness.</button><button class="opt" data-q="HS2_JC_2503-27" data-ok="0">D. Paying attention to the homeless.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2503_R10hjm4k"><h3>📖 阅读理解 · Text C <span style="font-weight:400;color:#5f6368;font-size:13px">（第 28–31 题）</span></h3><div class="passage"><p>A rare tornado warning was issued Tuesday for the New York City area, caused by severe thunderstorms that rolled through the region. While it’s uncommon for tornadoes to hit major cities like New York, scientists say that may not always be the case.<br>There’s no special reason why tornadoes seem to miss big cities. It just comes down to chance. “Cities are small targets compared to vast stretches of forests, mountains or otherwise rural regions,” said Victor Gensini, a climatologist at Northern Illinois University in DeKalb. “It’s very rare for a downtown metro business district to get hit.” But, as cities grow and developments spill beyond city limits, these areas become part of an “expanding bull’s-eye” effect.<br>Though rare, tornadoes have hit big cities. In 1999, a strong tornado blew through Salt Lake City, causing one death and at least 81 injuries. In 2000,a tornado struck downtown Fort Worth, Texas, killing two people. And in 2008, a powerful tornado struck downtown Atlanta, killing one person and becoming the first on record to strike that city center.<br>“These are very low probability events, but if and when they occur, they will likely be devastating.” Gensini said. Part of the danger of a tornado hitting an urban area is the huge amount of debris（残骸）such a storm would generate. “The big thing that you need to worry about is flying glass. There’s a lot more glass in New York City than in Shawnee, Oklahoma, where I live,” said Patrick Marsh, a meteorologist.<br>In big cities like Chicago or New York City, there’s also a lot of tightly packed buildings, which could result in power cuts that affect a greater percentage of the local population, he added. But these increased risks don’t necessarily mean urban tornadoes will be more deadly. “In big cities, most of the structures are concrete or metal, so you have a lot of structures that the vast majority of tornadoes are not going to be able to break through,” Marsh said.</p></div><div class="q"><div class="stem"><span class="no">28</span>Why is it uncommon for tornadoes to hit major cities?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-28" data-ok="0">A. It is a matter of choice.</button><button class="opt" data-q="HS2_JC_2503-28" data-ok="1">B. It is a matter of probability.</button><button class="opt" data-q="HS2_JC_2503-28" data-ok="0">C. It is due to the efforts of scientists</button><button class="opt" data-q="HS2_JC_2503-28" data-ok="0">D. It is due to the development of cities.</button></div></div><div class="q"><div class="stem"><span class="no">29</span>What does the author want to show by giving the examples of tornadoes in paragraph 3?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-29" data-ok="1">A. Tornadoes can strike big cities.</button><button class="opt" data-q="HS2_JC_2503-29" data-ok="0">B. Tornadoes can cause deaths in big cities.</button><button class="opt" data-q="HS2_JC_2503-29" data-ok="0">C. Tornadoes in big cities are quite powerful.</button><button class="opt" data-q="HS2_JC_2503-29" data-ok="0">D. Tornadoes in big cities are rarely recorded.</button></div></div><div class="q"><div class="stem"><span class="no">30</span>What does the underlined word “devastating” in paragraph 4 mean?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-30" data-ok="0">A. Predictable.</button><button class="opt" data-q="HS2_JC_2503-30" data-ok="0">B. Regular.</button><button class="opt" data-q="HS2_JC_2503-30" data-ok="1">C. Destructive.</button><button class="opt" data-q="HS2_JC_2503-30" data-ok="0">D. Special.</button></div></div><div class="q"><div class="stem"><span class="no">31</span>What does Marsh think of most of the buildings in big cities?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-31" data-ok="0">A. They are unsafe to live in.</button><button class="opt" data-q="HS2_JC_2503-31" data-ok="0">B. They are elegantly designed.</button><button class="opt" data-q="HS2_JC_2503-31" data-ok="0">C. They are too crowded together.</button><button class="opt" data-q="HS2_JC_2503-31" data-ok="1">D. They are able to resist most tornadoes.</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2503_R1xqkeix"><h3>📖 阅读理解 · Text D <span style="font-weight:400;color:#5f6368;font-size:13px">（第 32–35 题）</span></h3><div class="passage"><p>You want a potential partner to become attracted to you. If asked, should you say you’re interested in him or her? Perhaps, the best option would be to let him or her know you are interested. How can they know otherwise? Or perhaps, you should play a form of hard to get and tell him or her that you are not interested. After all, maybe we want more what we can’t have.<br>A wide range of research suggests that the better option would be to let him or her know you are interested. In short, we tend to like people who we know like us. But, interestingly, according to a recent research published in Psychological Science, an even better choice might be to not let the other person know one way or the other.<br>In this study, participants viewed Facebook profiles（简介）of several people. Participants were told that the people in the profiles were either interested in them, not interested in them, or that it was unsure if they were interested in them.<br>Results found that people were more interested in the person in the Facebook profile if they thought the person was interested in them, than if they thought they were not. But, the Facebook profiles that were considered most attractive were the ones in which the profile’s owner may or may not have been interested in the participant.<br>We have all heard that playing hard to get can work, but we also know that this could backfire. And we all have heard that we tend to like people who like us, but we also know that a little mystery is appealing.<br>I imagine some readers at this point thinking, &quot;God, this sounds like playing games. And, I hate that!&quot;I am thinking the same thing, but I think it is important to realize these are first impressions and very early stages of attraction. At some point（dates later）, not knowing where the other person stands could be incredibly frustrating. It would be interesting to see the effects of uncertainty on attraction in more long-term relationships.</p></div><div class="q"><div class="stem"><span class="no">32</span>According to the recent research, which is the best option when asked the question in paragraph 1?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-32" data-ok="0">A. Admit our interest.</button><button class="opt" data-q="HS2_JC_2503-32" data-ok="0">B. Ignore the question.</button><button class="opt" data-q="HS2_JC_2503-32" data-ok="1">C. Leave it up in the air.</button><button class="opt" data-q="HS2_JC_2503-32" data-ok="0">D. Pretend to be uninterested.</button></div></div><div class="q"><div class="stem"><span class="no">33</span>What is paragraph 5 mainly about?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-33" data-ok="0">A. A doubt about the research methods.</button><button class="opt" data-q="HS2_JC_2503-33" data-ok="1">B. An explanation of the research results.</button><button class="opt" data-q="HS2_JC_2503-33" data-ok="0">C. The complexity of the research process.</button><button class="opt" data-q="HS2_JC_2503-33" data-ok="0">D. The application of the research findings.</button></div></div><div class="q"><div class="stem"><span class="no">34</span>What is the author’s attitude toward the research findings?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-34" data-ok="0">A. Unclear.</button><button class="opt" data-q="HS2_JC_2503-34" data-ok="0">B. Dismissive.</button><button class="opt" data-q="HS2_JC_2503-34" data-ok="0">C. Doubtful.</button><button class="opt" data-q="HS2_JC_2503-34" data-ok="1">D. Approving.</button></div></div><div class="q"><div class="stem"><span class="no">35</span>Which of the following can be a suitable title for the text?</div><div class="opts"><button class="opt" data-q="HS2_JC_2503-35" data-ok="1">A. Uncertainty Fuels Attraction</button><button class="opt" data-q="HS2_JC_2503-35" data-ok="0">B. Playing Hard to Get No Longer Works</button><button class="opt" data-q="HS2_JC_2503-35" data-ok="0">C. Tips on Being Mysterious in a Relationship</button><button class="opt" data-q="HS2_JC_2503-35" data-ok="0">D. Secrets to a Healthy Long-term Relationship</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2503_CLOZE"><h3>✏️ 完形填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 41–55 题）</span></h3><div class="passage"><p>In January, an abandoned（被抛弃的）dog wandered onto the property of Mr. Amos Lacey. His daughter, Doris, was out shoveling（铲）snow when she    41    the dog and took it inside.<br>Because the roads were too    42    for travel, Mr. Lacey couldn’t take the dog to the pound（走失猫狗收容所）right away. He    43    to let it sleep in the basement.<br>Four days passed and the dog did not    44    . It never cried in the night. It didn’t    45    anything in the basement. It wouldn’t follow Doris up the basement steps unless it was    46    . It was a good dog.<br>A week had gone by, but Doris didn’t    47    the dog. She knew her parents made so little money that    48    a pet was out of the question, and that the dog would    49    go to the pound when the snow stopped.<br>Nine days after the dog had arrived, the weather    50    , and Mr. Lacey drove the dog to the    51    .Doris cried herself to sleep, feeling a deep sense of    52    . When she woke up, her parents were drinking coffee.    53    , Doris entered the kitchen. Mr. Lacey looked at her and said, “You’d better feed that dog before it dies of    54   .”<br>Overjoyed, Doris threw her arms around her father, and then    55    to her little dog.</p></div><div class="q"><div class="stem"><span class="no">41</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-41" data-ok="0">A. fed</button><button class="opt" data-q="HS2_JC_2503-41" data-ok="1">B. spotted</button><button class="opt" data-q="HS2_JC_2503-41" data-ok="0">C. walked</button><button class="opt" data-q="HS2_JC_2503-41" data-ok="0">D. trained</button></div></div><div class="q"><div class="stem"><span class="no">42</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-42" data-ok="1">A. dangerous</button><button class="opt" data-q="HS2_JC_2503-42" data-ok="0">B. narrow</button><button class="opt" data-q="HS2_JC_2503-42" data-ok="0">C. dirty</button><button class="opt" data-q="HS2_JC_2503-42" data-ok="0">D. crowded</button></div></div><div class="q"><div class="stem"><span class="no">43</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-43" data-ok="1">A. agreed</button><button class="opt" data-q="HS2_JC_2503-43" data-ok="0">B. refused</button><button class="opt" data-q="HS2_JC_2503-43" data-ok="0">C. happened</button><button class="opt" data-q="HS2_JC_2503-43" data-ok="0">D. regretted</button></div></div><div class="q"><div class="stem"><span class="no">44</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-44" data-ok="0">A. adapt</button><button class="opt" data-q="HS2_JC_2503-44" data-ok="0">B. quit</button><button class="opt" data-q="HS2_JC_2503-44" data-ok="1">C. complain</button><button class="opt" data-q="HS2_JC_2503-44" data-ok="0">D. move</button></div></div><div class="q"><div class="stem"><span class="no">45</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-45" data-ok="0">A. come across</button><button class="opt" data-q="HS2_JC_2503-45" data-ok="0">B. care for</button><button class="opt" data-q="HS2_JC_2503-45" data-ok="0">C. pick up</button><button class="opt" data-q="HS2_JC_2503-45" data-ok="1">D. tear up</button></div></div><div class="q"><div class="stem"><span class="no">46</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-46" data-ok="0">A. blamed</button><button class="opt" data-q="HS2_JC_2503-46" data-ok="0">B. forgotten</button><button class="opt" data-q="HS2_JC_2503-46" data-ok="0">C. threatened</button><button class="opt" data-q="HS2_JC_2503-46" data-ok="1">D. invited</button></div></div><div class="q"><div class="stem"><span class="no">47</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-47" data-ok="0">A. accompany</button><button class="opt" data-q="HS2_JC_2503-47" data-ok="0">B. rescue</button><button class="opt" data-q="HS2_JC_2503-47" data-ok="1">C. name</button><button class="opt" data-q="HS2_JC_2503-47" data-ok="0">D. accept</button></div></div><div class="q"><div class="stem"><span class="no">48</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-48" data-ok="0">A. visiting</button><button class="opt" data-q="HS2_JC_2503-48" data-ok="0">B. picking</button><button class="opt" data-q="HS2_JC_2503-48" data-ok="0">C. abandoning</button><button class="opt" data-q="HS2_JC_2503-48" data-ok="1">D. keeping</button></div></div><div class="q"><div class="stem"><span class="no">49</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-49" data-ok="0">A. frequently</button><button class="opt" data-q="HS2_JC_2503-49" data-ok="1">B. definitely</button><button class="opt" data-q="HS2_JC_2503-49" data-ok="0">C. occasionally</button><button class="opt" data-q="HS2_JC_2503-49" data-ok="0">D. usually</button></div></div><div class="q"><div class="stem"><span class="no">50</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-50" data-ok="1">A. cleared up</button><button class="opt" data-q="HS2_JC_2503-50" data-ok="0">B. held on</button><button class="opt" data-q="HS2_JC_2503-50" data-ok="0">C. cooled down</button><button class="opt" data-q="HS2_JC_2503-50" data-ok="0">D. heated up</button></div></div><div class="q"><div class="stem"><span class="no">51</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-51" data-ok="0">A. pet store</button><button class="opt" data-q="HS2_JC_2503-51" data-ok="0">B. dog park</button><button class="opt" data-q="HS2_JC_2503-51" data-ok="1">C. animal shelter</button><button class="opt" data-q="HS2_JC_2503-51" data-ok="0">D. training center</button></div></div><div class="q"><div class="stem"><span class="no">52</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-52" data-ok="0">A. fear</button><button class="opt" data-q="HS2_JC_2503-52" data-ok="0">B. shame</button><button class="opt" data-q="HS2_JC_2503-52" data-ok="1">C. loss</button><button class="opt" data-q="HS2_JC_2503-52" data-ok="0">D. shock</button></div></div><div class="q"><div class="stem"><span class="no">53</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-53" data-ok="0">A. Unexpectedly</button><button class="opt" data-q="HS2_JC_2503-53" data-ok="1">B. Unwillingly</button><button class="opt" data-q="HS2_JC_2503-53" data-ok="0">C. Curiously</button><button class="opt" data-q="HS2_JC_2503-53" data-ok="0">D. Hopefully</button></div></div><div class="q"><div class="stem"><span class="no">54</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-54" data-ok="1">A. hunger</button><button class="opt" data-q="HS2_JC_2503-54" data-ok="0">B. sorrow</button><button class="opt" data-q="HS2_JC_2503-54" data-ok="0">C. boredom</button><button class="opt" data-q="HS2_JC_2503-54" data-ok="0">D. tiredness</button></div></div><div class="q"><div class="stem"><span class="no">55</span></div><div class="opts"><button class="opt" data-q="HS2_JC_2503-55" data-ok="0">A. bowed</button><button class="opt" data-q="HS2_JC_2503-55" data-ok="0">B. dragged</button><button class="opt" data-q="HS2_JC_2503-55" data-ok="0">C. gestured</button><button class="opt" data-q="HS2_JC_2503-55" data-ok="1">D. rushed</button></div></div></div>
+<div class="qsec" id="sec-HS2_JC_2503_GRAMMAR"><h3>🔤 语法填空 <span style="font-weight:400;color:#5f6368;font-size:13px">（第 56–65 题）</span></h3><div class="passage"><p>From old clothes and books to furniture, young people in China are following the trend of trading second-hand goods.<br>A Beijing resident surnamed Zhang,    56    lives in Haidian District, decided to move as her rental contract    57   （near）its end. She recently put up large appliances such as refrigerators for sale on second-hand e-commerce platforms. “Buying and selling second-hand products is an environmentally friendly lifestyle,” Zhang said. “These products are    58    good quality and relatively inexpensive.”<br>Zhang represents a growing number of young people in China who view eco-friendly consumption as a    59   （favor）choice. According to a report on China’s e-commerce green development, people born in the 1990s and 2000s exhibit a notably    60   （high）understanding of “green consumption” compared to other age groups.<br>Xianyu, one of China’s largest second-hand goods trading platforms, has over 100 million users, with post-95s    61   （account）for almost half of its users, and they earned    62    average of 2,700 yuan each on Xianyu in 2023．<br>Now, second-hand trading covers almost all consumer goods    63   （category）, with a trading volume exceeding（超过）I trillion yuan in 2020．The volume    64   （expect）to exceed 3 trillion yuan by 2025．However, experts said the second-hand economy is still in its early stages and requires practical measures such as filling policy gaps, improving recycling systems, and exploring new trade routes    65   （expand）the market for green consumption.</p></div><div class="note">在下面每个空里填入 1 个适当的单词或括号内单词的正确形式，填完点「检查答案」。一空多解用 / 分隔。</div><div class="tools"><button class="btn primary" data-check="HS2_JC_2503_GRAMMAR">检查答案</button></div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">56</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">57</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">58</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">59</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">60</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">61</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">62</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">63</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">64</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div><div class="gap-row" data-gap="HS2_JC_2503_GRAMMAR" data-ans="">
+        <span class="gno">65</span>
+        <input class="gap-input" type="text" placeholder="填写答案">
+        <span class="ans-pill" data-ans-show="HS2_JC_2503_GRAMMAR" style="display:none">参考答案：</span>
+      </div></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="../历年考题.html">返回历年真题库</a> · <a href="../index.html">高中首页</a></p>
+  <p>真题内容整理自公开高考真题 · 答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+(function(){
+  var answered={},correct=0,total=0;
+  function upd(){
+    var el=document.getElementById('scoreText');
+    if(!el)return;
+    var a=Object.keys(answered).length;
+    el.textContent='已作答 '+a+' / '+total+'　·　答对 '+correct+'　·　正确率 '+(a?Math.round(correct/a*100):0)+'%';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&!b.disabled){
+      var qid=b.getAttribute('data-q'),isOk=b.getAttribute('data-ok')==='1';
+      if(answered[qid])return;
+      answered[qid]=1;
+      var box=b.closest('.opts');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o){
+        o.disabled=true;
+        if(o.getAttribute('data-ok')==='1')o.classList.add('key');
+      });
+      if(isOk){b.classList.remove('key');b.classList.add('ok');correct++;}
+      else{b.classList.add('bad');}
+      var ex=b.closest('.q').querySelector('.expl');
+      if(ex)ex.classList.add('show');
+      upd();
+    }
+    var t=e.target.closest('[data-toggle]');
+    if(t){
+      var tgt=document.getElementById(t.getAttribute('data-toggle'));
+      if(tgt){tgt.classList.toggle('show');t.textContent=tgt.classList.contains('show')?'隐藏':'显示';}
+    }
+    var ck=e.target.closest('[data-check]');
+    if(ck){
+      var gid=ck.getAttribute('data-check');
+      var rows=document.querySelectorAll('[data-gap="'+gid+'"]');
+      for(var i=0;i<rows.length;i++){
+        var inp=rows[i].querySelector('input'),ans=(rows[i].getAttribute('data-ans')||'').trim().toLowerCase();
+        var v=(inp.value||'').trim().toLowerCase();
+        inp.classList.remove('ok','bad');
+        if(!v)continue;
+        var ok=v===ans||(ans.indexOf('/')>-1&&ans.split('/').map(function(x){return x.trim()}).indexOf(v)>-1);
+        inp.classList.add(ok?'ok':'bad');
+      }
+      var pill=document.querySelectorAll('[data-ans-show="'+gid+'"]');
+      for(var j=0;j<pill.length;j++)pill[j].style.display='inline-block';
+    }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    total=document.querySelectorAll('.opts').length;
+    upd();
+  });
+})();
+</script>
+
+</body>
+</html>

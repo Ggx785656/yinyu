@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中英语历年真题库 · 高考英语真题在线练习</title>
+<meta name="description" content="高中英语历年高考真题库：收录全国卷、浙江卷 2018-2026 年共 37 套真题、1403 道题，含阅读理解、七选五、完形填空、语法填空、应用文写作、读后续写，在线做题即时判分。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);min-height:100vh;padding:20px;padding-top:70px;color:#202124}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#ea4335,#ff6d5a);
+  padding:0 16px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+.top-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-nav a.active{background:rgba(255,255,255,.25);color:#fff}
+.top-nav .back-btn{position:absolute;left:16px;background:rgba(255,255,255,.2)}
+.hero{text-align:center;color:#fff;padding:26px 20px 16px}
+.hero h1{font-size:1.9em;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:.95em;opacity:.95;max-width:760px;margin:0 auto;line-height:1.6}
+.container{max-width:960px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h2{color:#ea4335;font-size:1.3em;margin:0 0 14px;border-bottom:3px solid #ff6d5a;padding-bottom:10px}
+h3{font-size:1.05em;color:#202124;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#fef7e0;border:2px solid #f9ab00;border-radius:10px;padding:12px;text-align:center}
+.stat .n{font-size:1.5em;font-weight:700;color:#ea4335}
+.stat .l{font-size:12px;color:#5f6368;margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{border:2px solid #dadce0;background:#fff;color:#5f6368;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600}
+.filters button.on{background:#ea4335;border-color:#ea4335;color:#fff}
+.sec-title{font-size:1.05em;font-weight:700;color:#c5221f;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#333;background:linear-gradient(135deg,#e8f0fe,#f1f3f4);
+  border:2px solid #dadce0;border-radius:12px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12);border-color:#ea4335}
+.card h4{font-size:1em;color:#202124;margin-bottom:6px}
+.card .meta{font-size:12px;color:#5f6368;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:#fce8e6;color:#c5221f;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.passage{background:#f8f9fa;border-left:4px solid #ea4335;border-radius:8px;padding:16px;margin:10px 0 16px;line-height:1.9;font-size:14.5px;color:#3c4043}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.q{border-top:1px dashed #dadce0;padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.7}
+.q .stem .no{display:inline-block;background:#ea4335;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{min-width:64px;text-align:center;padding:9px 0;flex:0 0 auto;font-weight:700}
+.opt{text-align:left;background:#fff;border:2px solid #dadce0;border-radius:9px;padding:10px 14px;font-size:14px;
+  cursor:pointer;font-family:inherit;color:#3c4043;line-height:1.6;transition:.18s}
+.opt:hover{border-color:#ea4335;background:#fff5f4}
+.opt.ok{border-color:#34a853;background:#e6f4ea;color:#137333;font-weight:600}
+.opt.bad{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.opt.key{border-color:#34a853;border-style:dashed;background:#f1f8f2;color:#137333}
+.opt:disabled{cursor:default}
+.expl{margin-top:9px;font-size:13px;color:#5f6368;background:#fef7e0;border-left:3px solid #f9ab00;border-radius:6px;padding:9px 12px;line-height:1.75;display:none}
+.expl.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{border:2px solid #ea4335;background:#fff;color:#ea4335;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ea4335;color:#fff}
+.btn.primary{background:#ea4335;color:#fff}
+.btn.primary:hover{background:#c5221f;border-color:#c5221f}
+.score{position:sticky;top:54px;z-index:900;background:rgba(255,255,255,.96);border:2px solid #ea4335;border-radius:10px;
+  padding:8px 14px;margin:0 auto 14px;max-width:960px;font-size:13.5px;font-weight:600;color:#c5221f;display:flex;justify-content:space-between;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.gap-input{border:2px solid #dadce0;border-radius:7px;padding:6px 10px;font-size:14px;font-family:inherit;width:150px}
+.gap-input.ok{border-color:#34a853;background:#e6f4ea}
+.gap-input.bad{border-color:#ea4335;background:#fce8e6}
+.gap-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.gap-row .gno{background:#ea4335;color:#fff;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.ans-pill{background:#e6f4ea;color:#137333;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.essay{background:#f8f9fa;border-radius:8px;padding:14px;font-size:14px;line-height:1.9;white-space:pre-wrap;display:none;margin-top:10px}
+.essay.show{display:block}
+.note{font-size:12.5px;color:#5f6368;background:#e8f0fe;border-left:3px solid #1a73e8;border-radius:6px;padding:9px 12px;margin:10px 0;line-height:1.7}
+.footer{text-align:center;color:rgba(255,255,255,.92);padding:14px 20px 26px;font-size:12.5px;line-height:1.8}
+.footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.4em}.container{padding:15px;border-radius:12px}.cards{grid-template-columns:1fr}
+  .top-nav{justify-content:flex-start}.score{font-size:12.5px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="index.html" class="back-btn">← 高中首页</a>
+  <a href="历年考题.html" class="active">🎯 历年考题</a>
+  <a href="高级语法.html">📖 高级语法</a>
+  <a href="词汇进阶.html">💬 词汇进阶</a>
+  <a href="阅读理解.html">📖 阅读训练</a>
+  <a href="听力训练.html">🎧 听力训练</a>
+  <a href="写作表达.html">✍️ 写作表达</a>
+  <a href="../index.html">📚 初中英语</a>
+</nav>
+
+<div class="hero">
+  <h1>🎯 高中英语历年真题库</h1>
+  <p>收录 2018–2026 年高考英语真题与名校联考卷，共 37 套、1403 道题<br>阅读理解 · 七选五 · 完形填空 · 语法填空 · 应用文写作 · 读后续写 · 听力</p>
+</div>
+
+<div class="container">
+  <h2>📊 题库概览</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">37</div><div class="l">套真题试卷</div></div>
+    <div class="stat"><div class="n">1403</div><div class="l">道题目</div></div>
+    <div class="stat"><div class="n">2018–2026</div><div class="l">年份跨度</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">大题型</div></div>
+  </div>
+  <div class="note">用法建议：先按年份整套限时做（阅读 35 分钟 / 完形 15 分钟 / 语法填空 10 分钟 / 写作 35 分钟），做完对照答案与解析；错题回到对应语法、词汇页面专项突破。</div>
+</div>
+
+<div class="container">
+  <h2>🗂️ 按类别选卷</h2>
+  <div class="filters">
+    <button class="on" data-f="all">全部（37）</button>
+    <button data-f="全国卷">全国卷（3）</button><button data-f="浙江卷">浙江卷（12）</button><button data-f="听力真题">听力真题（3）</button><button data-f="名校联考">名校联考（15）</button><button data-f="北京区期末">北京区期末（4）</button>
+  </div>
+  <div class="sec-title">🏷️ 全国卷 <span style="font-weight:400;font-size:13px;color:#5f6368">3 套 · 107 题</span></div>
+  <div class="note">新课标全国卷 / 全国Ⅰ卷，新高考地区通用，最贴近当前高考命题方向</div>
+  <div class="cards"><a class="card" href="真题/NK1_2025_06.html" data-cat="全国卷" data-year="2025">
+    <h4>2025年6月 全国Ⅰ卷</h4>
+    <div class="meta">2025 年6 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span></div>
+  </a>
+<a class="card" href="真题/NK1_2024_06.html" data-cat="全国卷" data-year="2024">
+    <h4>2024年6月 新课标Ⅰ卷（全国卷）</h4>
+    <div class="meta">2024 年6 月 · 共 36 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">✉️应用文写作 1</span></div>
+  </a>
+<a class="card" href="真题/NK1_2023_06.html" data-cat="全国卷" data-year="2023">
+    <h4>2023年6月 新课标Ⅰ卷（全国卷）</h4>
+    <div class="meta">2023 年6 月 · 共 36 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">✉️应用文写作 1</span></div>
+  </a></div><div class="sec-title">🏷️ 浙江卷 <span style="font-weight:400;font-size:13px;color:#5f6368">12 套 · 474 题</span></div>
+  <div class="note">浙江省历年高考英语真题（1月首考 + 6月高考），含阅读理解、完形、语法填空、写作</div>
+  <div class="cards"><a class="card" href="真题/ZJ_2026_01.html" data-cat="浙江卷" data-year="2026">
+    <h4>2026年1月 浙江首考</h4>
+    <div class="meta">2026 年1 月 · 共 47 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2025_01.html" data-cat="浙江卷" data-year="2025">
+    <h4>2025年1月 浙江卷</h4>
+    <div class="meta">2025 年1 月 · 共 37 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2024_01.html" data-cat="浙江卷" data-year="2024">
+    <h4>2024年1月 浙江卷</h4>
+    <div class="meta">2024 年1 月 · 共 37 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2023_01.html" data-cat="浙江卷" data-year="2023">
+    <h4>2023年1月 浙江卷</h4>
+    <div class="meta">2023 年1 月 · 共 37 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 15</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2022_07.html" data-cat="浙江卷" data-year="2022">
+    <h4>2022年7月 浙江卷</h4>
+    <div class="meta">2022 年7 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2022_01.html" data-cat="浙江卷" data-year="2022">
+    <h4>2022年1月 浙江卷</h4>
+    <div class="meta">2022 年1 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2021_06.html" data-cat="浙江卷" data-year="2021">
+    <h4>2021年6月 浙江卷</h4>
+    <div class="meta">2021 年6 月 · 共 47 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 20</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2021_01.html" data-cat="浙江卷" data-year="2021">
+    <h4>2021年1月 浙江卷</h4>
+    <div class="meta">2021 年1 月 · 共 47 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 20</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2020_01.html" data-cat="浙江卷" data-year="2020">
+    <h4>2020年1月 浙江卷</h4>
+    <div class="meta">2020 年1 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2019_06.html" data-cat="浙江卷" data-year="2019">
+    <h4>2019年6月 浙江卷</h4>
+    <div class="meta">2019 年6 月 · 共 47 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 20</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2018_11.html" data-cat="浙江卷" data-year="2018">
+    <h4>2018年11月 浙江卷</h4>
+    <div class="meta">2018 年11 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_2018_06.html" data-cat="浙江卷" data-year="2018">
+    <h4>2018年6月 浙江卷</h4>
+    <div class="meta">2018 年6 月 · 共 35 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 20</span></div>
+  </a></div><div class="sec-title">🏷️ 听力真题 <span style="font-weight:400;font-size:13px;color:#5f6368">3 套 · 60 题</span></div>
+  <div class="note">浙江卷听力真题（20 题/套），附听力原文，可先做题再对照原文精听</div>
+  <div class="cards"><a class="card" href="真题/ZJ_LISTEN_2026.html" data-cat="听力真题" data-year="2026">
+    <h4>2026年1月 浙江卷 · 听力真题</h4>
+    <div class="meta">2026 年1 月 · 共 20 题</div>
+    <div class="chips"><span class="chip">🎧听力理解 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_LISTEN_2024.html" data-cat="听力真题" data-year="2024">
+    <h4>2024年1月 浙江卷 · 听力真题</h4>
+    <div class="meta">2024 年1 月 · 共 20 题</div>
+    <div class="chips"><span class="chip">🎧听力理解 20</span></div>
+  </a>
+<a class="card" href="真题/ZJ_LISTEN_2023.html" data-cat="听力真题" data-year="2023">
+    <h4>2023年1月 浙江卷 · 听力真题</h4>
+    <div class="meta">2023 年1 月 · 共 20 题</div>
+    <div class="chips"><span class="chip">🎧听力理解 20</span></div>
+  </a></div><div class="sec-title">🏷️ 名校联考 <span style="font-weight:400;font-size:13px;color:#5f6368">15 套 · 614 题</span></div>
+  <div class="note">浙江省名校协作体、杭州/温州/绍兴等地重点中学联考与期末卷，难度贴近高考</div>
+  <div class="cards"><a class="card" href="真题/HS2_ZJ4_2603.html" data-cat="名校联考" data-year="2026">
+    <h4>2026年3月 浙江四校联考</h4>
+    <div class="meta">2026 年3 月 · 共 40 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/HS2_HZJX_2601.html" data-cat="名校联考" data-year="2026">
+    <h4>2026年1月 杭州学军期末</h4>
+    <div class="meta">2026 年1 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_ZDB_2511.html" data-cat="名校联考" data-year="2025">
+    <h4>2025年11月 浙东北ZDB联盟</h4>
+    <div class="meta">2025 年11 月 · 共 42 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_JC_2503.html" data-cat="名校联考" data-year="2025">
+    <h4>2025年3月 精诚联盟</h4>
+    <div class="meta">2025 年3 月 · 共 40 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/HS2_HZ_2501.html" data-cat="名校联考" data-year="2025">
+    <h4>2025年1月 杭州期末</h4>
+    <div class="meta">2025 年1 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_91_2411.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年11月 9+1联盟</h4>
+    <div class="meta">2024 年11 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_MX_2409.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年9月 名校协作体</h4>
+    <div class="meta">2024 年9 月 · 共 42 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_WZ10_2405.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年5月 温州十校联考</h4>
+    <div class="meta">2024 年5 月 · 共 42 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_HZ4_2404.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年4月 杭州四校联考</h4>
+    <div class="meta">2024 年4 月 · 共 42 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_JC_2403.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年3月 精诚联盟</h4>
+    <div class="meta">2024 年3 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_MX_2402.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年2月 名校协作体</h4>
+    <div class="meta">2024 年2 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_WZ_2401.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年1月 温州期末</h4>
+    <div class="meta">2024 年1 月 · 共 41 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_SX_2401.html" data-cat="名校联考" data-year="2024">
+    <h4>2024年1月 绍兴期末</h4>
+    <div class="meta">2024 年1 月 · 共 42 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a>
+<a class="card" href="真题/HS2_NB5_2311.html" data-cat="名校联考" data-year="2023">
+    <h4>2023年11月 宁波五校联盟</h4>
+    <div class="meta">2023 年11 月 · 共 38 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 13</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/HS2_HZ4_2310.html" data-cat="名校联考" data-year="2023">
+    <h4>2023年10月 杭州四校联考</h4>
+    <div class="meta">2023 年10 月 · 共 40 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">✏️完形填空 14</span><span class="chip">🔤语法填空 10</span><span class="chip">✉️应用文写作 1</span><span class="chip">📝读后续写 1</span></div>
+  </a></div><div class="sec-title">🏷️ 北京区期末 <span style="font-weight:400;font-size:13px;color:#5f6368">4 套 · 148 题</span></div>
+  <div class="note">北京西城、海淀、石景山、大兴等区期末试题</div>
+  <div class="cards"><a class="card" href="真题/BJ_SS_2024.html" data-cat="北京区期末" data-year="2024">
+    <h4>2024年7月 北京石景山期末</h4>
+    <div class="meta">2024 年7 月 · 共 39 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 10</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/BJ_DX_2023.html" data-cat="北京区期末" data-year="2023">
+    <h4>2023年7月 北京大兴期末</h4>
+    <div class="meta">2023 年7 月 · 共 39 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 14</span><span class="chip">🧩七选五 5</span><span class="chip">✏️完形填空 10</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/BJ_HD_2022.html" data-cat="北京区期末" data-year="2022">
+    <h4>2022年7月 北京海淀期末</h4>
+    <div class="meta">2022 年7 月 · 共 30 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 10</span><span class="chip">✏️完形填空 10</span><span class="chip">🔤语法填空 10</span></div>
+  </a>
+<a class="card" href="真题/BJ_XC_2018.html" data-cat="北京区期末" data-year="2018">
+    <h4>2018年7月 北京西城期末</h4>
+    <div class="meta">2018 年7 月 · 共 40 题</div>
+    <div class="chips"><span class="chip">📖阅读理解 15</span><span class="chip">✏️完形填空 15</span><span class="chip">🔤语法填空 10</span></div>
+  </a></div>
+</div>
+
+<div class="footer">
+  <p>📚 <a href="index.html">返回高中首页</a> · <a href="../index.html">初中英语</a></p>
+  <p>真题内容整理自公开高考真题，答案与范文仅供学习自测参考</p>
+</div>
+
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.filters button');
+  if(!b)return;
+  var f=b.getAttribute('data-f');
+  document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'':'none';
+  });
+});
+</script>
+</body>
+</html>
