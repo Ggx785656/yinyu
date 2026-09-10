@@ -6,6 +6,7 @@ const CACHE = 'yinyu-v1';
 const PRECACHE = [
   "./index.html",
   "./manifest.webmanifest",
+  "./tts-bridge.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-180.png",
