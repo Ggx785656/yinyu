@@ -143,6 +143,15 @@
             .word-set { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#1a73e8">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="英语学习">
 </head>
 <body>
 
@@ -353,5 +362,13 @@
     }
 </script>
 
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
